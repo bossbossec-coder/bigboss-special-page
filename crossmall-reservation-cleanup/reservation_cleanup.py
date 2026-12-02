@@ -413,8 +413,9 @@ def edit_one(page, idx, kind, dates, dry_run):
             fill(pop, 'input[name$="[stock_delivery_date_no]"]', "1")
         elif kind == "wowma":
             pop.ev("document.getElementById('kbn_09_1').click()")
-            fill(pop, "#char_13", "2")
-            fill(pop, "#char_12", code or "2")
+            # お届けリードタイムID・発送日ID: 商品名に IAS があれば 2 / IAS、なければ空欄(2026/12/02 変更)
+            fill(pop, "#char_13", "2" if code else "")
+            fill(pop, "#char_12", "IAS" if code else "")
         pop.ev("document.getElementById('update').click()")
         if not popup_gone(pop.id, 30):
             raise RuntimeError("更新後もポップアップが閉じません(文字数オーバー等の入力エラーの可能性) 画面のメッセージ: %s"

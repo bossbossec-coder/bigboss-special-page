@@ -767,9 +767,11 @@ button.budget-card{font:inherit;cursor:pointer;width:100%}
 .cp-banners a{transition:opacity .2s}
 .cp-banners a:hover{opacity:.85}
 @media(max-width:760px){.cp-banners{grid-template-columns:repeat(2,1fr);gap:8px;padding:20px 12px 0}}
-/* 期間限定の新しいバナー（横1コマ・元画像の大きさまで）と、200円クーポン（横1コマ） */
-.cp-banners > a.cp-new{grid-column:1/-1;justify-self:center;width:100%;max-width:760px}
-.cp-banners > a[href="https://event.rakuten.co.jp/oseibo/coupon/"]{grid-column:1/-1}
+/* ポイント5倍は横1コマ（元画像の大きさまで）、ほかは2コマ。2コマの最後が1枚だけ余ったら中央に */
+.cp-banners{grid-template-columns:repeat(4,1fr)!important}
+.cp-banners > a{grid-column:span 2}
+.cp-banners > a.cp-top{grid-column:1/-1;justify-self:center;width:100%;max-width:760px}
+.cp-banners > a:last-child:nth-child(even){grid-column:2/span 2}
 /* ポイント5倍バナー：画面に入ったら台風のようにぐるぐる回って、パッと開く（1回だけ） */
 .cp-banners a.typhoon.ty-wait{opacity:0;-webkit-transform:scale(0);transform:scale(0)}
 .cp-banners a.typhoon.ty-go{-webkit-animation:typhoon 1.9s cubic-bezier(.3,.7,.3,1) 1 both;animation:typhoon 1.9s cubic-bezier(.3,.7,.3,1) 1 both}
@@ -946,13 +948,14 @@ footer{background:#0f3b2a;color:#cfe0d6}
 <nav class="nav" aria-label="メーカーから選ぶ"><a href="#sapporo">サッポロ</a><a href="#asahi">アサヒ</a><a href="#kirin">キリン</a><a href="#suntory">サントリー</a></nav>
 
 <!-- ===== 2. オリジナルのし（ビッグボスの強み：上部に配置） ===== -->
-<!-- ===== 楽天のキャンペーン・クーポン（割引クーポン＆エントリー2倍 → ポイント5倍（回転して開く）：11/25 01:59で自動終了／200円クーポン／2コマ） ===== -->
+<!-- ===== 楽天のキャンペーン・クーポン（ポイント5倍：1行1コマ・回転して開く／ほかは1行2コマ。data-end（日本時間）を過ぎたバナーは自動で消える。数が奇数のときは最後の1枚を中央に） ===== -->
 <section class="cp-banners" aria-label="開催中のキャンペーン・クーポン">
-  <a class="cp-new" data-end="2026-11-25T01:59:59+09:00" href="https://event.rakuten.co.jp/liquor/point/?scid=we_ich_ev_liq_cpn_bn_bigbossshibazaki" target="_blank" rel="noopener"><img src="img/cp-liquor-2x.jpg" width="616" height="120" alt="対象アイテム限定 ビール・発泡酒・新ジャンル・チューハイ・カクテル・ノンアルコール・ギフト 割引クーポン さらにエントリーでポイント2倍 2026年11月19日(木)20:00〜11月25日(水)01:59"></a>
-  <a class="cp-new typhoon" data-end="2026-11-25T01:59:59+09:00" href="https://event.rakuten.co.jp/incentive/ichiba/henbai/event/202611195x/" target="_blank" rel="noopener"><img src="img/cp-point-5x.jpg" width="750" height="300" alt="お得にお買い物！エントリー＆掲載ショップ限定 対象ショップ ポイント5倍 2026年11月19日(木)20:00〜11月25日(水)01:59"></a>
-  <a href="https://event.rakuten.co.jp/oseibo/coupon/" target="_blank" rel="noopener"><img src="img/campaign-1.jpg" width="1080" height="210" alt="お歳暮・冬ギフト 対象ショップ限定 最大200円OFFクーポン 2026年11月1日(日)10:00〜12月1日(火)09:59"></a>
+  <a class="cp-top typhoon" data-end="2026-12-11T01:59:59+09:00" href="https://event.rakuten.co.jp/incentive/ichiba/henbai/event/202612045x/" target="_blank" rel="noopener"><img src="img/cp-p5-1204.jpg" width="750" height="300" alt="ポイントアップキャンペーン×楽天スーパーSALE お得にお買い物！エントリー＆掲載ショップ限定 対象ショップ ポイント5倍 2026年12月4日(金)20:00〜12月11日(金)01:59"></a>
+  <a data-end="2026-12-05T23:59:59+09:00" href="https://link.rakuten.co.jp/0/104/075/" target="_blank" rel="noopener"><img src="img/cp-line600.jpg" width="616" height="120" alt="楽天スーパーSALE 600円OFF 先着40,600名様限定 LINEお友だち登録でクーポン配布中"></a>
+  <a data-end="2026-12-11T01:59:59+09:00" href="https://event.rakuten.co.jp/liquor/coupon/?scid=we_ich_ev_liq_cpn_bn_bigbossshibazaki" target="_blank" rel="noopener"><img src="img/cp-liquor-1204.jpg" width="616" height="120" alt="対象アイテム限定 ビール・発泡酒・新ジャンル・チューハイ・カクテル・ノンアルコール・ウイスキー・ギフト 割引クーポン さらにエントリーでポイント2倍 2026年12月4日(金)20:00〜12月11日(金)01:59"></a>
+  <a data-end="2026-12-15T09:59:59+09:00" href="https://event.rakuten.co.jp/oseibo/coupon/12/" target="_blank" rel="noopener"><img src="img/cp-350off.jpg" width="1080" height="210" alt="お歳暮・冬ギフト 対象ショップ限定 350円OFFクーポン 2026年12月1日(火)10:00〜12月15日(火)09:59"></a>
+  <a data-end="2026-12-11T01:59:59+09:00" href="https://event.rakuten.co.jp/incentive/ichiba/coupon/event/20261204100/" target="_blank" rel="noopener"><img src="img/cp-100off-1204.jpg" width="1080" height="210" alt="先着20,000名様限定 1,000円以上の購入で使える 対象ショップ限定 100円クーポンプレゼント 2026年12月4日(金)20:00〜12月11日(金)01:59"></a>
   <a href="https://event.rakuten.co.jp/oseibo/special/point/" target="_blank" rel="noopener"><img src="img/campaign-2.jpg" width="1080" height="210" alt="お歳暮・冬ギフトキャンペーン エントリー＆条件達成で3,900ポイントプレゼント 2026年11月1日(日)10:00〜12月29日(火)09:59"></a>
-  <a href="https://coupon.rakuten.co.jp/getCoupon?getkey=NkxDUS1PUldaLUtHSkstS09OWA--" target="_blank" rel="noopener"><img src="img/campaign-3.jpg" width="1232" height="240" alt="対象ショップ限定 3,980円以上の購入で使える100円OFFクーポン 2026年11月1日(日)10:00〜11月30日(月)23:59"></a>
 </section>
 
 <section class="noshi" id="noshi">
@@ -1124,7 +1127,7 @@ footer{background:#0f3b2a;color:#cfe0d6}
 
 <section class="maker" id="suntory" aria-labelledby="suntory-h">
   <div class="maker-head mk-suntory" data-en="SUNTORY"><span class="no">04</span><div class="eyebrow">SUNTORY · THE PREMIUM MALT'S</div><h2 id="suntory-h">いつもより、<br>少しいいビールを。</h2><p>プレモルの定番セットから、限定醸造 水泉動入りの5種セット、2027年の干支デザイン缶入りまで。</p></div>
-  <div class="mk-coupon"><a href="https://maker-showroom.rakuten.co.jp/suntory/beer/?l-id=adsol_2481_shop_bigbossshibazaki#section5" target="_blank" rel="noopener"><img src="img/coupon-suntory.jpg" width="1200" height="480" alt="サントリー 対象の歳暮ギフトアイテムに使える5%OFFクーポン（獲得・利用条件あり）" loading="lazy"></a><p>※クーポンの獲得・利用条件は、リンク先のページでご確認ください。</p></div>
+  <div class="mk-coupon"><a href="https://maker-showroom.rakuten.co.jp/suntory/beer/?l-id=adsol_2530_shop_bigbossshibazaki#campaign04" target="_blank" rel="noopener"><img src="img/coupon-suntory-1204.jpg" width="700" height="290" alt="サントリー 対象のビールギフトに使える5%OFFクーポン（獲得・利用条件あり）" loading="lazy"></a><p>※クーポンの獲得・利用条件は、リンク先のページでご確認ください。</p></div>
   <div class="chapter"><div class="grid" id="grid-suntory"></div><div class="maker-more"><a href="https://item.rakuten.co.jp/bigbossshibazaki/c/0000003653/" data-search="suntory" target="_blank" rel="noopener">サントリーのギフトをもっと見る</a></div></div>
 </section>
 
@@ -1183,9 +1186,9 @@ const POINT_UP=2; // 互換用（未使用）
 const POINT_END='2026-11-25T01:59:59+09:00';
 const ptUpOn=()=>Date.now()<=Date.parse(POINT_END);
 /* エントリーでポイント◯倍（期間中だけ表示。期間は日本時間。終わると自動で消える）。不要なら ENTRY=null */
-const ENTRY={rate:5,start:'2026-11-18T00:00:00+09:00',end:'2026-11-25T01:59:59+09:00',label:'エントリーでポイント5倍',url:'https://event.rakuten.co.jp/incentive/ichiba/henbai/event/202611195x/'};
+const ENTRY={rate:5,start:'2026-12-01T00:00:00+09:00',end:'2026-12-11T01:59:59+09:00',label:'エントリーでポイント5倍',url:'https://event.rakuten.co.jp/incentive/ichiba/henbai/event/202612045x/'};
 /* クーポン＆ポイント2倍（黄色ボタン。makers:null＝全商品、配列なら対象メーカーだけ。start〜end（日本時間）の間だけ表示） */
-const ENTRY2={label:'クーポン＆ポイント2倍',url:'https://event.rakuten.co.jp/liquor/point/?scid=we_ich_ev_liq_cpn_bn_bigbossshibazaki',makers:null,start:'2026-11-18T00:00:00+09:00',end:'2026-11-25T01:59:59+09:00'};
+const ENTRY2={label:'クーポン＆ポイント2倍',url:'https://event.rakuten.co.jp/liquor/coupon/?scid=we_ich_ev_liq_cpn_bn_bigbossshibazaki',makers:null,start:'2026-12-01T00:00:00+09:00',end:'2026-12-11T01:59:59+09:00'};
 const entry2On=mk=>!!ENTRY2&&(!ENTRY2.makers||ENTRY2.makers.includes(mk))&&(!ENTRY2.start||Date.now()>=Date.parse(ENTRY2.start))&&(!ENTRY2.end||Date.now()<=Date.parse(ENTRY2.end));
 const entryOn=()=>!!ENTRY&&Date.now()>=Date.parse(ENTRY.start)&&Date.now()<=Date.parse(ENTRY.end);
 const ptInner=(price,mk,pr)=>{const base=Math.floor(Math.floor(price/1.1)*0.01);const r=ptUpOn()&&pr>1?pr:1;let h=`${yen(base*r)}ポイント<span>(1倍${r>1?'+'+(r-1)+'倍UP':''})</span>`;if(entry2On(mk))h+=`<a class="pt-entry y" href="${ENTRY2.url}" target="_blank" rel="noopener">${ENTRY2.label}</a>`;if(entryOn())h+=`<a class="pt-entry" href="${ENTRY.url}" target="_blank" rel="noopener">${ENTRY.label}</a>`;return h};

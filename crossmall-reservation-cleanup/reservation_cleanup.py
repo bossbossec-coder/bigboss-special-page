@@ -722,6 +722,122 @@ def au_resend(page, today, days, dry_run):
     return len(due)
 
 
+# ---------------------------------------------------------------- 過去に入れた au の ID(2/2) を消す(1回限りの後始末)
+# 2026/12/02 まで、Wowma系の予約テキスト削除で、IAS のない商品にもお届けリードタイムID=2・発送日ID=2 を
+# 入れていた。ログに残っている「このスクリプトが実際に直した商品名」だけを対象に、今も 2/2 のままなら空欄に戻す。
+DEFAULT_LOG_DIRS = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"),
+                    r"D:\crossmall-reservation-cleanup\logs"]
+_WOWMA_HEADER = {"=== Wowma (8014) ===": "8014", "=== Wowma2店舗目 (9365) ===": "9365"}
+
+
+def collect_au_fixed_names(log_dirs):
+    """ログから、Wowma系で実際に名前を直した商品(変更後の名前)を店舗ごとに集める。
+    試運転(dry_run=True)の回は除く。IAS を含む名前は除く。戻り値 {shop_id: set(名前)}"""
+    result = {"8014": set(), "9365": set()}
+    files = []
+    for d in log_dirs:
+        if os.path.isdir(d):
+            files += sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".log") and f[:8].isdigit())
+    for path in files:
+        try:
+            lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+        except Exception as e:
+            logging.warning("ログが読めません %s: %s", path, e)
+            continue
+        dry, shop = False, None
+        for line in lines:
+            if " 開始 " in line and "dry_run=" in line:
+                dry = "dry_run=True" in line
+                shop = None
+                continue
+            body = line.split(" INFO ", 1)[1] if " INFO " in line else None
+            if body is not None and (body.startswith("===") or body.startswith("#")):
+                shop = _WOWMA_HEADER.get(body.strip())
+                continue
+            if shop and not dry and line.startswith("      -> "):
+                name = line[len("      -> "):]
+                if "IAS" not in name and name.strip():
+                    result[shop].add(name)
+    return result
+
+
+def fix_au_ids(page, log_dirs, dry_run):
+    targets = collect_au_fixed_names(log_dirs)
+    logging.info("########## au の ID(2/2) を空欄に戻す ##########")
+    logging.info("ログの場所: %s", [d for d in log_dirs if os.path.isdir(d)])
+    fixed_codes = set()
+    for sid, shop_name in AU_SHOPS:
+        names = sorted(targets.get(sid, set()))
+        logging.info("=== %s (%s): ログ上の対象 %d件 ===", shop_name, sid, len(names))
+        if not names:
+            continue
+        switch_shop(page, sid)
+        shop_fixed = set()
+        for name in names:
+            page.ev(CLEAR_ALL_CONDITIONS_JS)
+            key = name.strip()[:30]
+            page.ev("""(()=>{const e=document.getElementById('item_name'); e.value=%s;
+                e.dispatchEvent(new Event('change',{bubbles:true}));})()""" % json.dumps(key))
+            n = search(page, zero_wait=20)
+            hit = False
+            for idx in range(n):
+                code = row_code(page, idx)
+                r = _fix_au_ids_one(page, idx, name, dry_run)
+                if r in ("fixed", "would_fix"):
+                    hit = True
+                    logging.info("  %s %s: %s", "直しました" if r == "fixed" else "(試運転)直す対象", code, name)
+                    if r == "fixed" and code:
+                        shop_fixed.add(code)
+                elif r == "same_name_not_2":
+                    hit = True
+                    logging.info("  触らない(すでに2/2ではない) %s: %s", code, name)
+            if not hit:
+                logging.info("  見つからない(名前が変わった等。触らない): %s", name)
+        if shop_fixed and not dry_run:
+            page.ev(CLEAR_ALL_CONDITIONS_JS)
+            page.ev("""(()=>{const e=document.getElementById('item_cd_plural'); e.value=%s;
+                e.dispatchEvent(new Event('change',{bubbles:true}));})()""" % json.dumps(",".join(sorted(shop_fixed))))
+            if search(page, zero_wait=20):
+                bulk_upload(page, only_shops=[sid])
+        fixed_codes |= shop_fixed
+    if fixed_codes and not dry_run:
+        record_au_resend(fixed_codes, datetime.date.today())  # タイムセール中で弾かれた場合に備えて、深夜にも送り直す
+    logging.info("au の ID 後始末 完了: %d件", len(fixed_codes))
+
+
+def _fix_au_ids_one(page, idx, name, dry_run):
+    """idx番目の商品を開き、名前が完全一致し、お届けリードタイムID・発送日IDが両方 2 なら空欄にする。"""
+    before = {t["id"] for t in list_pages()}
+    page.ev("%s[%d].click()" % (LINKS, idx))
+    pop = wait_for_popup(before, 20)
+    if pop is None:
+        raise RuntimeError("編集ポップアップが開きません(idx=%d)" % idx)
+    try:
+        sel = 'textarea[name$="[item_name]"]'
+        if not pop.wait_for("!!document.querySelector('%s') && !!document.getElementById('char_12')" % sel, 30):
+            return "skip"
+        cur = pop.ev("document.querySelector('%s').value" % sel)
+        if cur.rstrip() != name.rstrip():
+            return "skip"
+        c13 = pop.ev("document.getElementById('char_13').value")
+        c12 = pop.ev("document.getElementById('char_12').value")
+        if c13 != "2" or c12 != "2":
+            return "same_name_not_2"
+        if dry_run:
+            return "would_fix"
+        fill(pop, "#char_13", "")
+        fill(pop, "#char_12", "")
+        pop.ev("document.getElementById('update').click()")
+        if not popup_gone(pop.id, 30):
+            raise RuntimeError("更新後もポップアップが閉じません: %s" % (pop.dialogs[-1] if pop.dialogs else "なし"))
+        return "fixed"
+    finally:
+        try:
+            pop.close()
+        except Exception:
+            pass
+
+
 def reset_search_form():
     """終了時に、このスクリプトが入れた検索条件を空に戻す。
     クロスモールは最後の検索条件を覚えていて、他の自動化(低在庫予約など)が開いたときにも復元されるため、
@@ -764,6 +880,8 @@ def _main():
     ap.add_argument("--ship-only", action="store_true",
                     help="予約テキストの処理を飛ばし、出荷日表記(+楽天の最強配送)の処理だけ行う")
     ap.add_argument("--only-codes", help="この商品コードだけ処理する(カンマ区切り。テスト用)")
+    ap.add_argument("--fix-au-ids", action="store_true",
+                    help="過去にWowma系で入れたお届けリードタイムID・発送日ID(2/2)を空欄に戻す(1回限りの後始末)")
     ap.add_argument("--au-resend", action="store_true",
                     help="記録したWowma系の商品を、Wowma・Wowma2店舗目だけに送り直す(深夜0:30の実行用)")
     ap.add_argument("--au-resend-days", type=int, default=7,
@@ -785,6 +903,21 @@ def _main():
     ship_dates = [today - datetime.timedelta(days=a.ship_offset + i) for i in range(a.days)]
     logging.info("開始 対象発売日: %s 出荷日表記: %s dry_run=%s", [jp_date(d) for d in dates],
                  [ship_text(d) for d in ship_dates], a.dry_run)
+
+    if a.fix_au_ids:
+        try:
+            ensure_chrome()
+            page = find_crossmall_page()
+            open_bulk_page(page)
+            fix_au_ids(page, DEFAULT_LOG_DIRS, a.dry_run)
+        except LoginRequired:
+            logging.error("ログインが切れています。自動化用Chromeでログインし直してください")
+            return 2
+        except Exception:
+            logging.error("致命的エラー\n%s", traceback.format_exc())
+            return 1
+        logging.info("完了(au の ID 後始末)")
+        return 0
 
     if a.au_resend:
         try:

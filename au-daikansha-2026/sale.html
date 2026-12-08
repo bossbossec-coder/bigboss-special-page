@@ -1592,6 +1592,20 @@ a.tk:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0006}
 
 .tk2-day{width:auto!important;height:auto!important;border-radius:4px!important;padding:4px 10px!important;background:#e60012!important;color:#fff!important;font-size:13px!important;box-shadow:0 0 0 2px #ffe100!important}
 .gk-sp{font-size:12px;color:#666}
+
+/* 限界超価格：エクストラディープ以降は1行2コマ（縦のカード） */
+.gk.gx .gk-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gk.gx .gk-grid2 .gk-card{flex-direction:column}
+.gk.gx .gk-grid2 .gk-ph{flex:none;height:170px;min-height:0;border-right:0;border-bottom:2px dashed #e6001255}
+.gk.gx .gk-grid2 .gk-bd{padding:10px 10px 12px}
+.gk.gx .gk-grid2 .gk-nm{font-size:13.5px}
+.gk.gx .gk-grid2 .gk-now{padding:4px 6px 4px 16px;gap:2px}
+.gk.gx .gk-grid2 .gk-now b{font-size:clamp(22px,6.2cqw,34px)}
+.gk.gx .gk-grid2 .gk-now i{font-size:9px;padding:1px 3px}
+.gk.gx .gk-grid2 .gk-off{width:58px;height:58px}
+.gk.gx .gk-grid2 .gk-off b{font-size:22px}.gk.gx .gk-grid2 .gk-off small{font-size:12px}.gk.gx .gk-grid2 .gk-off i{font-size:11px}
+.gk.gx .gk-grid2 .gk-ph{overflow:hidden;padding:10px}
+.gk.gx .gk-grid2 .gk-ph img{width:100%;height:150px;max-height:150px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -1854,6 +1868,7 @@ a.tk:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0006}
           <span class="gk-btn">商品ページを見る</span>
         </span>
       </a>
+      <div class="gk-grid2">
       <a class="gk-card" href="/item/789175453" target="_blank" rel="noopener">
         <span class="gk-off"><b>13</b><small>%</small><i>OFF</i></span>
         <span class="gk-ph"><img src="img/kuro-xdeep.png" alt="サッポロ 黒ラベル エクストラディープ" loading="lazy"></span>
@@ -1902,6 +1917,7 @@ a.tk:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0006}
           <span class="gk-btn">商品ページを見る</span>
         </span>
       </a>
+      </div>
     </div>
   </div>
 </section>

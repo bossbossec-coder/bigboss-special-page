@@ -227,3 +227,4 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
   札は「最大14%OFF」、`.gk-duo` ＋ `.gk-row`）。画像 `img/koime-mutou.png`（受領）
 - 2026-12-12：神価格のフロム ザ バレル（500ml×2本）は画像を2本並び（`img/from-the-barrel-2.png`）に変更
 - 2026-12-12（サンプル確認中）：ポイント3倍の下、イベントバナーの上に「＼さらに／ エントリーでもっとおトク！」＋「要エントリー」の札（`.evhd`）
+- 2026-12-12（サンプル確認中）：最下部（「ほかの商品も」の下・流れる帯の上）に「au PAY マーケットのおトク情報」バナー4つ（`.aubn`、2×2）：BEST SHOP AWARD `/feature/bestshop/vote?…attr12=39744535&from=shopsearch`（`bn-bestshop.jpg`）・会員ランク `/user_guide/rank`（`bn-rank.jpg`）・タイムセール `/bep/m/klist2?…ts_scope=O…`（`bn-timesale.jpg`）・ポイント交換所 `/event/ptexchg_potal/index.html`（`bn-ptexchg.jpg`）

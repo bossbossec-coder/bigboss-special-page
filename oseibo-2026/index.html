@@ -771,7 +771,8 @@ button.budget-card{font:inherit;cursor:pointer;width:100%}
 .cp-banners{grid-template-columns:repeat(4,1fr)!important}
 .cp-banners > a{grid-column:span 2}
 .cp-banners > a.cp-top{grid-column:1/-1;justify-self:center;width:100%;max-width:760px}
-.cp-banners > a:last-child:nth-child(even){grid-column:2/span 2}
+.cp-banners > a.cp-center{grid-column:2/span 2}
+.cp-banners > a.cp-solo{grid-column:1/-1;justify-self:center;width:100%;max-width:760px}
 /* ポイント5倍バナー：画面に入ったら台風のようにぐるぐる回って、パッと開く（1回だけ） */
 .cp-banners a.typhoon.ty-wait{opacity:0;-webkit-transform:scale(0);transform:scale(0)}
 .cp-banners a.typhoon.ty-go{-webkit-animation:typhoon 1.9s cubic-bezier(.3,.7,.3,1) 1 both;animation:typhoon 1.9s cubic-bezier(.3,.7,.3,1) 1 both}
@@ -1424,6 +1425,8 @@ new ResizeObserver(()=>{resize();resume()}).observe(hero);new IntersectionObserv
   as.forEach(a=>io.observe(a))})();
 /* 期間限定のバナー：data-end（日本時間）を過ぎたら非表示 */
 document.querySelectorAll('[data-end]').forEach(el=>{if(Date.now()>Date.parse(el.dataset.end))el.remove()});
+/* 上部バナーの並び：ポイント5倍以外は1行2コマ。残りが1枚なら1行1コマ、奇数なら最後の1枚を中央に */
+(()=>{const bs=[...document.querySelectorAll('.cp-banners > a:not(.cp-top)')];if(bs.length===1)bs[0].classList.add('cp-solo');else if(bs.length%2)bs[bs.length-1].classList.add('cp-center')})();
 /* ポイント5倍バナー：画面に3割以上入ったら1回だけ回転して開く */
 (()=>{const a=document.querySelector('.cp-banners a.typhoon');if(!a||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   a.classList.add('ty-wait');

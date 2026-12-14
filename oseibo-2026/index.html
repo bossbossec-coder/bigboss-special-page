@@ -955,6 +955,7 @@ footer{background:#0f3b2a;color:#cfe0d6}
   <a data-end="2026-12-05T23:59:59+09:00" href="https://link.rakuten.co.jp/0/104/075/" target="_blank" rel="noopener"><img src="img/cp-line600.jpg" width="616" height="120" alt="楽天スーパーSALE 600円OFF 先着40,600名様限定 LINEお友だち登録でクーポン配布中"></a>
   <a data-end="2026-12-11T01:59:59+09:00" href="https://event.rakuten.co.jp/liquor/coupon/?scid=we_ich_ev_liq_cpn_bn_bigbossshibazaki" target="_blank" rel="noopener"><img src="img/cp-liquor-1204.jpg" width="616" height="120" alt="対象アイテム限定 ビール・発泡酒・新ジャンル・チューハイ・カクテル・ノンアルコール・ウイスキー・ギフト 割引クーポン さらにエントリーでポイント2倍 2026年12月4日(金)20:00〜12月11日(金)01:59"></a>
   <a data-end="2026-12-15T09:59:59+09:00" href="https://event.rakuten.co.jp/oseibo/coupon/12/" target="_blank" rel="noopener"><img src="img/cp-350off.jpg" width="1080" height="210" alt="お歳暮・冬ギフト 対象ショップ限定 350円OFFクーポン 2026年12月1日(火)10:00〜12月15日(火)09:59"></a>
+  <a data-start="2026-12-15T10:00:00+09:00" data-end="2026-12-29T09:59:59+09:00" href="https://event.rakuten.co.jp/oseibo/coupon/12/second/" target="_blank" rel="noopener"><img src="img/cp-200off-1215.jpg" width="1080" height="210" alt="お歳暮・冬ギフト 対象ショップ限定 200円OFFクーポン 2026年12月15日(火)10:00〜12月29日(火)09:59"></a>
   <a data-end="2026-12-11T01:59:59+09:00" href="https://event.rakuten.co.jp/incentive/ichiba/coupon/event/20261204100/" target="_blank" rel="noopener"><img src="img/cp-100off-1204.jpg" width="1080" height="210" alt="先着20,000名様限定 1,000円以上の購入で使える 対象ショップ限定 100円クーポンプレゼント 2026年12月4日(金)20:00〜12月11日(金)01:59"></a>
   <a href="https://event.rakuten.co.jp/oseibo/special/point/" target="_blank" rel="noopener"><img src="img/campaign-2.jpg" width="1080" height="210" alt="お歳暮・冬ギフトキャンペーン エントリー＆条件達成で3,900ポイントプレゼント 2026年11月1日(日)10:00〜12月29日(火)09:59"></a>
 </section>
@@ -1423,8 +1424,8 @@ new ResizeObserver(()=>{resize();resume()}).observe(hero);new IntersectionObserv
   if(!('IntersectionObserver' in window))return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);setTimeout(()=>e.target.classList.add('shake'),400)}}),{threshold:.5});
   as.forEach(a=>io.observe(a))})();
-/* 期間限定のバナー：data-end（日本時間）を過ぎたら非表示 */
-document.querySelectorAll('[data-end]').forEach(el=>{if(Date.now()>Date.parse(el.dataset.end))el.remove()});
+/* 期間限定のバナー：data-start（日本時間）より前、data-end を過ぎたあとは非表示 */
+document.querySelectorAll('[data-end],[data-start]').forEach(el=>{if((el.dataset.end&&Date.now()>Date.parse(el.dataset.end))||(el.dataset.start&&Date.now()<Date.parse(el.dataset.start)))el.remove()});
 /* 上部バナーの並び：ポイント5倍以外は1行2コマ。残りが1枚なら1行1コマ、奇数なら最後の1枚を中央に */
 (()=>{const bs=[...document.querySelectorAll('.cp-banners > a:not(.cp-top)')];if(bs.length===1)bs[0].classList.add('cp-solo');else if(bs.length%2)bs[bs.length-1].classList.add('cp-center')})();
 /* ポイント5倍バナー：画面に3割以上入ったら1回だけ回転して開く */

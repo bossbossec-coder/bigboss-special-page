@@ -534,6 +534,236 @@ def render_daily_store_cards(df: pd.DataFrame) -> None:
                     st.rerun()
 
 
+# 表の列幅をそろえるため、長い店舗名だけ短く表示する（データ上の店舗名は変えない）
+STORE_SHORT_LABELS = {"ストーリーセゾン": "セゾン"}
+
+
+def _daily_sales_by_store(df: pd.DataFrame, year: int, month: int) -> dict[tuple[int, str], float]:
+    m = dl.month_slice(df, year, month)
+    if m.empty:
+        return {}
+    grouped = m.groupby([m["date"].dt.day, "store"])["sales"].sum()
+    return {(int(day), store): float(v) for (day, store), v in grouped.items()}
+
+
+def build_group_daily_table_html(
+    store_df: pd.DataFrame,
+    external_df: pd.DataFrame,
+    stores: list[str],
+    year: int,
+    month: int,
+    as_of: date,
+    max_height: str,
+) -> str:
+    """グループ日別売上の表形式（縦：日付、横：店舗）のHTMLを作る。各マスは
+    上段＝今年、中段＝前年同日、下段＝対比。「合計」列は店舗のみの合計で、
+    外販は右端に間をあけた別列として表示し、合計には含めない。"""
+    import html as html_lib
+
+    days = dl.days_in_month(year, month)
+    if (year, month) == (as_of.year, as_of.month):
+        cutoff = as_of.day
+    elif (year, month) < (as_of.year, as_of.month):
+        cutoff = days
+    else:
+        cutoff = 0
+
+    this_year = _daily_sales_by_store(store_df, year, month)
+    last_year = _daily_sales_by_store(store_df, year - 1, month)
+    ext_this = _daily_sales_by_store(external_df, year, month)
+    ext_last = _daily_sales_by_store(external_df, year - 1, month)
+    ext_store = dl.EXTERNAL_SALES_STORE
+    show_external = bool(ext_this or ext_last)
+
+    def get(src: dict, day: int, store: str) -> float | None:
+        return src.get((day, store))
+
+    def total(src: dict, day: int) -> float | None:
+        vals = [src[(day, s)] for s in stores if (day, s) in src]
+        return sum(vals) if vals else None
+
+    def range_sum(values: list[float | None]) -> float | None:
+        vals = [v for v in values if v is not None]
+        return sum(vals) if vals else None
+
+    def num(v: float | None) -> str:
+        return "—" if v is None else f"{v:,.0f}"
+
+    def ratio(t: float | None, l: float | None) -> str:
+        if t is None or l is None or l <= 0:
+            return ""
+        p = t / l * 100
+        return f'<span class="{"up" if p >= 100 else "down"}">{p:.1f}%</span>'
+
+    def cell(t: float | None, l: float | None, cls: str = "") -> str:
+        return (
+            f'<td class="{cls}"><div class="t">{num(t)}</div>'
+            f'<div class="l">{num(l)}</div><div class="r">{ratio(t, l)}</div></td>'
+        )
+
+    gap = '<td class="gap"></td>'
+    header = ['<th class="dayh">日</th>', '<th class="toth">合計</th>']
+    header += [f"<th>{html_lib.escape(STORE_SHORT_LABELS.get(s, s))}</th>" for s in stores]
+    if show_external:
+        header += ['<th class="gap"></th>', f'<th class="exth">{html_lib.escape(ext_store)}</th>']
+
+    body = []
+    for day in range(1, days + 1):
+        future = day > cutoff
+        weekday = date(year, month, day).weekday()
+        wcls = "sat" if weekday == 5 else "sun" if weekday == 6 else ""
+        rcls = "latest" if day == cutoff else ("future" if future else "")
+
+        def this_val(src: dict, store: str | None = None) -> float | None:
+            if future:
+                return None
+            return total(src, day) if store is None else get(src, day, store)
+
+        tds = [cell(this_val(this_year), total(last_year, day), "tot")]
+        tds += [cell(this_val(this_year, s), get(last_year, day, s)) for s in stores]
+        if show_external:
+            tds += [gap, cell(this_val(ext_this, ext_store), get(ext_last, day, ext_store), "ext")]
+        body.append(
+            f'<tr class="{rcls}"><th class="day {wcls}">{day}<small>({WEEKDAY_JP[weekday]})</small></th>'
+            f'{"".join(tds)}</tr>'
+        )
+
+    upto = range(1, cutoff + 1)
+    mtd = [cell(range_sum([total(this_year, d) for d in upto]), range_sum([total(last_year, d) for d in upto]), "tot")]
+    mtd += [
+        cell(range_sum([get(this_year, d, s) for d in upto]), range_sum([get(last_year, d, s) for d in upto]))
+        for s in stores
+    ]
+    full = [f'<td class="tot"><div class="l">{num(range_sum([total(last_year, d) for d in range(1, days + 1)]))}</div></td>']
+    full += [
+        f'<td><div class="l">{num(range_sum([get(last_year, d, s) for d in range(1, days + 1)]))}</div></td>'
+        for s in stores
+    ]
+    if show_external:
+        mtd += [gap, cell(
+            range_sum([get(ext_this, d, ext_store) for d in upto]),
+            range_sum([get(ext_last, d, ext_store) for d in upto]),
+            "ext",
+        )]
+        full += [gap, f'<td class="ext"><div class="l">'
+                 f'{num(range_sum([get(ext_last, d, ext_store) for d in range(1, days + 1)]))}</div></td>']
+
+    data_cols = len(stores) + 1 + (1 if show_external else 0)
+    min_width = 64 + data_cols * 92 + (14 if show_external else 0)
+    cutoff_note = f"青枠＝基準日（{month}/{cutoff}）" if 1 <= cutoff <= days else ""
+    return f"""
+    <style>
+      .gdt-note {{ color:#777; font-size:.82rem; margin:0 0 8px; display:flex; gap:16px; flex-wrap:wrap; }}
+      .gdt-note .up {{ color:#1a8a3a; }} .gdt-note .down {{ color:#d62728; }}
+      .gdt-scroll {{ overflow:auto; max-height:{max_height}; border:1px solid #e6e6e6; border-radius:10px; }}
+      .gdt {{ border-collapse:separate; border-spacing:0; table-layout:fixed; width:100%;
+              min-width:{min_width}px; font-size:.74rem; margin:0 !important; }}
+      .gdt col.dayc {{ width:64px; }} .gdt col.gapc {{ width:14px; }}
+      .gdt thead th {{ position:sticky; top:0; z-index:2; background:#4d4d4d; color:#fff; padding:8px 4px;
+                       font-weight:700; text-align:center; white-space:nowrap; border:none; }}
+      .gdt thead th.toth {{ background:{ACCENT_COLOR}; }}
+      .gdt thead th.exth {{ background:#7a7a7a; }}
+      .gdt thead th.dayh {{ left:0; z-index:4; }}
+      .gdt th.day {{ position:sticky; left:0; z-index:1; background:#f6f6f6; text-align:center; padding:4px;
+                     font-size:.9rem; white-space:nowrap; border:none; border-bottom:1px solid #eee; }}
+      .gdt th.day small {{ font-size:.68rem; margin-left:1px; }}
+      .gdt th.sat {{ color:{KPI_BLUE}; }} .gdt th.sun {{ color:#d62728; }}
+      .gdt td {{ text-align:right; padding:4px 6px; border:none; border-bottom:1px solid #eee;
+                 border-left:1px solid #f2f2f2; white-space:nowrap; line-height:1.3; background:#fff; }}
+      .gdt td.tot {{ background:#fff8ef; }}
+      .gdt td.ext {{ background:#f7f7f7; border-left:1px solid #e0e0e0; }}
+      .gdt .gap {{ background:#fff !important; border:none !important; padding:0; }}
+      .gdt .t {{ font-weight:700; font-size:.8rem; }}
+      .gdt .l {{ color:#8a8a8a; }}
+      .gdt .r {{ font-weight:700; min-height:1em; }}
+      .gdt .up {{ color:#1a8a3a; }} .gdt .down {{ color:#d62728; }}
+      .gdt tr.latest th.day, .gdt tr.latest td:not(.gap) {{
+        box-shadow: inset 0 2px 0 {KPI_BLUE}, inset 0 -2px 0 {KPI_BLUE}; }}
+      .gdt tr.future td .t {{ color:#bbb; font-weight:400; }}
+      .gdt tfoot th, .gdt tfoot td {{ position:sticky; font-weight:700; }}
+      .gdt tfoot tr.mtd th, .gdt tfoot tr.mtd td:not(.gap) {{ bottom:34px; z-index:2; border-top:2px solid #4d4d4d; background:#fff3e0;
+        height:60px; box-sizing:border-box; }}
+      .gdt tfoot tr.full th, .gdt tfoot tr.full td:not(.gap) {{ bottom:0; z-index:2; background:#f2f2f2; height:34px;
+        box-sizing:border-box; padding-top:0; padding-bottom:0; vertical-align:middle; }}
+      .gdt tfoot tr .gap {{ position:sticky; z-index:2; }}
+      .gdt tfoot tr.mtd .gap {{ bottom:34px; }} .gdt tfoot tr.full .gap {{ bottom:0; }}
+      .gdt tfoot th {{ left:0; z-index:3 !important; text-align:center; padding:4px; white-space:nowrap; border:none; }}
+    </style>
+    <div class="gdt-note">
+      <span>{year}年{month}月（単位：円）</span>
+      <span>各マス：<b>上段＝今年</b>／中段＝昨年同日／下段＝対比（<span class="up">100%以上</span>・<span class="down">100%未満</span>）</span>
+      <span>{cutoff_note}</span>
+    </div>
+    <div class="gdt-scroll"><table class="gdt">
+      <colgroup><col class="dayc">{'<col>' * (len(stores) + 1)}{'<col class="gapc"><col>' if show_external else ''}</colgroup>
+      <thead><tr>{"".join(header)}</tr></thead>
+      <tbody>{"".join(body)}</tbody>
+      <tfoot>
+        <tr class="mtd"><th>累計<br><small>1〜{cutoff}日</small></th>{"".join(mtd)}</tr>
+        <tr class="full"><th>昨年月計</th>{"".join(full)}</tr>
+      </tfoot>
+    </table></div>
+    """
+
+
+@st.dialog("グループ日別売上（表）", width="large")
+def show_group_daily_table_dialog(table_html: str) -> None:
+    st.markdown(
+        """
+        <style>
+          .stDialog > div:has(.gdt) { width: 98vw !important; max-width: 98vw !important; }
+          [role="dialog"]:has(.gdt) { width: 100% !important; max-width: 100% !important; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(table_html, unsafe_allow_html=True)
+
+
+def render_group_daily_heading(view: str, table_html: str | None) -> None:
+    """「グループ日別売上」の見出しと、グラフ/表の切り替えボタン（表のときは
+    全画面ボタンも）を横並びで表示する。"""
+    is_table = view == "table"
+    st.markdown(
+        f"""
+        <style>
+          .st-key-gd_heading_row div[data-testid="stHorizontalBlock"] {{ align-items:center !important; }}
+          .st-key-gd_btn_row div[data-testid="stHorizontalBlock"] {{
+            flex-wrap:nowrap !important; gap:8px !important; justify-content:flex-end !important;
+          }}
+          .st-key-gd_btn_row div[data-testid="stColumn"] {{
+            flex:0 0 auto !important; width:auto !important; min-width:0 !important;
+          }}
+          .st-key-gd_view_graph_btn button, .st-key-gd_view_table_btn button, .st-key-gd_fullscreen_btn button {{
+            font-weight:700 !important; white-space:nowrap !important; border-radius:10px !important;
+          }}
+          .st-key-gd_view_{'table' if is_table else 'graph'}_btn button {{
+            background:{KPI_BLUE} !important; color:#fff !important; border-color:{KPI_BLUE} !important;
+          }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    with st.container(key="gd_heading_row"):
+        title_col, btn_col = st.columns([3, 2])
+        with title_col:
+            st.markdown("#### グループ日別売上（今年 vs 前年同月）")
+        with btn_col, st.container(key="gd_btn_row"):
+            cols = st.columns(3 if is_table else 2)
+            with cols[0]:
+                if st.button("📊 グラフ", key="gd_view_graph_btn") and is_table:
+                    st.session_state["group_daily_view"] = "graph"
+                    st.rerun()
+            with cols[1]:
+                if st.button("📋 表", key="gd_view_table_btn") and not is_table:
+                    st.session_state["group_daily_view"] = "table"
+                    st.rerun()
+            if is_table:
+                with cols[2]:
+                    if st.button("⛶ 全画面", key="gd_fullscreen_btn"):
+                        show_group_daily_table_dialog(table_html)
+
+
 def store_display_label(selected: list[str], all_stores: list[str]) -> str:
     """サイドバーの店舗選択状況を、バッジ表示用の短い文字列にする。"""
     if not selected or len(selected) == len(all_stores):
@@ -1563,14 +1793,15 @@ with st.container(key="gift_report_link"):
 st.title("売上ダッシュボード")
 st.caption("決まったフォルダに置かれた日次売上Excelを自動集計するプロトタイプです。")
 
-_notice_start = date(2026, 10, 5)
+_notice_start = date(2026, 12, 15)
 if _notice_start <= today_jst() < _notice_start + timedelta(days=7):
     st.markdown(
         """
         <div style="background:#4d4d4d; color:#ffffff; border-radius:10px;
                     padding:14px 18px; margin:4px 0 20px 0; font-size:0.95rem; line-height:1.6;">
-          📢 売上サマリーのカードの仕様を変更しました。月末着地予測は「月進捗」の
-          メーターに一本化し、4枚目のカードは前年同月比の表示に変わりました。
+          📢 「グループ日別売上」に表形式を追加しました。見出し右の「📋 表」ボタンで、
+          日付（縦）×店舗（横）の売上を、今年・昨年・対比で一覧できます。
+          「⛶ 全画面」ボタンで表を大きく表示できます。
         </div>
         """,
         unsafe_allow_html=True,
@@ -1910,59 +2141,10 @@ render_kpi_grid([
 
 st.divider()
 
-left, right = st.columns([2, 1])
+group_daily_view = st.session_state.get("group_daily_view", "graph")
 
-with left:
-    st.markdown("#### グループ日別売上（今年 vs 前年同月）")
-    series = dl.yoy_daily_series(filtered, target_year, target_month)
-    fig = go.Figure()
-    fig.add_bar(
-        x=series["day"], y=series["this_year"],
-        name=f"{target_year}年{target_month}月", marker_color=KPI_BLUE,
-    )
-    fig.add_bar(
-        x=series["day"], y=series["last_year"],
-        name=f"{target_year - 1}年{target_month}月", marker_color=COMPARISON_COLOR,
-    )
-    fig.update_layout(
-        barmode="group",
-        xaxis_title="日",
-        yaxis_title="売上金額（円）",
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-        margin=dict(l=10, r=10, t=30, b=10),
-        height=380,
-    )
-    with st.container(key="daily_chart_pc"):
-        st.plotly_chart(
-            apply_pc_chart_style(fig, x_suffix="日"), use_container_width=True, config={"displayModeBar": False}
-        )
-    with st.container(key="daily_chart_mobile"):
-        fig_mobile_scroll, mobile_scroll_width = to_mobile_scrollable_chart(fig, len(series["day"]), x_suffix="日")
-        # StreamlitのstElementContainerには`max-width:100%`が既定でかかっており、
-        # widthを指定しても親要素の幅までしか広がらない（横スクロールが働かない）
-        # ため、このグラフ分だけ固定幅になるよう上書きする。
-        st.markdown(
-            f"""
-            <style>
-              .st-key-daily_chart_mobile .stElementContainer:has(.stPlotlyChart) {{
-                width: {mobile_scroll_width}px !important;
-                max-width: none !important;
-                flex: none !important;
-              }}
-              /* グラフ直後の「横にスワイプすると...」の注意書きは、既定の余白のままだと
-                 グラフから離れすぎて、下にある「月進捗」セクションの説明のように
-                 誤解されやすいため、グラフのすぐ下にくっつける */
-              .st-key-daily_chart_mobile .stElementContainer:has(.stPlotlyChart) + .stElementContainer {{
-                margin-top: -14px !important;
-              }}
-            </style>
-            """,
-            unsafe_allow_html=True,
-        )
-        st.plotly_chart(fig_mobile_scroll, width=mobile_scroll_width, config={"displayModeBar": False})
-        st.caption("← 横にスワイプすると全期間を見られます")
 
-with right:
+def render_month_progress_section() -> None:
     st.markdown("#### 月進捗")
     render_progress_bar(
         progress["mtd_total"],
@@ -1973,6 +2155,72 @@ with right:
         progress["avg_daily"],
     )
     st.caption(f"月末着地予測は{forecast_note}で算出")
+
+
+if group_daily_view == "table":
+    # 表は店舗数ぶん横に長いので、画面の横幅いっぱいを使い、月進捗は表の下に回す
+    table_stores = order_stores(filtered["store"].unique().tolist())
+    table_args = (filtered, external_records, table_stores, target_year, target_month, as_of)
+    render_group_daily_heading(
+        group_daily_view, build_group_daily_table_html(*table_args, max_height="82vh")
+    )
+    st.markdown(build_group_daily_table_html(*table_args, max_height="70vh"), unsafe_allow_html=True)
+    progress_col, _ = st.columns([1, 2])
+    with progress_col:
+        render_month_progress_section()
+else:
+    left, right = st.columns([2, 1])
+    with left:
+        render_group_daily_heading(group_daily_view, None)
+        series = dl.yoy_daily_series(filtered, target_year, target_month)
+        fig = go.Figure()
+        fig.add_bar(
+            x=series["day"], y=series["this_year"],
+            name=f"{target_year}年{target_month}月", marker_color=KPI_BLUE,
+        )
+        fig.add_bar(
+            x=series["day"], y=series["last_year"],
+            name=f"{target_year - 1}年{target_month}月", marker_color=COMPARISON_COLOR,
+        )
+        fig.update_layout(
+            barmode="group",
+            xaxis_title="日",
+            yaxis_title="売上金額（円）",
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            margin=dict(l=10, r=10, t=30, b=10),
+            height=380,
+        )
+        with st.container(key="daily_chart_pc"):
+            st.plotly_chart(
+                apply_pc_chart_style(fig, x_suffix="日"), use_container_width=True, config={"displayModeBar": False}
+            )
+        with st.container(key="daily_chart_mobile"):
+            fig_mobile_scroll, mobile_scroll_width = to_mobile_scrollable_chart(fig, len(series["day"]), x_suffix="日")
+            # StreamlitのstElementContainerには`max-width:100%`が既定でかかっており、
+            # widthを指定しても親要素の幅までしか広がらない（横スクロールが働かない）
+            # ため、このグラフ分だけ固定幅になるよう上書きする。
+            st.markdown(
+                f"""
+                <style>
+                  .st-key-daily_chart_mobile .stElementContainer:has(.stPlotlyChart) {{
+                    width: {mobile_scroll_width}px !important;
+                    max-width: none !important;
+                    flex: none !important;
+                  }}
+                  /* グラフ直後の「横にスワイプすると...」の注意書きは、既定の余白のままだと
+                     グラフから離れすぎて、下にある「月進捗」セクションの説明のように
+                     誤解されやすいため、グラフのすぐ下にくっつける */
+                  .st-key-daily_chart_mobile .stElementContainer:has(.stPlotlyChart) + .stElementContainer {{
+                    margin-top: -14px !important;
+                  }}
+                </style>
+                """,
+                unsafe_allow_html=True,
+            )
+            st.plotly_chart(fig_mobile_scroll, width=mobile_scroll_width, config={"displayModeBar": False})
+            st.caption("← 横にスワイプすると全期間を見られます")
+    with right:
+        render_month_progress_section()
 
 st.divider()
 

@@ -28,7 +28,7 @@ def card(r,sec):
 def gk(r):
     u=SHOP%r['id']
     return ('      <a class="gk-card" href="%s" target="_blank" rel="noopener"><span class="gk-ph">%s</span><span class="gk-bd">'
-            '<span class="gk-nm">%s</span><span class="gk-sp">%s</span><span class="gk-now"><i>感謝デー価格</i>%s</span><span class="gk-btn">購入はコチラ</span></span></a>')%(u,img(r),nm(r),sp(r),pr(r))
+            '<span class="gk-nm">%s</span><span class="gk-sp">%s</span><span class="gk-now"><i>感謝デー価格</i>%s<em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>')%(u,img(r),nm(r),sp(r),pr(r))
 h=open(p,encoding='utf-8').read()
 for sec in sorted(set(r['sec'] for r in rows)):
     body='\n'.join(gk(r) if sec=='genkai' else card(r,sec) for r in rows if r['sec']==sec)

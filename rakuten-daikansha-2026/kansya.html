@@ -2185,9 +2185,81 @@ body.h1 .rkp .shout .big{margin-top:2px!important;line-height:1!important}
 .eto-rib::after{border-top-color:#07451f!important}
 /* PC右：キャンペーンを見るボタンを黄色 */
 .rk-pz .go{background:#ffe100!important;color:#0b3c82!important;box-shadow:0 3px 0 #d9b800}
+
+/* ===== 2026-12-16 修正：新ウイスキー gate ＋限界超価格4品 ===== */
+.rkgate{position:relative;overflow:hidden;padding:52px 16px 56px;text-align:center;color:#eef3f1;
+  background:radial-gradient(ellipse at 70% 0,#2f6a66 0,transparent 60%),linear-gradient(160deg,#16403f,#0b2928 60%,#071c1b)}
+.rkgate::before{content:"";position:absolute;inset:14px;border:1px solid #c9a95a66;pointer-events:none}
+.gt-in{position:relative;max-width:620px;margin:0 auto}
+.gt-new{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(14px,4cqw,18px);color:#f2d68a;letter-spacing:.06em}
+.gt-new span{font-family:Jost,sans-serif;font-weight:800;font-size:.85em;background:linear-gradient(#f6e2a6,#c9a24a);color:#1b2a28;padding:3px 10px;border-radius:3px;letter-spacing:.12em}
+.gt-catch{margin-top:14px;font-weight:900;font-size:clamp(14px,4cqw,18px);color:#fff}
+.gt-ttl{margin-top:10px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;font-size:clamp(26px,7.6cqw,44px);line-height:1.35;letter-spacing:.04em;
+  background:linear-gradient(180deg,#fff7d6,#f0cf7a 45%,#c99a3a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.gt-ttl b{font-weight:900;font-size:1.18em}
+.gt-ttl::after{content:"";display:block;width:120px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,#d8b86a,transparent)}
+.gt-vis{display:block;margin-top:20px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #c9a95a88,0 14px 30px #0008;line-height:0}
+.gt-vis img{width:100%;height:auto;display:block;transition:transform .6s}
+.gt-vis:hover img{transform:scale(1.03)}
+.gt-lead{margin-top:22px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;font-size:clamp(14px,3.9cqw,17px);line-height:1.95}
+.gt-lead b{color:#f2d68a}
+.gt-box{margin-top:20px;text-align:left;background:#ffffff0d;border:1px solid #c9a95a55;border-radius:8px;padding:16px 18px;font-size:clamp(12.5px,3.4cqw,14px);line-height:1.9;color:#d9e4e1}
+.gt-box p+p{margin-top:8px}
+.gt-btn{display:flex;align-items:center;justify-content:center;gap:10px;max-width:420px;height:58px;margin:26px auto 0;border-radius:99px;text-decoration:none;
+  background:linear-gradient(#f6e2a6,#d9b25a 55%,#b88a2e);color:#1b2a28;font-weight:900;font-size:18px;box-shadow:0 5px 0 #7a5a18,0 10px 20px #0006}
+.gt-btn::after{content:"";width:9px;height:9px;border-top:3px solid #1b2a28;border-right:3px solid #1b2a28;transform:rotate(45deg)}
+.gt-btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #7a5a18}
+.rkgate .gt-new{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;color:#f2d68a!important;-webkit-text-fill-color:#f2d68a;font-family:"Noto Sans JP","Hiragino Sans",Meiryo,sans-serif!important;transform:none!important}
+.rkgate .gt-catch{font-family:"Noto Sans JP","Hiragino Sans",Meiryo,sans-serif!important}
+.rkgate .gt-new span{color:#1b2a28!important;-webkit-text-fill-color:#1b2a28!important;text-shadow:none!important}
+/* 限界超価格の2コマ：価格は干支と同じ見た目 */
+.gk-2 .gk-now{display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 4px;background:none!important;clip-path:none!important;padding:0!important;margin-top:8px!important;color:#e60012!important;line-height:1}
+.gk-2 .gk-now::before,.gk-2 .gk-now::after{display:none!important}
+.gk-2 .gk-now i{position:static!important;transform:none!important;display:inline-block;flex-basis:auto!important;width:auto!important;margin:0 4px 4px 0!important;font-style:normal;font-size:11px;font-weight:900;background:#e60012!important;color:#fff!important;padding:4px 7px;border-radius:3px;align-self:center;box-shadow:none!important}
+.gk-2 .gk-now b{font-family:Jost,sans-serif;font-weight:800;font-size:clamp(26px,7.4cqw,40px)!important;color:#e60012!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+.gk-2 .gk-now small{font-size:13px!important;font-weight:700;color:#1a2440!important}
+.gk-2 .gk-now em{font-style:normal;font-size:12px;font-weight:700;color:#1a2440}
+.rkgk .gk-now em{font-style:normal}
+.gk-2 .gk-now{white-space:normal!important;overflow:visible!important}
+@container (max-width:559px){
+  .gk-2 .gk-now{display:block!important}
+  .gk-2 .gk-now i{display:table!important;margin:0 0 4px!important}
+  .gk-2 .gk-now b{font-size:clamp(24px,7cqw,34px)!important}
+  .gk-2 .gk-now em{font-size:11px}
+}
+/* ===== 2026-12-16 修正：TOP の開催前表示 ===== */
+.rk-cd{position:relative;width:min(86%,460px);margin:16px auto 0;background:#fff;border-radius:16px;overflow:hidden;text-align:center;
+  box-shadow:0 0 0 4px #e60012,0 8px 0 4px #8a0009,0 14px 24px #0b3c8244}
+.cd-band{background:#e60012;color:#fff;font-weight:900;font-size:clamp(14px,4.2cqw,20px);padding:8px 10px;letter-spacing:.06em}
+.cd-main{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:6px 12px 10px;color:#0b3c82;font-family:"Dela Gothic One",sans-serif;line-height:1}
+.cd-main .l{font-size:clamp(18px,5.4cqw,28px)}
+.cd-main .r{font-size:clamp(20px,6cqw,32px)}
+.cd-main b{font-family:Jost,sans-serif;font-weight:800;font-size:2.6em;color:#e60012;margin:0 .06em;vertical-align:-.06em;
+  -webkit-text-stroke:.04em #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 0 #0b3c82)}
+.rk-cd.on .cd-band{animation:pulse 1.2s ease-in-out infinite}
+.rk-cd.end{box-shadow:0 0 0 4px #0b3c82,0 8px 0 4px #062552,0 14px 24px #0b3c8244}
+.rk-cd.end .cd-band{background:#0b3c82}
+.rk-cd.end .cd-main{padding:16px 12px 18px;white-space:nowrap}.rk-cd.end .cd-main b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.05em;-webkit-text-stroke:0;filter:none;vertical-align:0}
+/* ===== 2026-12-16 修正：TOP のカレンダータイマー（日めくり、body の cal2） ===== */
+.cd-ttl{margin-top:10px;font-family:"Dela Gothic One",sans-serif;color:#0b3c82;font-size:clamp(16px,4.6cqw,22px);line-height:1}
+.cd-tm{display:flex;align-items:flex-start;justify-content:center;gap:6px;padding:10px 12px 14px}
+.cd-tm .u{display:flex;flex-direction:column;align-items:center;gap:5px}
+.cd-tm .pg{position:relative;display:grid;place-items:center}
+.cd-tm b{font-family:Jost,sans-serif;font-weight:800;line-height:1}
+.cd-tm i{font-style:normal;font-weight:900;font-size:12px;color:#0b3c82}
+.cd-tm .sep{font-family:Jost,sans-serif;font-weight:800;font-size:28px;color:#0b3c82;margin-top:14px}
+.rk-cd.on .cd-band{padding:14px 10px;font-size:clamp(18px,5.4cqw,26px)}
+/* cal2：日めくりカレンダー（赤い見出し＋リング） */
+body.cal2 .cd-tm .u{gap:0}
+body.cal2 .cd-tm .pg{width:72px;height:82px;border-radius:6px;background:#fff;box-shadow:0 0 0 2px #0b3c82,0 4px 0 2px #0b3c82;overflow:visible;padding-top:20px}
+body.cal2 .cd-tm .pg::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;border-radius:6px 6px 0 0;background:#e60012}
+body.cal2 .cd-tm .pg::after{content:"";position:absolute;top:-7px;left:14px;right:14px;height:14px;background:radial-gradient(circle,#fff 0 3px,#0b3c82 3.5px 5px,transparent 5.5px) left/14px 14px no-repeat,radial-gradient(circle,#fff 0 3px,#0b3c82 3.5px 5px,transparent 5.5px) right/14px 14px no-repeat}
+body.cal2 .cd-tm b{font-size:44px;color:#e60012}
+body.cal2 .cd-tm i{order:-1;position:relative;z-index:1;margin-bottom:-18px;color:#fff;font-size:11px;letter-spacing:.1em;height:18px;line-height:18px;margin-top:3px}
+body.cal2 .cd-tm .sep{color:#e60012;margin-top:30px}
 </style>
 </head>
-<body class="vA tC h1">
+<body class="vA tC h1 cal2">
 <div class="side side-l" aria-label="ページ案内">
   <div class="side-in">
     <a class="side-logo" href="https://www.rakuten.co.jp/bigbossshibazaki/" target="_blank" rel="noopener"><img src="img/logo.jpg" alt="酒のビッグボス 楽天市場店" width="600" height="402"></a>
@@ -2251,7 +2323,7 @@ body.h1 .rkp .shout .big{margin-top:2px!important;line-height:1!important}
     <p class="rk-p3"><span class="zen">全品</span><span class="pt">ポイント</span><span class="n3">3</span><span class="bai">倍</span></p>
     <p class="rk-ent">※エントリー不要</p>
     <p class="rk-now"><span class="lb">今月は</span><span class="nobr"><span class="num">12.18</span><span class="dw">金</span></span><span class="ar">→</span><span class="nobr"><span class="num">12.20</span><span class="dw">日</span></span></p>
-    <p class="status rk-st" id="status">12月18日（金）0:00 スタート！</p>
+    <div class="rk-cd" id="status"><p class="cd-band">12月18日（金）0:00 スタート！</p><p class="cd-main"><span class="l">開催まで</span><span class="r">あと<b>2</b>日</span></p></div>
     <div class="cans" aria-hidden="true">
       <img src="img/kurolabel.png" alt="" width="360" height="619">
       <img src="img/ichiban.png" alt="" width="348" height="640">
@@ -2354,8 +2426,10 @@ body.h1 .rkp .shout .big{margin-top:2px!important;line-height:1!important}
       </div>
       <div class="gk-2">
       <!--GEN:genkai-->
-      <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297517/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/vm3.png" alt="サントリー プレミアムモルツ 飲み比べ VM3S" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM3S</span><span class="gk-sp">ギフトセット</span><span class="gk-now"><i>感謝デー価格</i><b>2,639</b><small>円</small></span><span class="gk-btn">購入はコチラ</span></span></a>
-      <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297494/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/vm5.png" alt="サントリー プレミアムモルツ 飲み比べ VM5S" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM5S</span><span class="gk-sp">ギフトセット</span><span class="gk-now"><i>感謝デー価格</i><b>4,469</b><small>円</small></span><span class="gk-btn">購入はコチラ</span></span></a>
+      <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297517/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/vm3.png" alt="サントリー プレミアムモルツ 飲み比べ VM3S" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM3S</span><span class="gk-sp">ギフトセット</span><span class="gk-now"><i>感謝デー価格</i><b>2,639</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
+      <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297494/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/vm5.png" alt="サントリー プレミアムモルツ 飲み比べ VM5S" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM5S</span><span class="gk-sp">ギフトセット</span><span class="gk-now"><i>感謝デー価格</i><b>4,469</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
+      <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880217808-f2/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/kuro-xdeep.png" alt="サッポロ 黒ラベル エクストラディープ" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サッポロ</span> 黒ラベル エクストラディープ</span><span class="gk-sp">350ml×2ケース</span><span class="gk-now"><i>感謝デー価格</i><b>8,799</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
+      <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777457508-1/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/old-eto.png" alt="サントリー オールド 干支 未歳ラベル" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> オールド 干支 未歳ラベル</span><span class="gk-sp">700ml</span><span class="gk-now"><i>感謝デー価格</i><b>2,555</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
       <!--/GEN:genkai-->
       </div>
     </div>
@@ -2460,6 +2534,21 @@ body.h1 .rkp .shout .big{margin-top:2px!important;line-height:1!important}
 </section>
 
 <!-- ========== アウトレットSALE（商品一覧の一番下。バナー案 o1〜o3） ========== -->
+<section class="rkgate" id="gate">
+  <div class="gt-in">
+    <p class="gt-new"><span>NEW</span>2027年2月9日（火）新発売</p>
+    <p class="gt-catch">ウイスキー好き必見。サントリー新作発表！</p>
+    <h2 class="gt-ttl">サントリー<b>8年ぶり</b>の<br>新ウイスキー誕生</h2>
+    <a class="gt-vis" href="https://search.rakuten.co.jp/search/mall/%E3%82%B5%E3%83%B3%E3%83%88%E3%83%AA%E3%83%BC%E3%80%80%E3%82%A6%E3%82%A4%E3%82%B9%E3%82%AD%E3%83%BC%E3%80%80%E3%82%B2%E3%83%BC%E3%83%88/?sf=1&amp;sid=224915" target="_blank" rel="noopener"><img src="img/gate.jpg" alt="サントリーウイスキー gate 好奇心の扉をひらくウイスキー 700ml" width="714" height="531" loading="lazy"></a>
+    <p class="gt-lead">サントリーが放つ、8年ぶりの新ウイスキーブランド。<br>なめらかな口当たり、芳醇な甘みと長くふくよかな余韻を<br><b>ご予約購入でいち早く</b>お楽しみください。</p>
+    <div class="gt-box">
+      <p>ボウモア蒸溜所や山崎蒸溜所などのモルトウイスキー原酒と、知多蒸溜所などのグレーンウイスキー原酒をブレンドしたブレンデッドウイスキーです。</p>
+      <p>スコッチウイスキーとジャパニーズウイスキーの組み合わせで、なめらかでシルキーな口当たり、芳醇でリッチな甘みと長くふくよかな余韻を実現しました。</p>
+      <p>飲みやすさと本格感を両立させた味わいをお楽しみいただけます。</p>
+    </div>
+    <a class="gt-btn" href="https://search.rakuten.co.jp/search/mall/%E3%82%B5%E3%83%B3%E3%83%88%E3%83%AA%E3%83%BC%E3%80%80%E3%82%A6%E3%82%A4%E3%82%B9%E3%82%AD%E3%83%BC%E3%80%80%E3%82%B2%E3%83%BC%E3%83%88/?sf=1&amp;sid=224915" target="_blank" rel="noopener">ご予約はコチラ</a>
+  </div>
+</section>
 <section class="sec ol" id="outlet">
   <div class="wrap">
     <div class="olb o2 a2">
@@ -2520,10 +2609,15 @@ var START=new Date('2026-12-18T00:00:00+09:00'), END=new Date('2026-12-21T00:00:
     else if(now>=from){d.classList.add('today');d.insertAdjacentHTML('afterbegin','<span class="flag">配布中</span>');}
   });
   var s=document.getElementById('status'),ss=document.getElementById('sideSt'),dd=Math.ceil((START-now)/864e5);
-  if(now>=END){s.textContent='今月の感謝デーは終了しました';s.className='status rk-st end';ss.textContent='今月の感謝デーは終了しました';ss.className='side-st rk-sst end';
+  function tm(t){var ms=Math.max(0,t-new Date()),d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
+    function u(v,l){v=('0'+v).slice(-2);return '<span class="u"><span class="pg"><b>'+v+'</b></span><i>'+l+'</i></span>'}
+    return u(d,'日')+'<span class="sep">:</span>'+u(hh,'時間')+'<span class="sep">:</span>'+u(mm,'分')}
+  if(now>=END){s.className='rk-cd end';s.innerHTML='<p class="cd-band">今月の感謝デーは終了しました</p><p class="cd-main"><span class="l">次回も</span><span class="r">毎月<b>18・19・20</b>日</span></p>';
     [].forEach.call(document.querySelectorAll('#coupon .tk'),function(t){t.classList.add('off')});}
-  else if(now>=START){s.textContent='ただいま開催中！';s.className='status rk-st on';ss.textContent='お客様感謝デー 開催中！';ss.className='side-st rk-sst on';}
-  else if(dd<=30){ss.innerHTML='開催まであと<span class="num">'+dd+'</span>日';}
+  else if(now>=START){s.style.display='none';ss.textContent='お客様感謝デー 開催中！';ss.className='side-st rk-sst on';}
+  else{var draw=function(){s.innerHTML='<p class="cd-band">12月18日（金）0:00 スタート！</p><p class="cd-ttl">開催まで あと</p><div class="cd-tm">'+tm(START)+'</div>'};draw();
+    var iv=setInterval(function(){if(new Date()>=START){clearInterval(iv);location.reload();return}draw()},20000);
+    if(dd<=30){ss.innerHTML='開催まであと<span class="num">'+dd+'</span>日';}}
 })();
 
 /* 限界超価格：画面に入ったら「どどーん」 */

@@ -2273,6 +2273,19 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
 /* バナーの上下にすき間 */
 .rk-bns{display:flex;flex-direction:column;gap:16px;padding:20px 0;background:#fff}
 .rk-bns .rk-bn{margin:0}
+/* 2026-12-16 価格を右寄せ・感謝デー価格を大きく */
+.eto-pr{justify-content:flex-end}
+.eto-pr i{font-size:16px;padding:6px 10px;letter-spacing:.04em}
+.gk-2 .gk-now{justify-content:flex-end!important;text-align:right}
+.gk-2 .gk-now i{font-size:14px!important;padding:5px 9px!important;letter-spacing:.04em}
+.eto-pr{flex-wrap:nowrap;white-space:nowrap}
+.eto-pr i,.gk-2 .gk-now i{white-space:nowrap}
+.gk-2 .gk-now{display:block!important;white-space:nowrap!important;align-self:stretch!important;width:auto!important;max-width:none!important;text-align:right!important}
+.gk-2 .gk-now i{display:table!important;margin:0 0 5px auto!important}
+@container (max-width:559px){
+  .eto-pr i{font-size:14px}
+  .gk-2 .gk-now i{margin:0 0 5px auto!important;font-size:13px!important}
+}
 </style>
 </head>
 <body class="vA tC h1 cal2">

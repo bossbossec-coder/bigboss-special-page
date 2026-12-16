@@ -2077,7 +2077,7 @@ body.h1 .p5 .shout .big em{-webkit-text-stroke:.14em #0b3c82}
 
 /* ===== 2026-12-16 修正3 ===== */
 /* 1万ポイントのバナー（上のティッカーの下） */
-.rk-bn{display:block;background:#fff;line-height:0}
+.rk-bn{display:block;background:#fff;line-height:0;text-decoration:none}
 .rk-bn img{display:block;width:100%;height:auto}
 .rk-bn:hover img{opacity:.9}
 /* 最後：お礼のブロック */
@@ -2385,6 +2385,43 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
 }
 @keyframes fkShine{0%,40%{background-position:-150% 0}60%,100%{background-position:250% 0}}
 @media (prefers-reduced-motion:reduce){.fk-bn.on .fk-pt,.fk-bn.on .fk-pt::after{animation:none}}
+/* ===== 2026-12-16 修正16 ===== */
+/* 18日バナーの下に「エントリーはこちら」（1万ポイントのバナーと同じ赤い帯） */
+.rk-bn18 .bn-ent{display:flex;text-decoration:none;-webkit-text-stroke:.035em #fff;align-items:center;justify-content:center;gap:.4em;height:clamp(40px,8.8cqw,64px);background:#f70104;color:#fff;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-weight:900;font-size:clamp(16px,4.4cqw,30px);letter-spacing:.04em;line-height:1}
+.rk-bn18 .bn-ent::after{content:"";flex:none;width:1.05em;height:1.05em;border-radius:50%}
+.rk-bn18 .bn-ent::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.5 5v10l8-5z' fill='%23f70104'/%3E%3C/svg%3E") center/100% no-repeat}
+/* 誕生日クーポン：はじめてと同じ高さ・文字の大きさ */
+.mb2.bd2 .mb-day{min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.mb2.bd2 .tk{min-height:120px}
+.mb2.bd2 .tk .amt b{font-size:clamp(52px,15cqw,76px)!important}
+.mb2.bd2 .tk .cnt span b{font-size:32px!important}
+.mb2.bd2 .tk .cnt span{font-size:14px;white-space:nowrap}
+/* 復活：大きく、左右に動く */
+.pz-back b{font-size:clamp(40px,12cqw,68px);animation:pzBack2 2.4s ease-in-out infinite}
+@keyframes pzBack2{
+  0%{transform:translateX(0) rotate(-6deg) scale(1)}
+  8%{transform:translateX(0) rotate(-6deg) scale(1.25)}
+  16%{transform:translateX(-18px) rotate(-12deg) scale(1.1)}
+  30%{transform:translateX(18px) rotate(0deg) scale(1.1)}
+  44%{transform:translateX(-12px) rotate(-10deg) scale(1.05)}
+  58%{transform:translateX(10px) rotate(-3deg) scale(1.05)}
+  70%,100%{transform:translateX(0) rotate(-6deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.pz-back b{animation:none}}
+/* ポイント5倍マーク（限界・干支・レモン） */
+.gk-ph,.eto-ph,.lmn .eto-img{position:relative}
+.pt5{position:absolute;top:4px;right:4px;z-index:3;width:78px;height:78px;clip-path:polygon(50.0% 0.0%,56.3% 6.4%,64.1% 2.0%,68.3% 10.0%,77.0% 7.9%,78.8% 16.7%,87.8% 17.3%,87.0% 26.2%,95.5% 29.2%,92.2% 37.6%,99.5% 42.9%,94.0% 50.0%,99.5% 57.1%,92.2% 62.4%,95.5% 70.8%,87.0% 73.8%,87.8% 82.7%,78.8% 83.3%,77.0% 92.1%,68.3% 90.0%,64.1% 98.0%,56.3% 93.6%,50.0% 100.0%,43.7% 93.6%,35.9% 98.0%,31.7% 90.0%,23.0% 92.1%,21.2% 83.3%,12.2% 82.7%,13.0% 73.8%,4.5% 70.8%,7.8% 62.4%,0.5% 57.1%,6.0% 50.0%,0.5% 42.9%,7.8% 37.6%,4.5% 29.2%,13.0% 26.2%,12.2% 17.3%,21.2% 16.7%,23.0% 7.9%,31.7% 10.0%,35.9% 2.0%,43.7% 6.4%);display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;
+  background:#ffe100;color:#e60012;line-height:1;font-family:"Hiragino Kaku Gothic StdN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-weight:700}
+.pt5 b{font-weight:700;font-size:24px;letter-spacing:-.03em}.pt5 b small{font-size:.62em;font-weight:700}
+.pt5>small{display:block;font-size:12px;font-weight:700;margin-top:1px}
+.lmn .pt5{top:10px;right:10px;width:clamp(84px,22cqw,112px);height:clamp(84px,22cqw,112px);background:#e60012;color:#fff;filter:drop-shadow(0 3px 4px #0005)}
+.lmn .pt5 b{font-size:clamp(26px,7cqw,36px)}.lmn .pt5>small{font-size:clamp(12px,3.4cqw,16px)}
+.pt5.don.on{animation:ptDon 3s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes ptDon{0%{transform:scale(0) rotate(-30deg)}10%{transform:scale(1.5) rotate(10deg)}18%{transform:scale(.9) rotate(-4deg)}26%{transform:scale(1.25) rotate(6deg)}34%{transform:scale(1) rotate(0)}40%{transform:scale(1.1)}46%,100%{transform:scale(1) rotate(0)}}
+.pt5.don:not(.on){transform:scale(0)}
+@media (prefers-reduced-motion:reduce){.pt5.don,.pt5.don.on{animation:none;transform:none}}
+/* 限界超価格：画面に見えたら動く（見えなくなったら最初に戻す） */
+#genkai:not(.go) .gk-main span,#genkai:not(.go) .gk-main::before,#genkai:not(.go) .gk-items,#genkai:not(.go) .gk-main .kira::before,#genkai:not(.go) .gk-main .star{animation:none!important}
 </style>
 </head>
 <body class="vA tC h1 cal2">
@@ -2469,7 +2506,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
   <span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span>
 </div></div>
 <div class="rk-bns">
-<a class="rk-bn rk-bn18" data-to="2026-12-19T00:00:00+09:00" href="https://event.rakuten.co.jp/campaign/rank/point/" target="_blank" rel="noopener"><img src="img/rakuten-18-goaiko.jpg" alt="毎月18日は楽天市場 ご愛顧感謝デー 全ショップ対象 ポイント最大4倍（ダイヤモンド会員様4倍・プラチナ会員様3倍・ゴールド会員様2倍）" width="1200" height="350" loading="lazy"></a>
+<a class="rk-bn rk-bn18" data-to="2026-12-19T00:00:00+09:00" href="https://event.rakuten.co.jp/campaign/rank/point/" target="_blank" rel="noopener"><img src="img/rakuten-18-goaiko.jpg" alt="毎月18日は楽天市場 ご愛顧感謝デー 全ショップ対象 ポイント最大4倍（ダイヤモンド会員様4倍・プラチナ会員様3倍・ゴールド会員様2倍）" width="1200" height="350" loading="lazy"><span class="bn-ent">エントリーはこちら</span></a>
 <a class="rk-bn" href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point.jpg" alt="12月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 12月1日（火）〜12月31日（木） ※エントリー不要！5,000円以上のお買い物から参加可能" width="1080" height="721" loading="lazy"></a>
 </div>
 
@@ -2542,7 +2579,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
           <div class="eto-img"><img src="img/eto-can.jpg" alt="プレミアムモルツ 干支デザイン缶" loading="lazy"></div>
         </div>
         <div class="eto-item">
-          <a class="eto-ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777423923/" target="_blank" rel="noopener"><img src="img/bpck3s.png" alt="サントリー プレミアムモルツ 干支デザイン BPCK3S" loading="lazy"></a>
+          <a class="eto-ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777423923/" target="_blank" rel="noopener"><span class="pt5"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/bpck3s.png" alt="サントリー プレミアムモルツ 干支デザイン BPCK3S" loading="lazy"></a>
           <div class="eto-bd">
             <p class="eto-k">12本すべてが干支デザイン缶</p>
             <p class="eto-nm">プレモル 干支デザインセット</p>
@@ -2557,7 +2594,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
       </div>
       <div class="gk-2">
       <!--GEN:genkai-->
-      <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297517/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/vm3.png" alt="サントリー プレミアムモルツ 飲み比べ VM3S" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM3S</span><span class="gk-sp">ギフトセット</span><span class="gk-now"><i>感謝デー価格</i><b>2,639</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
+      <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297517/" target="_blank" rel="noopener"><span class="gk-ph"><span class="pt5"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/vm3.png" alt="サントリー プレミアムモルツ 飲み比べ VM3S" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM3S</span><span class="gk-sp">ギフトセット</span><span class="gk-now"><i>感謝デー価格</i><b>2,639</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
       <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297494/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/vm5.png" alt="サントリー プレミアムモルツ 飲み比べ VM5S" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM5S</span><span class="gk-sp">ギフトセット</span><span class="gk-now"><i>感謝デー価格</i><b>4,469</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
       <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880217808-f2/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/kuro-xdeep.png" alt="サッポロ 黒ラベル エクストラディープ" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サッポロ</span> 黒ラベル エクストラディープ</span><span class="gk-sp">350ml×2ケース</span><span class="gk-now"><i>感謝デー価格</i><b>8,799</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
       <a class="gk-card" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777457508-1/" target="_blank" rel="noopener"><span class="gk-ph"><img src="img/old-eto.png" alt="サントリー オールド 干支 未歳ラベル" loading="lazy"></span><span class="gk-bd"><span class="gk-nm"><span class="mk">サントリー</span> オールド 干支 未歳ラベル</span><span class="gk-sp">700ml</span><span class="gk-now"><i>感謝デー価格</i><b>2,555</b><small>円</small><em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>
@@ -2589,7 +2626,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
       <h3>キャンペーン対象商品</h3>
       <div class="grid one">
       <!--GEN:present-->
-      <div class="card rkc"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880905958-sbl-2/" target="_blank" rel="noopener"><span class="pt">対象商品</span><img src="img/kurolabel.png" alt="サッポロ 黒ラベル" loading="lazy"></a><div class="bd"><p class="nm2"><span class="mk">サッポロ</span> 黒ラベル</p><p class="sp">350ml×2ケース</p><p class="rk-pr"><b>9,000</b><small>円</small></p><a class="rk-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880905958-sbl-2/" target="_blank" rel="noopener">購入はコチラ</a></div></div>
+      <div class="card rkc"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880905958-sbl-2/" target="_blank" rel="noopener"><span class="pt">対象商品</span><span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/kurolabel.png" alt="サッポロ 黒ラベル" loading="lazy"></a><div class="bd"><p class="nm2"><span class="mk">サッポロ</span> 黒ラベル</p><p class="sp">350ml×2ケース</p><p class="rk-pr"><b>9,000</b><small>円</small></p><a class="rk-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880905958-sbl-2/" target="_blank" rel="noopener">購入はコチラ</a></div></div>
       <!--/GEN:present-->
       </div>
     </div>
@@ -2657,7 +2694,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
           <li>1Lの大容量。料理やドレッシング、お菓子づくりにも</li>
         </ol>
       </div>
-      <div class="eto-img"><img src="img/lemon-kaju.jpg" alt="朝日商事 果汁100％ レモン果汁 1L" loading="lazy"></div>
+      <div class="eto-img"><span class="pt5 don"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/lemon-kaju.jpg" alt="朝日商事 果汁100％ レモン果汁 1L" loading="lazy"></div>
     </div>
     <div class="eto-item">
       <div class="eto-bd">
@@ -2697,8 +2734,8 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
       <!--GEN:p5-gift-->
       <div class="card rkc"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880884147-nsi/" target="_blank" rel="noopener"><span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/yef3d.png" alt="サッポロ エビス 飲み比べセット YEF3D" loading="lazy"></a><div class="bd"><p class="nm2"><span class="mk">サッポロ</span> エビス 飲み比べセット YEF3D</p><p class="sp">ギフトセット</p><p class="rk-pr"><b>2,966</b><small>円</small></p><a class="rk-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880884147-nsi/" target="_blank" rel="noopener">購入はコチラ</a></div></div>
       <div class="card rkc"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880884123-asu/" target="_blank" rel="noopener"><span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/yef5dt.png" alt="サッポロ エビス 飲み比べセット YEF5DT" loading="lazy"></a><div class="bd"><p class="nm2"><span class="mk">サッポロ</span> エビス 飲み比べセット YEF5DT</p><p class="sp">ギフトセット</p><p class="rk-pr"><b>4,459</b><small>円</small></p><a class="rk-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880884123-asu/" target="_blank" rel="noopener">購入はコチラ</a></div></div>
-      <div class="card rkc"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777423923/" target="_blank" rel="noopener"><span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/bpck3s.png" alt="サントリー プレミアムモルツ 干支デザイン BPCK3S" loading="lazy"></a><div class="bd"><p class="nm2"><span class="mk">サントリー</span> プレミアムモルツ 干支デザイン BPCK3S</p><p class="sp">ギフトセット</p><p class="rk-pr"><b>2,857</b><small>円</small></p><a class="rk-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777423923/" target="_blank" rel="noopener">購入はコチラ</a></div></div>
-      <div class="card rkc"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297517/" target="_blank" rel="noopener"><span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/vm3.png" alt="サントリー プレミアムモルツ 飲み比べ VM3S" loading="lazy"></a><div class="bd"><p class="nm2"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM3S</p><p class="sp">ギフトセット</p><p class="rk-pr"><b>2,811</b><small>円</small></p><a class="rk-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297517/" target="_blank" rel="noopener">購入はコチラ</a></div></div>
+      <div class="card rkc"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777423923/" target="_blank" rel="noopener"><span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/bpck3s.png" alt="サントリー プレミアムモルツ 干支デザイン BPCK3S" loading="lazy"></a><div class="bd"><p class="nm2"><span class="mk">サントリー</span> プレミアムモルツ 干支デザイン BPCK3S</p><p class="sp">ギフトセット</p><p class="rk-pr"><b>2,639</b><small>円</small></p><a class="rk-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777423923/" target="_blank" rel="noopener">購入はコチラ</a></div></div>
+      <div class="card rkc"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297517/" target="_blank" rel="noopener"><span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span><img src="img/vm3.png" alt="サントリー プレミアムモルツ 飲み比べ VM3S" loading="lazy"></a><div class="bd"><p class="nm2"><span class="mk">サントリー</span> プレミアムモルツ 飲み比べ VM3S</p><p class="sp">ギフトセット</p><p class="rk-pr"><b>2,639</b><small>円</small></p><a class="rk-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777297517/" target="_blank" rel="noopener">購入はコチラ</a></div></div>
       <!--/GEN:p5-gift-->
   </div></div>
     <ul class="notes"><li>価格は税込です。最新の価格・在庫は各商品ページでご確認ください。</li><li>20歳未満の者の飲酒は法律で禁止されています。</li></ul>
@@ -2802,7 +2839,7 @@ var START=new Date('2026-12-18T00:00:00+09:00'), END=new Date('2026-12-21T00:00:
 /* 限界超価格：画面に入ったら「どどーん」 */
 (function(){
   var g=document.getElementById('genkai');if(!g||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){g.classList.add('go');o.disconnect();}})},{threshold:.3}).observe(g);
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.3)g.classList.add('go');else if(!e.isIntersecting)g.classList.remove('go');})},{threshold:[0,.3]}).observe(g);
 })();
 
 
@@ -2829,7 +2866,8 @@ w.forEach(draw);
 var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){w.forEach(function(s){s.classList.add('nt');draw(s);s.getBoundingClientRect();s.classList.remove('nt')})},150)});
 function on(s){s.classList.add('on');s.querySelector('path').style.strokeDashoffset=0}
 if(!('IntersectionObserver' in window)){w.forEach(on);return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on(e.target);io.unobserve(e.target)}})},{threshold:.6});
+function off(s){s.classList.add('nt');s.classList.remove('on');var p=s.querySelector('path');p.style.strokeDashoffset=p.getTotalLength();s.getBoundingClientRect();s.classList.remove('nt')}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.6)on(e.target);else if(!e.isIntersecting)off(e.target)})},{threshold:[0,.6]});
 w.forEach(function(e){io.observe(e)})})();
 </script>
 <script>
@@ -2837,10 +2875,11 @@ w.forEach(function(e){io.observe(e)})})();
 (function(){var now=new Date();[].forEach.call(document.querySelectorAll('[data-to]'),function(e){if(e.classList.contains('rk-bn18')&&now>=new Date(e.getAttribute('data-to')))e.parentNode.removeChild(e)})})();
 </script>
 <script>
-/* ビール福袋：見えたらポイント5倍の丸を動かす */
-(function(){var b=document.querySelector('.fk-bn');if(!b)return;
- if(!('IntersectionObserver' in window)){b.classList.add('on');return}
- new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){b.classList.add('on');o.disconnect()}})},{threshold:.4}).observe(b)})();
+/* ビール福袋・レモン果汁：見えたらポイント5倍の丸を動かす（見えなくなったら止めて、また見えたら最初から） */
+(function(){var es0=document.querySelectorAll('.fk-bn,.pt5.don');
+ if(!('IntersectionObserver' in window)){[].forEach.call(es0,function(b){b.classList.add('on')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.4)e.target.classList.add('on');else if(!e.isIntersecting)e.target.classList.remove('on')})},{threshold:[0,.4]});
+ [].forEach.call(es0,function(b){io.observe(b)})})();
 </script>
 </body>
 </html>

@@ -20,15 +20,18 @@ def nm(r):
 def sp(r): return E(r['spec']) if r['spec'] else '<span class="tbd">容量×ケース 入力待ち</span>'
 def pr(r):
     v=yen(r['price']);return '<b>%s</b><small>円</small>'%v if v else '<span class="tbd">金額 入力待ち</span>'
+P5=set(r['id'] for r in rows if r['sec'].startswith('p5'))  # ポイント5倍の商品（限界・あげちゃうにも5倍マークを付ける）
+PT5='<span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span>'
 BADGE={'p10':'<span class="pt pu"><small>ポイント</small><b>10<small>倍</small></b></span>','outlet':'<span class="pt ol-tag">訳アリ</span>','present':'<span class="pt">対象商品</span>'}
 def card(r,sec):
     u=SHOP%r['id'];b=BADGE.get(sec,'<span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span>' if sec.startswith('p5') else '')
+    if sec=='present' and r['id'] in P5: b+=PT5
     return ('      <div class="card rkc"><a class="ph" href="%s" target="_blank" rel="noopener">%s%s</a><div class="bd"><p class="nm2">%s</p><p class="sp">%s</p>'
             '<p class="rk-pr">%s</p><a class="rk-buy" href="%s" target="_blank" rel="noopener">購入はコチラ</a></div></div>')%(u,b,img(r),nm(r),sp(r),pr(r),u)
 def gk(r):
     u=SHOP%r['id']
-    return ('      <a class="gk-card" href="%s" target="_blank" rel="noopener"><span class="gk-ph">%s</span><span class="gk-bd">'
-            '<span class="gk-nm">%s</span><span class="gk-sp">%s</span><span class="gk-now"><i>感謝デー価格</i>%s<em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>')%(u,img(r),nm(r),sp(r),pr(r))
+    return ('      <a class="gk-card" href="%s" target="_blank" rel="noopener"><span class="gk-ph">%s%s</span><span class="gk-bd">'
+            '<span class="gk-nm">%s</span><span class="gk-sp">%s</span><span class="gk-now"><i>感謝デー価格</i>%s<em>（税込）</em></span><span class="gk-btn">購入はコチラ</span></span></a>')%(u,(PT5.replace('pt pu','pt5') if r['id'] in P5 else ''),img(r),nm(r),sp(r),pr(r))
 h=open(p,encoding='utf-8').read()
 for sec in sorted(set(r['sec'] for r in rows)):
     body='\n'.join(gk(r) if sec=='genkai' else card(r,sec) for r in rows if r['sec']==sec)

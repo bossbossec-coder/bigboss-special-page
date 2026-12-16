@@ -2014,13 +2014,54 @@ body.vA .col.rk .cp-lead b{color:#ffe100}
 .day .flag.x{background:#555;color:#fff}
 .day.today{border-color:#ffe100;box-shadow:0 0 0 3px #ffe10088,0 0 26px #ffe10088}
 .tk.off{pointer-events:none;filter:grayscale(1);opacity:.5}
+/* ===== 2026-12-16 修正 ===== */
+/* 左上のリボン（au の .rib と分ける） */
+@media(min-width:1340px){
+  .side-ttl.rk .side-rib{display:inline-block;background:linear-gradient(#ff2a2a,#e60012 60%,#c4000f);color:#fff;font-family:"Dela Gothic One",sans-serif;font-size:19px;line-height:1.2;padding:6px 16px;border:2px solid #fff;border-width:2px 0;white-space:nowrap;box-shadow:0 3px 0 #0b3c8233}
+  .side-ttl.rk .side-rib b{font-weight:400;color:#ffe100;font-size:1.15em}
+}
+/* あげちゃう：行間を詰める */
+.pz.y .pz-lead{margin-top:10px;line-height:1.25}
+.pz.y .pz-prize{margin-top:4px;line-height:1.15}
+.pz.y .pz-ttl{line-height:1.02;margin-top:6px}
+.pz.y .pz-msg{margin-top:10px;line-height:1.45}
+.pz.y .pz-win{margin-top:12px;line-height:1.15}
+.pz-back{margin-top:0}
+/* 訳ありの商品写真の下地を薄い黄色 */
+.col.rk #outlet .card .ph{background:radial-gradient(circle at 50% 45%,#fff 0,#fffbe0 55%,#fff3b8 100%)}
+
+/* タイトル：白×赤ふち×紺の影（body の tC） */
+body.tC .rk-ttl .m b,body.tC .side-ttl.rk .jp{color:#fff;-webkit-text-stroke:.2em #e60012;paint-order:stroke fill;
+  filter:drop-shadow(2px 2px 0 #0b3c82) drop-shadow(3px 4px 0 #0b3c82) drop-shadow(0 0 0 #0b3c82)!important}
+body.tC .rk-ttl .s{background:#e60012;color:#fff}
+
+
+/* ポイント欄の見出し（body の h1）：POINT UP｜対象商品＋立体の大文字 */
+body.h1 .rkp .shout .big{margin-top:12px;color:#0b3c82!important;-webkit-text-stroke:.14em #fff;paint-order:stroke fill;text-shadow:none!important;
+  filter:drop-shadow(3px 4px 0 #0b3c82)}
+body.h1 .rkp .shout .kick{color:#0b3c82;border-color:#0b3c82}
+body.h1 .p5 .shout .kick{color:#fff;border-color:#fff}
+body.h1 .rkp .shout .pre{display:inline-block;background:#0b3c82;color:#fff!important;border-radius:99px;padding:.2em 1.2em;margin-bottom:6px}
+body.h1 .rkp .shout .big em{color:#e60012;font-style:normal}
+body.h1 .p5 .shout .big em{color:#ffe100}
+body.h1 .p5 .shout .big{color:#fff!important;-webkit-text-stroke:.14em #0b3c82}
+body.h1 .p5 .shout .big em{-webkit-text-stroke:.14em #0b3c82}
+
+/* ポイントの札：ギザギザの丸（10倍は赤・5倍は黄色） */
+.card .pt.pu{top:4px!important;right:4px!important;left:auto!important;width:78px!important;height:78px!important;border-radius:0!important;clip-path:polygon(50.0% 0.0%,56.3% 6.4%,64.1% 2.0%,68.3% 10.0%,77.0% 7.9%,78.8% 16.7%,87.8% 17.3%,87.0% 26.2%,95.5% 29.2%,92.2% 37.6%,99.5% 42.9%,94.0% 50.0%,99.5% 57.1%,92.2% 62.4%,95.5% 70.8%,87.0% 73.8%,87.8% 82.7%,78.8% 83.3%,77.0% 92.1%,68.3% 90.0%,64.1% 98.0%,56.3% 93.6%,50.0% 100.0%,43.7% 93.6%,35.9% 98.0%,31.7% 90.0%,23.0% 92.1%,21.2% 83.3%,12.2% 82.7%,13.0% 73.8%,4.5% 70.8%,7.8% 62.4%,0.5% 57.1%,6.0% 50.0%,0.5% 42.9%,7.8% 37.6%,4.5% 29.2%,13.0% 26.2%,12.2% 17.3%,21.2% 16.7%,23.0% 7.9%,31.7% 10.0%,35.9% 2.0%,43.7% 6.4%)!important;display:flex!important;flex-direction:column-reverse!important;align-items:center!important;justify-content:center!important;padding:0!important;background:#e60012!important;color:#fff!important;z-index:3;transform:rotate(8deg);line-height:1}
+.card .pt.pu b{font-family:Jost,sans-serif;font-weight:800;font-size:25px;line-height:1;letter-spacing:-.02em}
+.card .pt.pu b small{font-size:.56em;font-family:"Dela Gothic One";font-weight:400;margin-left:1px}
+.card .pt.pu>small{font-size:11px;font-weight:900;margin-top:1px;letter-spacing:.02em}
+.p5 .card .pt.pu{background:#ffe100!important;color:#e60012!important}
+.card.rkc{overflow:visible}
+
 </style>
 </head>
-<body class="vA">
+<body class="vA tC h1">
 <div class="side side-l" aria-label="ページ案内">
   <div class="side-in">
     <a class="side-logo" href="https://www.rakuten.co.jp/bigbossshibazaki/" target="_blank" rel="noopener"><img src="img/logo.jpg" alt="酒のビッグボス 楽天市場店" width="600" height="402"></a>
-    <p class="side-ttl rk"><span class="rib">毎月<b>18・19・20</b>日は</span><span class="jp">お客様<br>感謝デー</span></p>
+    <p class="side-ttl rk"><span class="side-rib">毎月<b>18・19・20</b>日は</span><span class="jp">お客様<br>感謝デー</span></p>
     <p class="side-date">今月は <span class="num">12.18</span>（金）0:00〜<br><span class="num">12.20</span>（日）23:59</p>
     <p class="side-st rk-sst" id="sideSt">12/18（金）0:00 スタート！</p>
     <nav class="side-nav">
@@ -2149,7 +2190,6 @@ body.vA .col.rk .cp-lead b{color:#ffe100}
   <div class="wrap">
     <div class="gk-ttl">
       <p class="gk-day"><span>お客様感謝デー</span></p>
-      <p class="gk-sub">感謝デープライス</p>
       <h2 class="gk-main"><span>限界超価格</span><i class="kira" aria-hidden="true"></i><i class="star s1" aria-hidden="true"></i><i class="star s2" aria-hidden="true"></i><i class="star s3" aria-hidden="true"></i></h2>
     </div>
     <div class="gk-items">
@@ -2313,7 +2353,6 @@ var START=new Date('2026-12-18T00:00:00+09:00'), END=new Date('2026-12-21T00:00:
     var from=new Date(d.getAttribute('data-from')),to=new Date(d.getAttribute('data-to'));
     if(now>=to){d.classList.add('done');d.insertAdjacentHTML('afterbegin','<span class="flag x">終了</span>');}
     else if(now>=from){d.classList.add('today');d.insertAdjacentHTML('afterbegin','<span class="flag">配布中</span>');}
-    else{d.insertAdjacentHTML('afterbegin','<span class="flag soon">まもなく配布</span>');}
   });
   var s=document.getElementById('status'),ss=document.getElementById('sideSt'),dd=Math.ceil((START-now)/864e5);
   if(now>=END){s.textContent='今月の感謝デーは終了しました';s.className='status rk-st end';ss.textContent='今月の感謝デーは終了しました';ss.className='side-st rk-sst end';

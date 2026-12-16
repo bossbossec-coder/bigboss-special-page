@@ -1,4 +1,4 @@
-# 使い方: python3 tools/build.py sale.html   （tools/items.tsv の商品カードを sale.html の <!--GEN:枠--> 〜 <!--/GEN:枠--> に書き込む）
+# 使い方: python3 tools/build.py kansya.html   （tools/items.tsv の商品カードを kansya.html の <!--GEN:枠--> 〜 <!--/GEN:枠--> に書き込む）
 import sys,os,re,html
 p=sys.argv[1];tsv=os.path.join(os.path.dirname(os.path.abspath(__file__)),'items.tsv')
 SHOP='https://item.rakuten.co.jp/bigbossshibazaki/%s/'

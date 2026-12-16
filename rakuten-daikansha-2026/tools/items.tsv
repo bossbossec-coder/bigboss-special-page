@@ -1,6 +1,6 @@
 # 楽天 お客様感謝デーの商品一覧。タブ区切り。sec=枠（genkai/present/p10/p5-beer/p5-chuhai/p5-gift/outlet）
 # id=楽天の商品番号（https://item.rakuten.co.jp/bigbossshibazaki/<id>/）、maker=メーカー、name=商品名、spec=容量×ケース、price=税込（数字だけ）、img=img/ の画像名（空なら画像なし）
-# 空欄は「入力待ち」と表示される。書き換えたら python3 tools/build.py sale.html で反映
+# 空欄は「入力待ち」と表示される。書き換えたら python3 tools/build.py kansya.html で反映
 sec	id	maker	name	spec	price	img
 genkai	4901777423923	サントリー	プレミアムモルツ 干支デザイン BPCK3S	ギフトセット	2639	bpck3s.png
 genkai	4901777297517	サントリー	プレミアムモルツ 飲み比べ VM3S	ギフトセット	2639	vm3.png

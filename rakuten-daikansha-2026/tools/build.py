@@ -1,0 +1,39 @@
+# 使い方: python3 tools/build.py sale.html   （tools/items.tsv の商品カードを sale.html の <!--GEN:枠--> 〜 <!--/GEN:枠--> に書き込む）
+import sys,os,re,html
+p=sys.argv[1];tsv=os.path.join(os.path.dirname(os.path.abspath(__file__)),'items.tsv')
+SHOP='https://item.rakuten.co.jp/bigbossshibazaki/%s/'
+rows=[];hd=None
+for ln in open(tsv,encoding='utf-8'):
+    ln=ln.rstrip('\n')
+    if not ln or ln.startswith('#'):continue
+    c=ln.split('\t')
+    if hd is None: hd=c;continue
+    rows.append(dict(zip(hd,c+['']*(len(hd)-len(c)))))
+E=html.escape
+def yen(v): return '{:,}'.format(int(v)) if v.strip() else ''
+def img(r):
+    if r['img']: return '<img src="img/%s" alt="%s" loading="lazy">'%(r['img'],E((r['maker']+' '+r['name']).strip()))
+    return '<span class="noimg">画像<br>入力待ち</span>'
+def nm(r):
+    if not r['name']: return '<span class="tbd">商品名 入力待ち（%s）</span>'%E(r['id'])
+    return ('<span class="mk">%s</span> '%E(r['maker']) if r['maker'] else '')+E(r['name'])
+def sp(r): return E(r['spec']) if r['spec'] else '<span class="tbd">容量×ケース 入力待ち</span>'
+def pr(r):
+    v=yen(r['price']);return '<b>%s</b><small>円</small>'%v if v else '<span class="tbd">金額 入力待ち</span>'
+BADGE={'p10':'<span class="pt pu"><small>ポイント</small><b>10<small>倍</small></b></span>','outlet':'<span class="pt ol-tag">訳アリ</span>','present':'<span class="pt">対象商品</span>'}
+def card(r,sec):
+    u=SHOP%r['id'];b=BADGE.get(sec,'<span class="pt pu"><small>ポイント</small><b>5<small>倍</small></b></span>' if sec.startswith('p5') else '')
+    return ('      <div class="card rkc"><a class="ph" href="%s" target="_blank" rel="noopener">%s%s</a><div class="bd"><p class="nm2">%s</p><p class="sp">%s</p>'
+            '<p class="rk-pr">%s</p><a class="rk-buy" href="%s" target="_blank" rel="noopener">購入はコチラ</a></div></div>')%(u,b,img(r),nm(r),sp(r),pr(r),u)
+def gk(r):
+    u=SHOP%r['id']
+    return ('      <a class="gk-card" href="%s" target="_blank" rel="noopener"><span class="gk-ph">%s</span><span class="gk-bd">'
+            '<span class="gk-nm">%s</span><span class="gk-sp">%s</span><span class="gk-now"><i>感謝デー価格</i>%s</span><span class="gk-btn">購入はコチラ</span></span></a>')%(u,img(r),nm(r),sp(r),pr(r))
+h=open(p,encoding='utf-8').read()
+for sec in sorted(set(r['sec'] for r in rows)):
+    body='\n'.join(gk(r) if sec=='genkai' else card(r,sec) for r in rows if r['sec']==sec)
+    h,n=re.subn(r'(<!--GEN:%s-->).*?(<!--/GEN:%s-->)'%(sec,sec),lambda m:m.group(1)+'\n'+body+'\n      '+m.group(2),h,flags=re.S)
+    print(sec,n,'枠' if n else '★ページに枠がない')
+open(p,'w',encoding='utf-8').write(h)
+left=sum(1 for r in rows if not(r['name'] and r['spec'] and r['price']))
+print('入力待ちの商品:',left,'/',len(rows))

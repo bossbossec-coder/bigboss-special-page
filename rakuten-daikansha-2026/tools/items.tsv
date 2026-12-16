@@ -1,0 +1,40 @@
+# 楽天 お客様感謝デーの商品一覧。タブ区切り。sec=枠（genkai/present/p10/p5-beer/p5-chuhai/p5-otsumami/p5-gift/outlet）
+# id=楽天の商品番号（https://item.rakuten.co.jp/bigbossshibazaki/<id>/）、maker=メーカー、name=商品名、spec=容量×ケース、price=税込（数字だけ）、img=img/ の画像名（空なら画像なし）
+# 空欄は「入力待ち」と表示される。書き換えたら python3 tools/build.py sale.html で反映
+sec	id	maker	name	spec	price	img
+genkai	4901777423923	サントリー	BPCK3S プレミアムモルツ 干支デザインセット		2639	bpck3s.png
+genkai	4901777297517				2639	
+genkai	4901777297494				4469	
+present	4901880905958-sbl-2	サッポロ	黒ラベル			kurolabel.png
+p10	2101900000171					
+p10	2101900000140					
+p10	2140110000694					
+p10	2101900000157					
+p10	2180010000271					
+p10	2180010000332					
+p10	2180010000752					
+p10	2108120000431					
+p5-beer	4901777185272-sbl-2					
+p5-beer	4901777230071-sbl-2					
+p5-beer	4901880905958-sbl-2	サッポロ	黒ラベル			kurolabel.png
+p5-beer	4901004039040-sbl-2					
+p5-beer	4901880879884-sbl-2					
+p5-beer	4901880891886-sbl-2					
+p5-beer	4901777374270-sbl-2					
+p5-beer	4901411141176-f2					
+p5-chuhai	4901777240971-sbl-2					
+p5-chuhai	4901777192607-sbl-2					
+p5-chuhai	4901777332508-sbl-2					
+p5-chuhai	4901880201371-sbl-2					
+p5-otsumami	2182000000179					
+p5-otsumami	2182000000162					
+p5-gift	4901880884147-nsi					
+p5-gift	4901880884123-asu					
+p5-gift	4901777423923	サントリー	BPCK3S プレミアムモルツ 干支デザインセット			bpck3s.png
+p5-gift	4901777297517					
+outlet	4901880200985-wk1					
+outlet	4901880200985-wk2					
+outlet	4901880200985-wk3					
+outlet	4901880896478-wk1					
+outlet	4901880896478-wk2					
+outlet	4901880896478-wk3					

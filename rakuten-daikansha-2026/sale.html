@@ -1847,6 +1847,83 @@ a.tk:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0006}
   .rk-shop{display:flex;align-items:center;justify-content:center;margin-top:18px;height:56px;border-radius:99px;background:var(--yel);color:var(--navy);text-decoration:none;font-weight:900;font-size:16px;box-shadow:0 5px 0 #c9a800}
 }
 
+
+/* ===== 配色3案（body のクラス：vA 黄色×水色／vB 水色パステル×白／vC ロイヤルブルー×黄色。クラスなし＝最初の空色） ===== */
+/* A：黄色×水色（会場は黄色、商品一覧は水色） */
+body.vA .rkfv{background:#ffe100}
+body.vA .rk-rays{background:repeating-conic-gradient(from 0deg,#fff27a 0 6deg,#ffd900 6deg 15deg)}
+body.vA .rk-glow{background:radial-gradient(closest-side,#fff 0,#fffbe0cc 35%,#fff59a44 60%,transparent 78%)}
+body.vA .rk-ttl .m b{filter:drop-shadow(3px 3px 0 #27aeea) drop-shadow(-2px -2px 0 #27aeea) drop-shadow(0 6px 0 #0b3c82aa)}
+body.vA .rk-p3{filter:drop-shadow(0 5px 0 #27aeea) drop-shadow(0 8px 0 #0b3c8266)}
+body.vA .rk-logo{box-shadow:0 0 0 4px #27aeea,0 8px 18px #0b3c8244}
+body.vA .rk-deco .kr.y{background:#27aeea}
+body.vA .rk-deco .coin{box-shadow:inset 0 0 0 .7cqw #ffe680,inset 0 -1cqw 0 #c27800,0 1.2cqw 0 #b86e00,0 2cqw 2cqw #0b3c8277}
+body.vA .rkfv .fv-lead{background:#fff}
+body.vA .col.rk{--bgd:#5cc6f2}
+body.vA .col.rk .items{background-image:repeating-conic-gradient(from 0deg at 50% 0,#ffffff22 0 5deg,transparent 5deg 12deg)}
+body.vA .col.rk .shop{background:#ffe100}
+body.vA .col.rk .shop .shout .big{color:#0b3c82;text-shadow:0 3px 0 #fff}
+body.vA .col.rk .shop .shout .big em{color:#e60012}
+body.vA .col.rk .shop .btn{background:#0b3c82;color:#fff;box-shadow:0 6px 0 #062552}
+body.vA .col.rk .thanks.tb2{border-color:#27aeea}
+@media(min-width:1340px){
+  body.vA{background:repeating-conic-gradient(from 0deg at 50% 45%,#fff27a 0 5deg,#ffe100 5deg 12deg) fixed,#ffe100}
+  body.vA .side,body.vA .side-date,body.vA .side-nav a,body.vA .side-shop{color:#0b3c82;text-shadow:none}
+  body.vA .side-date .num,body.vA .side-nav .n{color:#e60012}
+  body.vA .side-nav,body.vA .side-nav a{border-color:#0b3c8244}
+  body.vA .side-logo,body.vA .rk-card{box-shadow:0 0 0 4px #27aeea,0 10px 24px #0b3c8233}
+  body.vA .side-ttl.rk .jp{filter:drop-shadow(3px 3px 0 #27aeea) drop-shadow(-2px -2px 0 #27aeea) drop-shadow(0 5px 0 #0b3c8288)}
+  body.vA .rk-shop{background:#27aeea;color:#fff;box-shadow:0 5px 0 #0c86d2}
+}
+
+/* B：水色パステル×白（明るくさわやか。黄色は光とアクセント） */
+body.vB .rkfv{background:#c9eeff}
+body.vB .rk-rays{background:repeating-conic-gradient(from 0deg,#e9f8ff 0 6deg,#b5e6fd 6deg 15deg)}
+body.vB .rk-glow{background:radial-gradient(closest-side,#fffbd0 0,#fff59acc 30%,#ffe10044 58%,transparent 76%)}
+body.vB .rk-deco .kr.w{background:#5cc6f2}
+body.vB .rk-logo{box-shadow:0 0 0 4px #5cc6f2,0 8px 18px #0b3c8222}
+body.vB .rkfv .fv-lead{background:#fff}
+body.vB .col.rk{--bgd:#e6f7ff}
+body.vB .col.rk .items{background-image:radial-gradient(#5cc6f233 2px,transparent 2.5px);background-size:18px 18px}
+body.vB .col.rk .items .shout .kick{color:#0c86d2;border-color:#0c86d2}
+body.vB .col.rk .items .shout .pre{color:#e60012}
+body.vB .col.rk .items .shout .big{color:#0b3c82;text-shadow:none}
+body.vB .col.rk .items .shout .big em{text-shadow:3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 6px 0 #ffe100}
+body.vB .col.rk .catnav{background:#fffffff0;border-bottom-color:#5cc6f2}
+body.vB .col.rk .catnav a{border-color:#5cc6f2;color:#0b3c82}
+body.vB .col.rk .catnav a.on,body.vB .col.rk .catnav a:hover{background:#ffe100;border-color:#ffe100}
+body.vB .col.rk .cat-ttl h3{color:#0b3c82;text-shadow:none}
+body.vB .col.rk .cat-ttl h3 small{color:#0c86d2}
+body.vB .col.rk .cat-ttl::before{background:linear-gradient(90deg,transparent,#5cc6f2)}
+body.vB .col.rk .cat-ttl::after{background:linear-gradient(90deg,#5cc6f2,transparent)}
+body.vB .col.rk .card{box-shadow:0 0 0 2px #b5e6fd,0 8px 18px #0b3c8222}
+body.vB .col.rk .items .notes,body.vB .col.rk .items .notes li{color:#3a5a80}
+body.vB .col.rk .shop{background:#5cc6f2}
+@media(min-width:1340px){
+  body.vB{background:repeating-conic-gradient(from 0deg at 50% 45%,#e9f8ff 0 5deg,#c9eeff 5deg 12deg) fixed,#c9eeff}
+  body.vB .side,body.vB .side-date,body.vB .side-nav a,body.vB .side-shop{color:#0b3c82;text-shadow:none}
+  body.vB .side-date .num,body.vB .side-nav .n{color:#0c86d2}
+  body.vB .side-nav,body.vB .side-nav a{border-color:#0b3c8233}
+  body.vB .col.rk{box-shadow:0 0 0 4px #fff,0 0 40px #0b3c8233}
+}
+
+/* C：ロイヤルブルー×黄色（濃い青で引きしめ、黄色と赤が目立つ） */
+body.vC .rkfv{background:#1565d8}
+body.vC .rk-rays{background:repeating-conic-gradient(from 0deg,#2f86f0 0 6deg,#1258c4 6deg 15deg)}
+body.vC .rk-glow{background:radial-gradient(closest-side,#fff7b0 0,#ffe100aa 28%,#ffe10033 55%,transparent 75%)}
+body.vC .rkfv .fv-lead{background:#fff}
+body.vC .col.rk{--bgd:#0d4fb5}
+body.vC .col.rk .items{background-image:repeating-conic-gradient(from 0deg at 50% 0,#ffffff10 0 5deg,transparent 5deg 12deg)}
+body.vC .col.rk .catnav{background:#06306ef0}
+body.vC .col.rk .shop{background:#ffe100}
+body.vC .col.rk .shop .shout .big{color:#0b3c82;text-shadow:0 3px 0 #fff}
+body.vC .col.rk .shop .shout .big em{color:#e60012}
+body.vC .col.rk .shop .btn{background:#e60012;color:#fff;box-shadow:0 6px 0 #8a0009}
+body.vC .col.rk footer{background:#06306e}
+@media(min-width:1340px){
+  body.vC{background:repeating-conic-gradient(from 0deg at 50% 45%,#2f86f0 0 5deg,#1565d8 5deg 12deg) fixed,#1565d8}
+}
+
 </style>
 </head>
 <body>

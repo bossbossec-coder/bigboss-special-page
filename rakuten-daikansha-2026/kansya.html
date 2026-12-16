@@ -2267,6 +2267,9 @@ body.cal2 .rkfv .cd-tm .pg::before{height:26px}
 body.cal2 .rkfv .cd-tm b{font-size:clamp(48px,14.4cqw,84px)}
 body.cal2 .rkfv .cd-tm i{font-size:14px;height:24px;line-height:24px;margin-bottom:-24px}
 body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
+
+/* 18日の楽天ご愛顧感謝デーのバナー（1万ポイントの下） */
+.rk-bn18{border-top:3px solid #fff}
 </style>
 </head>
 <body class="vA tC h1 cal2">
@@ -2351,6 +2354,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
   <span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span>
 </div></div>
 <a class="rk-bn" href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point.jpg" alt="12月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 12月1日（火）〜12月31日（木） ※エントリー不要！5,000円以上のお買い物から参加可能" width="1080" height="721" loading="lazy"></a>
+<a class="rk-bn rk-bn18" data-to="2026-12-19T00:00:00+09:00" href="https://event.rakuten.co.jp/campaign/rank/point/" target="_blank" rel="noopener"><img src="img/rakuten-18-goaiko.jpg" alt="毎月18日は楽天市場 ご愛顧感謝デー 全ショップ対象 ポイント最大4倍（ダイヤモンド会員様4倍・プラチナ会員様3倍・ゴールド会員様2倍）" width="1200" height="350" loading="lazy"></a>
 
 <!-- ========== 特典① ポイント3倍 ========== -->
 <section class="sec perk" id="point">
@@ -2662,6 +2666,10 @@ function on(s){s.classList.add('on');s.querySelector('path').style.strokeDashoff
 if(!('IntersectionObserver' in window)){w.forEach(on);return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on(e.target);io.unobserve(e.target)}})},{threshold:.6});
 w.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+/* 楽天のご愛顧感謝デー：18日が終わったら消す */
+(function(){var now=new Date();[].forEach.call(document.querySelectorAll('[data-to]'),function(e){if(e.classList.contains('rk-bn18')&&now>=new Date(e.getAttribute('data-to')))e.parentNode.removeChild(e)})})();
 </script>
 </body>
 </html>

@@ -2343,6 +2343,18 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
   .lmn-op .n{font-size:22px}
   .lmn-op .eto-pr b{font-size:34px}
 }
+/* 2026-12-16 レモン果汁：コメントをメモ帳風に */
+.lmn .lmn-memo{display:block;margin-top:16px}
+.lmn .lmn-memo p{position:relative;border:0!important;border-radius:2px;padding:24px 16px 12px 40px;font-size:13px;line-height:26px;color:#3a3a3a;
+  background:linear-gradient(90deg,transparent 28px,#f4a3a3 28px,#f4a3a3 29.5px,transparent 29.5px),
+    repeating-linear-gradient(#fffdf3 0 25px,#cfe0f2 25px 26px) 0 20px/100% calc(100% - 20px) no-repeat,#fffdf3;
+  box-shadow:0 2px 0 #e9e2c8,0 6px 12px #0002;transform:rotate(-.6deg)}
+.lmn .lmn-memo p::before{content:"";border:0!important;position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:#ffe14dcc;transform:rotate(-3deg);box-shadow:0 1px 2px #0002}
+.lmn .lmn-memo p::after{display:none!important}
+.lmn .lmn-memo .memo-t{display:block;font-weight:900;font-size:12px;color:#0d4a28;letter-spacing:.08em;line-height:26px}
+@container (min-width:560px){
+  .lmn .eto-bd>.lmn-memo{margin:0}
+}
 </style>
 </head>
 <body class="vA tC h1 cal2">
@@ -2623,7 +2635,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
         <p class="eto-nm">果汁100％ レモン果汁 1L</p>
         <p class="eto-tags"><span>朝日商事</span><span class="g">ポイント5倍</span></p>
         <ul class="eto-ul"><li>1000ml ペットボトル</li><li>着色料・香料不使用</li><li>送料無料</li></ul>
-        <div class="eto-say"><img src="img/logo.jpg" alt=""><p>レモンサワー好きなら12本がお得。まずは3本で試すのもおすすめですよ。</p></div>
+        <div class="eto-say lmn-memo"><p><span class="memo-t">店長メモ</span>レモンサワー好きなら12本がお得。まずは3本で試すのもおすすめですよ。</p></div>
       </div>
       <div class="lmn-2">
         <div class="lmn-op">

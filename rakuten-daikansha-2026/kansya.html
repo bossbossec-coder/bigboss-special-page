@@ -2360,6 +2360,31 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
   .lmn .lmn-memo .memo-t{font-size:14px;line-height:32px}
   .lmn .lmn-memo p::before{width:100px;height:24px;margin-left:-50px;top:-11px}
 }
+/* 2026-12-16 ビール福袋バナー：ポイント5倍の丸がドドーン */
+.rkfk{background:#0b0f1a;padding:28px 0;overflow:hidden}
+.fk-bn{position:relative;display:block;width:min(100%,560px);margin:0 auto;line-height:0;container-type:inline-size}
+.fk-bn img{width:100%;height:auto;display:block}
+.fk-pt{position:absolute;left:87.1%;top:69.06%;width:23.6%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-10deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:#fff;font-family:system-ui,"Hiragino Sans","Yu Gothic",sans-serif;font-weight:900;
+  background:radial-gradient(circle at 40% 35%,#ff3b30,#d50a12 60%,#a8060c);clip-path:polygon(50.0% 0.0%,55.0% 5.3%,61.1% 1.3%,64.9% 7.5%,71.7% 5.0%,73.9% 11.9%,81.2% 10.9%,81.8% 18.2%,89.1% 18.8%,88.1% 26.1%,95.0% 28.3%,92.5% 35.1%,98.7% 38.9%,94.7% 45.0%,100.0% 50.0%,94.7% 55.0%,98.7% 61.1%,92.5% 64.9%,95.0% 71.7%,88.1% 73.9%,89.1% 81.2%,81.8% 81.8%,81.2% 89.1%,73.9% 88.1%,71.7% 95.0%,64.9% 92.5%,61.1% 98.7%,55.0% 94.7%,50.0% 100.0%,45.0% 94.7%,38.9% 98.7%,35.1% 92.5%,28.3% 95.0%,26.1% 88.1%,18.8% 89.1%,18.2% 81.8%,10.9% 81.2%,11.9% 73.9%,5.0% 71.7%,7.5% 64.9%,1.3% 61.1%,5.3% 55.0%,0.0% 50.0%,5.3% 45.0%,1.3% 38.9%,7.5% 35.1%,5.0% 28.3%,11.9% 26.1%,10.9% 18.8%,18.2% 18.2%,18.8% 10.9%,26.1% 11.9%,28.3% 5.0%,35.1% 7.5%,38.9% 1.3%,45.0% 5.3%);
+  filter:drop-shadow(0 4px 6px #0008);will-change:transform}
+.fk-pt .s{font-size:4.6cqw;letter-spacing:.02em}
+.fk-pt b{font-size:10.2cqw;font-weight:900;margin-top:.5cqw;font-family:Jost,system-ui,sans-serif}
+.fk-pt b small{font-size:.62em;font-family:system-ui,"Hiragino Sans",sans-serif}
+.fk-pt::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff8 50%,transparent 65%) -150% 0/250% 100% no-repeat}
+.fk-bn.on .fk-pt{animation:fkDon 3.2s cubic-bezier(.3,1.6,.5,1) infinite}
+.fk-bn.on .fk-pt::after{animation:fkShine 3.2s ease-in-out infinite}
+@keyframes fkDon{
+  0%{transform:translate(-50%,-50%) rotate(-10deg) scale(1)}
+  8%{transform:translate(-50%,-50%) rotate(-22deg) scale(1.75)}
+  16%{transform:translate(-50%,-50%) rotate(-4deg) scale(1)}
+  24%{transform:translate(-50%,-50%) rotate(-14deg) scale(1.4)}
+  32%{transform:translate(-50%,-50%) rotate(-10deg) scale(1)}
+  38%{transform:translate(-50%,-50%) rotate(-10deg) scale(1.12)}
+  44%,100%{transform:translate(-50%,-50%) rotate(-10deg) scale(1)}
+}
+@keyframes fkShine{0%,40%{background-position:-150% 0}60%,100%{background-position:250% 0}}
+@media (prefers-reduced-motion:reduce){.fk-bn.on .fk-pt,.fk-bn.on .fk-pt::after{animation:none}}
 </style>
 </head>
 <body class="vA tC h1 cal2">
@@ -2696,6 +2721,13 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
     <a class="gt-btn" href="https://search.rakuten.co.jp/search/mall/%E3%82%B5%E3%83%B3%E3%83%88%E3%83%AA%E3%83%BC%E3%80%80%E3%82%A6%E3%82%A4%E3%82%B9%E3%82%AD%E3%83%BC%E3%80%80%E3%82%B2%E3%83%BC%E3%83%88/?sf=1&amp;sid=224915" target="_blank" rel="noopener">ご予約はコチラ</a>
   </div>
 </section>
+<!-- 2026-12-16 ビール福袋バナー（ゲートの下・ポイント5倍の丸が動く） -->
+<section class="rkfk" id="fukubukuro">
+  <a class="fk-bn" href="https://item.rakuten.co.jp/bigbossshibazaki/2101900000423/" target="_blank" rel="noopener">
+    <img src="img/beer-fukubukuro-bn.jpg" alt="ビール福袋 送料無料 9,164円 ポイント5倍" loading="lazy">
+    <span class="fk-pt" aria-hidden="true"><span class="s">ポイント</span><b>5<small>倍</small></b></span>
+  </a>
+</section>
 <section class="sec ol" id="outlet">
   <div class="wrap">
     <div class="olb o2 a2">
@@ -2803,6 +2835,12 @@ w.forEach(function(e){io.observe(e)})})();
 <script>
 /* 楽天のご愛顧感謝デー：18日が終わったら消す */
 (function(){var now=new Date();[].forEach.call(document.querySelectorAll('[data-to]'),function(e){if(e.classList.contains('rk-bn18')&&now>=new Date(e.getAttribute('data-to')))e.parentNode.removeChild(e)})})();
+</script>
+<script>
+/* ビール福袋：見えたらポイント5倍の丸を動かす */
+(function(){var b=document.querySelector('.fk-bn');if(!b)return;
+ if(!('IntersectionObserver' in window)){b.classList.add('on');return}
+ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){b.classList.add('on');o.disconnect()}})},{threshold:.4}).observe(b)})();
 </script>
 </body>
 </html>

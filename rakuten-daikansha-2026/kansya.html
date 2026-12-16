@@ -2322,6 +2322,27 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
   .lmn-op .eto-buy{height:48px;font-size:16px}
 }
 .eto-pr small,.lmn-op .eto-pr{white-space:nowrap}
+/* 2026-12-16 レモン果汁：価格の枠を低く */
+.lmn-op{padding:8px 8px 10px}
+.lmn-op .k{font-size:10.5px;padding:2px 9px}
+.lmn-op .n{margin-top:3px;font-size:clamp(17px,4.8cqw,22px)}
+.lmn-op .u{margin-top:0;font-size:11px}
+.lmn-op .eto-pr{margin-top:5px}
+.lmn-op .eto-pr i{margin:0 0 3px auto;font-size:12px;padding:3px 7px}
+.lmn-op .eto-buy{height:38px;margin-top:7px;font-size:13.5px}
+@container (min-width:560px){
+  .lmn-op{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;padding:12px 16px 14px;text-align:left}
+  .lmn-op .k{grid-column:1/3;justify-self:start;font-size:11.5px}
+  .lmn-op .n{grid-column:1;margin:0;font-size:24px}
+  .lmn-op .u{grid-column:1;grid-row:3;align-self:start;font-size:12px;margin-top:-4px}
+  .lmn-op .eto-pr{grid-column:2;grid-row:2/4;display:block;margin:0;text-align:right}
+  .lmn-op .eto-pr i{margin:0 0 4px auto;font-size:13px}
+  .lmn-op .eto-pr b{font-size:38px}
+  .lmn-op .eto-buy{grid-column:1/3;height:44px;margin-top:4px;font-size:15px}
+  .lmn-op .n,.lmn-op .u{white-space:nowrap}
+  .lmn-op .n{font-size:22px}
+  .lmn-op .eto-pr b{font-size:34px}
+}
 </style>
 </head>
 <body class="vA tC h1 cal2">
@@ -2609,14 +2630,14 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
           <p class="k">まずはお試し</p>
           <p class="n">1L × 3本</p>
           <p class="u">1本あたり 約733円</p>
-          <p class="eto-pr"><i>感謝デー価格</i><b>2,198</b><small>円（税込）</small></p>
+          <p class="eto-pr"><b>2,198</b><small>円（税込）</small></p>
           <a class="eto-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4517244011144-3/" target="_blank" rel="noopener">購入はコチラ</a>
         </div>
         <div class="lmn-op b">
           <p class="k">まとめ買いでお得</p>
           <p class="n">1L × 12本</p>
           <p class="u">1本あたり 約450円</p>
-          <p class="eto-pr"><i>感謝デー価格</i><b>5,398</b><small>円（税込）</small></p>
+          <p class="eto-pr"><b>5,398</b><small>円（税込）</small></p>
           <a class="eto-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4517244011144-f1/" target="_blank" rel="noopener">購入はコチラ</a>
         </div>
       </div>

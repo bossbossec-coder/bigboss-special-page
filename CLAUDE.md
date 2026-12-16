@@ -232,4 +232,5 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
   「さらに」とイベントバナー2つも `#point` の外の `<section class="evsec">` に出して、同じオレンジの背景（文字は白、「もっとおトク！」は黄色）
 - 2026-12-13：**12/14 用**は `au-daikansha-2026/sale-1214.html`（sale.html から作成。三太郎の日バナーを外しお買い物ラリーは1行1コマ `.evbn.one`、12/13 の日ごとクーポンと24時間限定クーポン（と注意書き）を外した、PC左の欄は「開催中！」）。渡すときは sale.html の名前で送る
 - 2026-12-14：**12/15 用**は `au-daikansha-2026/sale-1215.html`（sale-1214.html から 12/14 の日ごとクーポンを外した）。渡すときは sale.html の名前で送る
-- 2026-12-16（サンプル確認中）：**イベント終了用**は `au-daikansha-2026/sale-end.html`（sale-1215.html から作成）。HTML の中身はすべて残し（次回用）、CSS で `.col` の中は `.ended`（「イベントは終了しました。」）以外を非表示、左右の欄・TOPボタンも非表示、背景は白
+- 2026-12-16（決定・送付済み）：**イベント終了用**は `au-daikansha-2026/sale-end.html`（sale-1215.html から作成）。HTML の中身はすべて残し（次回用）、CSS で `.col` の中は `.ended`（「イベントは終了しました。」）以外を非表示、左右の欄・TOPボタンも非表示、背景は白
+  次回使うときは sale-end.html の「イベント終了」の CSS（`.side,.totop{display:none` 〜 `.ended p{…}`）と `<div class="ended">` を消せば元どおり表示される

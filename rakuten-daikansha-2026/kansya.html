@@ -2172,6 +2172,19 @@ body.h1 .rkp .shout .big{margin-top:2px!important;line-height:1!important}
 .p5 .wv path{stroke:#ffe100}
 .wv.on path{stroke-dashoffset:0}
 @media(prefers-reduced-motion:reduce){.wv path{transition:none;stroke-dashoffset:0}}
+
+/* ===== 2026-12-16 修正6 ===== */
+/* 波線：見出しの文字幅いっぱい（倍の最後まで） */
+.rkp .shout .bw{display:grid;justify-items:stretch;width:max-content;max-width:100%;margin:0 auto}
+.rkp .shout .bw .big{display:block}
+.wv{display:block;width:100%!important;height:14px!important;margin:8px 0 0!important;overflow:visible}
+.wv path{vector-effect:none!important;stroke-dasharray:none;stroke-dashoffset:0}
+.wv.nt path{transition:none!important}
+/* 干支の赤い帯 → 濃い緑のグラデーション */
+.eto-rib{background:linear-gradient(#2e9a5a,#0e6b35 55%,#07451f)!important}
+.eto-rib::after{border-top-color:#07451f!important}
+/* PC右：キャンペーンを見るボタンを黄色 */
+.rk-pz .go{background:#ffe100!important;color:#0b3c82!important;box-shadow:0 3px 0 #d9b800}
 </style>
 </head>
 <body class="vA tC h1">
@@ -2389,7 +2402,7 @@ body.h1 .rkp .shout .big{margin-top:2px!important;line-height:1!important}
 
 
 <section class="items rkp p10" id="p10">
-  <h2 class="shout" style="padding-top:64px"><span class="kick">POINT UP</span><span class="pre">対象商品</span><span class="big">ポイント<em><b>10</b>倍</em></span><svg class="wv" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,10.0 L1.0,10.8 L2.0,11.6 L3.0,12.2 L4.0,12.8 L5.0,13.2 L6.0,13.4 L7.0,13.5 L8.0,13.4 L9.0,13.1 L10.0,12.6 L11.0,12.0 L12.0,11.3 L13.0,10.5 L14.0,9.7 L15.0,8.9 L16.0,8.2 L17.0,7.6 L18.0,7.0 L19.0,6.7 L20.0,6.5 L21.0,6.5 L22.0,6.7 L23.0,7.1 L24.0,7.6 L25.0,8.2 L26.0,9.0 L27.0,9.8 L28.0,10.6 L29.0,11.4 L30.0,12.1 L31.0,12.6 L32.0,13.1 L33.0,13.4 L34.0,13.5 L35.0,13.4 L36.0,13.2 L37.0,12.7 L38.0,12.2 L39.0,11.5 L40.0,10.7 L41.0,9.9 L42.0,9.1 L43.0,8.4 L44.0,7.7 L45.0,7.2 L46.0,6.8 L47.0,6.5 L48.0,6.5 L49.0,6.6 L50.0,7.0 L51.0,7.4 L52.0,8.1 L53.0,8.8 L54.0,9.6 L55.0,10.4 L56.0,11.2 L57.0,11.9 L58.0,12.5 L59.0,13.0 L60.0,13.3 L61.0,13.5 L62.0,13.5 L63.0,13.3 L64.0,12.9 L65.0,12.3 L66.0,11.7 L67.0,10.9 L68.0,10.1 L69.0,9.3 L70.0,8.6 L71.0,7.9 L72.0,7.3 L73.0,6.9 L74.0,6.6 L75.0,6.5 L76.0,6.6 L77.0,6.9 L78.0,7.3 L79.0,7.9 L80.0,8.6 L81.0,9.3 L82.0,10.1 L83.0,10.9 L84.0,11.7 L85.0,12.3 L86.0,12.9 L87.0,13.3 L88.0,13.5 L89.0,13.5 L90.0,13.3 L91.0,13.0 L92.0,12.5 L93.0,11.9 L94.0,11.2 L95.0,10.4 L96.0,9.6 L97.0,8.8 L98.0,8.1 L99.0,7.4 L100.0,7.0 L101.0,6.6 L102.0,6.5 L103.0,6.5 L104.0,6.8 L105.0,7.2 L106.0,7.7 L107.0,8.4 L108.0,9.1 L109.0,9.9 L110.0,10.7 L111.0,11.5 L112.0,12.2 L113.0,12.7 L114.0,13.2 L115.0,13.4 L116.0,13.5 L117.0,13.4 L118.0,13.1 L119.0,12.6 L120.0,12.1 L121.0,11.4 L122.0,10.6 L123.0,9.8 L124.0,9.0 L125.0,8.2 L126.0,7.6 L127.0,7.1 L128.0,6.7 L129.0,6.5 L130.0,6.5 L131.0,6.7 L132.0,7.0 L133.0,7.6 L134.0,8.2 L135.0,8.9 L136.0,9.7 L137.0,10.5 L138.0,11.3 L139.0,12.0 L140.0,12.6 L141.0,13.1 L142.0,13.4 L143.0,13.5 L144.0,13.4 L145.0,13.2 L146.0,12.8 L147.0,12.2 L148.0,11.6 L149.0,10.8 L150.0,10.0 L151.0,9.2 L152.0,8.4 L153.0,7.8 L154.0,7.2 L155.0,6.8 L156.0,6.6 L157.0,6.5 L158.0,6.6 L159.0,6.9 L160.0,7.4 L161.0,8.0 L162.0,8.7 L163.0,9.5 L164.0,10.3 L165.0,11.1 L166.0,11.8 L167.0,12.4 L168.0,13.0 L169.0,13.3 L170.0,13.5 L171.0,13.5 L172.0,13.3 L173.0,12.9 L174.0,12.4 L175.0,11.8 L176.0,11.0 L177.0,10.2 L178.0,9.4 L179.0,8.6 L180.0,7.9 L181.0,7.4 L182.0,6.9 L183.0,6.6 L184.0,6.5 L185.0,6.6 L186.0,6.8 L187.0,7.3 L188.0,7.8 L189.0,8.5 L190.0,9.3 L191.0,10.1 L192.0,10.9 L193.0,11.6 L194.0,12.3 L195.0,12.8 L196.0,13.2 L197.0,13.5 L198.0,13.5 L199.0,13.4 L200.0,13.0 L201.0,12.6 L202.0,11.9 L203.0,11.2 L204.0,10.4 L205.0,9.6 L206.0,8.8 L207.0,8.1 L208.0,7.5 L209.0,7.0 L210.0,6.7 L211.0,6.5 L212.0,6.5 L213.0,6.7 L214.0,7.1 L215.0,7.7 L216.0,8.3 L217.0,9.1 L218.0,9.9 L219.0,10.7 L220.0,11.4 L221.0,12.1 L222.0,12.7 L223.0,13.1 L224.0,13.4 L225.0,13.5 L226.0,13.4 L227.0,13.1 L228.0,12.7 L229.0,12.1 L230.0,11.4 L231.0,10.7 L232.0,9.9 L233.0,9.1 L234.0,8.3 L235.0,7.7 L236.0,7.1 L237.0,6.7 L238.0,6.5 L239.0,6.5 L240.0,6.7 L241.0,7.0 L242.0,7.5 L243.0,8.1 L244.0,8.8 L245.0,9.6 L246.0,10.4 L247.0,11.2 L248.0,11.9 L249.0,12.6 L250.0,13.0 L251.0,13.4 L252.0,13.5 L253.0,13.5 L254.0,13.2 L255.0,12.8 L256.0,12.3 L257.0,11.6 L258.0,10.9 L259.0,10.1 L260.0,9.3 L261.0,8.5 L262.0,7.8 L263.0,7.3 L264.0,6.8 L265.0,6.6 L266.0,6.5 L267.0,6.6 L268.0,6.9 L269.0,7.4 L270.0,7.9 L271.0,8.6 L272.0,9.4 L273.0,10.2 L274.0,11.0 L275.0,11.7 L276.0,12.4 L277.0,12.9 L278.0,13.3 L279.0,13.5 L280.0,13.5 L281.0,13.3 L282.0,13.0 L283.0,12.4 L284.0,11.8 L285.0,11.1 L286.0,10.3 L287.0,9.5 L288.0,8.7 L289.0,8.0 L290.0,7.4 L291.0,6.9 L292.0,6.6 L293.0,6.5 L294.0,6.6 L295.0,6.8 L296.0,7.2 L297.0,7.8 L298.0,8.4 L299.0,9.2 L300.0,10.0" pathLength="1"/></svg></h2>
+  <h2 class="shout" style="padding-top:64px"><span class="kick">POINT UP</span><span class="pre">対象商品</span><span class="bw"><span class="big">ポイント<em><b>10</b>倍</em></span><svg class="wv" aria-hidden="true"><path/></svg></span></h2>
   <div class="wrap">
     <div class="grid">
       <!--GEN:p10-->
@@ -2407,7 +2420,7 @@ body.h1 .rkp .shout .big{margin-top:2px!important;line-height:1!important}
 </section>
 
 <section class="items rkp p5" id="items">
-  <h2 class="shout" style="padding-top:64px"><span class="kick">POINT UP</span><span class="pre">対象商品</span><span class="big">ポイント<em><b>5</b>倍</em></span><svg class="wv" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0,10.0 L1.0,10.8 L2.0,11.6 L3.0,12.2 L4.0,12.8 L5.0,13.2 L6.0,13.4 L7.0,13.5 L8.0,13.4 L9.0,13.1 L10.0,12.6 L11.0,12.0 L12.0,11.3 L13.0,10.5 L14.0,9.7 L15.0,8.9 L16.0,8.2 L17.0,7.6 L18.0,7.0 L19.0,6.7 L20.0,6.5 L21.0,6.5 L22.0,6.7 L23.0,7.1 L24.0,7.6 L25.0,8.2 L26.0,9.0 L27.0,9.8 L28.0,10.6 L29.0,11.4 L30.0,12.1 L31.0,12.6 L32.0,13.1 L33.0,13.4 L34.0,13.5 L35.0,13.4 L36.0,13.2 L37.0,12.7 L38.0,12.2 L39.0,11.5 L40.0,10.7 L41.0,9.9 L42.0,9.1 L43.0,8.4 L44.0,7.7 L45.0,7.2 L46.0,6.8 L47.0,6.5 L48.0,6.5 L49.0,6.6 L50.0,7.0 L51.0,7.4 L52.0,8.1 L53.0,8.8 L54.0,9.6 L55.0,10.4 L56.0,11.2 L57.0,11.9 L58.0,12.5 L59.0,13.0 L60.0,13.3 L61.0,13.5 L62.0,13.5 L63.0,13.3 L64.0,12.9 L65.0,12.3 L66.0,11.7 L67.0,10.9 L68.0,10.1 L69.0,9.3 L70.0,8.6 L71.0,7.9 L72.0,7.3 L73.0,6.9 L74.0,6.6 L75.0,6.5 L76.0,6.6 L77.0,6.9 L78.0,7.3 L79.0,7.9 L80.0,8.6 L81.0,9.3 L82.0,10.1 L83.0,10.9 L84.0,11.7 L85.0,12.3 L86.0,12.9 L87.0,13.3 L88.0,13.5 L89.0,13.5 L90.0,13.3 L91.0,13.0 L92.0,12.5 L93.0,11.9 L94.0,11.2 L95.0,10.4 L96.0,9.6 L97.0,8.8 L98.0,8.1 L99.0,7.4 L100.0,7.0 L101.0,6.6 L102.0,6.5 L103.0,6.5 L104.0,6.8 L105.0,7.2 L106.0,7.7 L107.0,8.4 L108.0,9.1 L109.0,9.9 L110.0,10.7 L111.0,11.5 L112.0,12.2 L113.0,12.7 L114.0,13.2 L115.0,13.4 L116.0,13.5 L117.0,13.4 L118.0,13.1 L119.0,12.6 L120.0,12.1 L121.0,11.4 L122.0,10.6 L123.0,9.8 L124.0,9.0 L125.0,8.2 L126.0,7.6 L127.0,7.1 L128.0,6.7 L129.0,6.5 L130.0,6.5 L131.0,6.7 L132.0,7.0 L133.0,7.6 L134.0,8.2 L135.0,8.9 L136.0,9.7 L137.0,10.5 L138.0,11.3 L139.0,12.0 L140.0,12.6 L141.0,13.1 L142.0,13.4 L143.0,13.5 L144.0,13.4 L145.0,13.2 L146.0,12.8 L147.0,12.2 L148.0,11.6 L149.0,10.8 L150.0,10.0 L151.0,9.2 L152.0,8.4 L153.0,7.8 L154.0,7.2 L155.0,6.8 L156.0,6.6 L157.0,6.5 L158.0,6.6 L159.0,6.9 L160.0,7.4 L161.0,8.0 L162.0,8.7 L163.0,9.5 L164.0,10.3 L165.0,11.1 L166.0,11.8 L167.0,12.4 L168.0,13.0 L169.0,13.3 L170.0,13.5 L171.0,13.5 L172.0,13.3 L173.0,12.9 L174.0,12.4 L175.0,11.8 L176.0,11.0 L177.0,10.2 L178.0,9.4 L179.0,8.6 L180.0,7.9 L181.0,7.4 L182.0,6.9 L183.0,6.6 L184.0,6.5 L185.0,6.6 L186.0,6.8 L187.0,7.3 L188.0,7.8 L189.0,8.5 L190.0,9.3 L191.0,10.1 L192.0,10.9 L193.0,11.6 L194.0,12.3 L195.0,12.8 L196.0,13.2 L197.0,13.5 L198.0,13.5 L199.0,13.4 L200.0,13.0 L201.0,12.6 L202.0,11.9 L203.0,11.2 L204.0,10.4 L205.0,9.6 L206.0,8.8 L207.0,8.1 L208.0,7.5 L209.0,7.0 L210.0,6.7 L211.0,6.5 L212.0,6.5 L213.0,6.7 L214.0,7.1 L215.0,7.7 L216.0,8.3 L217.0,9.1 L218.0,9.9 L219.0,10.7 L220.0,11.4 L221.0,12.1 L222.0,12.7 L223.0,13.1 L224.0,13.4 L225.0,13.5 L226.0,13.4 L227.0,13.1 L228.0,12.7 L229.0,12.1 L230.0,11.4 L231.0,10.7 L232.0,9.9 L233.0,9.1 L234.0,8.3 L235.0,7.7 L236.0,7.1 L237.0,6.7 L238.0,6.5 L239.0,6.5 L240.0,6.7 L241.0,7.0 L242.0,7.5 L243.0,8.1 L244.0,8.8 L245.0,9.6 L246.0,10.4 L247.0,11.2 L248.0,11.9 L249.0,12.6 L250.0,13.0 L251.0,13.4 L252.0,13.5 L253.0,13.5 L254.0,13.2 L255.0,12.8 L256.0,12.3 L257.0,11.6 L258.0,10.9 L259.0,10.1 L260.0,9.3 L261.0,8.5 L262.0,7.8 L263.0,7.3 L264.0,6.8 L265.0,6.6 L266.0,6.5 L267.0,6.6 L268.0,6.9 L269.0,7.4 L270.0,7.9 L271.0,8.6 L272.0,9.4 L273.0,10.2 L274.0,11.0 L275.0,11.7 L276.0,12.4 L277.0,12.9 L278.0,13.3 L279.0,13.5 L280.0,13.5 L281.0,13.3 L282.0,13.0 L283.0,12.4 L284.0,11.8 L285.0,11.1 L286.0,10.3 L287.0,9.5 L288.0,8.7 L289.0,8.0 L290.0,7.4 L291.0,6.9 L292.0,6.6 L293.0,6.5 L294.0,6.6 L295.0,6.8 L296.0,7.2 L297.0,7.8 L298.0,8.4 L299.0,9.2 L300.0,10.0" pathLength="1"/></svg></h2>
+  <h2 class="shout" style="padding-top:64px"><span class="kick">POINT UP</span><span class="pre">対象商品</span><span class="bw"><span class="big">ポイント<em><b>5</b>倍</em></span><svg class="wv" aria-hidden="true"><path/></svg></span></h2>
   <nav class="catnav" id="catnav" style="margin-top:26px"><ul>
     <li><a href="#beer">ビール</a></li>
     <li><a href="#chuhai">チューハイ</a></li>
@@ -2534,8 +2547,16 @@ var START=new Date('2026-12-18T00:00:00+09:00'), END=new Date('2026-12-21T00:00:
 })();
 </script>
 <script>
-(function(){var w=document.querySelectorAll('.wv');if(!('IntersectionObserver' in window)){w.forEach(function(e){e.classList.add('on')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.6});
+(function(){var w=document.querySelectorAll('.wv');
+function draw(s){var W=Math.max(10,Math.round(s.getBoundingClientRect().width)),H=14,A=3.6,L=26,d='M0 '+(H/2);
+  for(var x=2;x<=W;x+=2){d+=' L'+x+' '+(H/2+A*Math.sin(x/L*Math.PI*2)).toFixed(2)}
+  s.setAttribute('viewBox','0 0 '+W+' '+H);var p=s.querySelector('path');p.setAttribute('d',d);
+  var len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=s.classList.contains('on')?0:len;}
+w.forEach(draw);
+var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){w.forEach(function(s){s.classList.add('nt');draw(s);s.getBoundingClientRect();s.classList.remove('nt')})},150)});
+function on(s){s.classList.add('on');s.querySelector('path').style.strokeDashoffset=0}
+if(!('IntersectionObserver' in window)){w.forEach(on);return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on(e.target);io.unobserve(e.target)}})},{threshold:.6});
 w.forEach(function(e){io.observe(e)})})();
 </script>
 </body>

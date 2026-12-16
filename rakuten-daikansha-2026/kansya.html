@@ -2344,14 +2344,14 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
   .lmn-op .eto-pr b{font-size:34px}
 }
 /* 2026-12-16 レモン果汁：コメントをメモ帳風に */
-.lmn .lmn-memo{display:block;margin-top:16px}
-.lmn .lmn-memo p{position:relative;border:0!important;border-radius:2px;padding:24px 16px 12px 40px;font-size:13px;line-height:26px;color:#3a3a3a;
+.lmn-memo{display:block;margin-top:16px}
+.lmn-memo p{position:relative;border:0!important;border-radius:2px;padding:24px 16px 12px 40px;font-size:13px;line-height:26px;color:#3a3a3a;
   background:linear-gradient(90deg,transparent 28px,#f4a3a3 28px,#f4a3a3 29.5px,transparent 29.5px),
     repeating-linear-gradient(#fffdf3 0 25px,#cfe0f2 25px 26px) 0 20px/100% calc(100% - 20px) no-repeat,#fffdf3;
   box-shadow:0 2px 0 #e9e2c8,0 6px 12px #0002;transform:rotate(-.6deg)}
-.lmn .lmn-memo p::before{content:"";border:0!important;position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:#ffe14dcc;transform:rotate(-3deg);box-shadow:0 1px 2px #0002}
-.lmn .lmn-memo p::after{display:none!important}
-.lmn .lmn-memo .memo-t{display:block;font-weight:900;font-size:12px;color:#0d4a28;letter-spacing:.08em;line-height:26px}
+.lmn-memo p::before{content:"";border:0!important;position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:#ffe14dcc;transform:rotate(-3deg);box-shadow:0 1px 2px #0002}
+.lmn-memo p::after{display:none!important}
+.lmn-memo .memo-t{display:block;font-weight:900;font-size:12px;color:#0d4a28;letter-spacing:.08em;line-height:26px}
 @container (min-width:560px){
   .lmn .eto-bd>.lmn-memo{margin:0}
   .lmn .lmn-memo p{font-size:15px;line-height:32px;padding:30px 20px 16px 48px;
@@ -2422,6 +2422,29 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
 @media (prefers-reduced-motion:reduce){.pt5.don,.pt5.don.on{animation:none;transform:none}}
 /* 限界超価格：画面に見えたら動く（見えなくなったら最初に戻す） */
 #genkai:not(.go) .gk-main span,#genkai:not(.go) .gk-main::before,#genkai:not(.go) .gk-items,#genkai:not(.go) .gk-main .kira::before,#genkai:not(.go) .gk-main .star{animation:none!important}
+/* ===== 2026-12-16 修正17 ===== */
+/* 18日バナー：左右の花を削って文字を大きく／エントリーの帯はピンク */
+.rk-bn18 .bn-ent{background:#e8508a}
+.rk-bn18 .bn-ent::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.5 5v10l8-5z' fill='%23e8508a'/%3E%3C/svg%3E") center/100% no-repeat}
+/* 限界：商品画像を大きく、余白を少なく */
+.gk-2 .gk-ph{height:auto!important;aspect-ratio:5/4;padding:4px!important}
+.gk-2 .gk-ph{position:relative;overflow:hidden}
+.gk-2 .gk-ph img{position:absolute;left:4px;top:4px;width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;max-height:none!important;max-width:none!important;object-fit:contain}
+/* レモン：リボンを大きく、見えたら左右に5回ゆれる */
+.lmn .eto-rib{font-size:clamp(15px,4.6cqw,22px);padding:10px 28px;top:-22px}
+.lmn .eto-rib.on{animation:ribSwing 2.5s ease-in-out 1}
+@keyframes ribSwing{0%,100%{transform:translateX(-50%) rotate(0)}
+  10%{transform:translateX(calc(-50% - 10px)) rotate(-4deg)}20%{transform:translateX(calc(-50% + 10px)) rotate(4deg)}
+  30%{transform:translateX(calc(-50% - 9px)) rotate(-3.5deg)}40%{transform:translateX(calc(-50% + 9px)) rotate(3.5deg)}
+  50%{transform:translateX(calc(-50% - 7px)) rotate(-3deg)}60%{transform:translateX(calc(-50% + 7px)) rotate(3deg)}
+  70%{transform:translateX(calc(-50% - 5px)) rotate(-2deg)}80%{transform:translateX(calc(-50% + 5px)) rotate(2deg)}
+  88%{transform:translateX(calc(-50% - 3px)) rotate(-1deg)}95%{transform:translateX(calc(-50% + 2px)) rotate(.5deg)}}
+@media (prefers-reduced-motion:reduce){.lmn .eto-rib.on{animation:none}}
+.lmn{margin-top:64px}
+/* 干支のメモ帳 */
+.eto .eto-say.lmn-memo{display:block}
+/* PC：左右の欄を画面の高さに合わせる（JSで縮める。上が切れないように） */
+@media(min-width:1340px){.side{align-items:safe center}}
 </style>
 </head>
 <body class="vA tC h1 cal2">
@@ -2506,7 +2529,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
   <span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span><span>THANK YOU</span><span>いつもありがとう</span>
 </div></div>
 <div class="rk-bns">
-<a class="rk-bn rk-bn18" data-to="2026-12-19T00:00:00+09:00" href="https://event.rakuten.co.jp/campaign/rank/point/" target="_blank" rel="noopener"><img src="img/rakuten-18-goaiko.jpg" alt="毎月18日は楽天市場 ご愛顧感謝デー 全ショップ対象 ポイント最大4倍（ダイヤモンド会員様4倍・プラチナ会員様3倍・ゴールド会員様2倍）" width="1200" height="350" loading="lazy"><span class="bn-ent">エントリーはこちら</span></a>
+<a class="rk-bn rk-bn18" data-to="2026-12-19T00:00:00+09:00" href="https://event.rakuten.co.jp/campaign/rank/point/" target="_blank" rel="noopener"><img src="img/rakuten-18-goaiko-c.jpg" alt="毎月18日は楽天市場 ご愛顧感謝デー 全ショップ対象 ポイント最大4倍（ダイヤモンド会員様4倍・プラチナ会員様3倍・ゴールド会員様2倍）" width="800" height="350" loading="lazy"><span class="bn-ent">エントリーはこちら</span></a>
 <a class="rk-bn" href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point.jpg" alt="12月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 12月1日（火）〜12月31日（木） ※エントリー不要！5,000円以上のお買い物から参加可能" width="1080" height="721" loading="lazy"></a>
 </div>
 
@@ -2586,7 +2609,7 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
             <p class="eto-tags"><span>BPCK3S</span><span class="g">ギフトセット</span></p>
             <ul class="eto-ul"><li>350ml × 12缶</li><li>プレミアムモルツ 干支デザイン缶 × 12本</li></ul>
             <p class="eto-ds">2027年の干支「未」をあしらったデザイン缶を、12本たっぷり。お歳暮にはもちろん、お年賀にもおすすめです。</p>
-            <div class="eto-say"><img src="img/logo.jpg" alt=""><p>12本ぜんぶが干支デザイン缶。開けた瞬間から華やかで、お歳暮にもお年賀にも喜ばれますよ。</p></div>
+            <div class="eto-say lmn-memo"><p><span class="memo-t">店長メモ</span>12本ぜんぶが干支デザイン缶。開けた瞬間から華やかで、お歳暮にもお年賀にも喜ばれますよ。</p></div>
             <p class="eto-pr"><i>感謝デー価格</i><b>2,639</b><small>円（税込）</small></p>
             <a class="eto-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901777423923/" target="_blank" rel="noopener">購入はコチラ</a>
           </div>
@@ -2876,10 +2899,18 @@ w.forEach(function(e){io.observe(e)})})();
 </script>
 <script>
 /* ビール福袋・レモン果汁：見えたらポイント5倍の丸を動かす（見えなくなったら止めて、また見えたら最初から） */
-(function(){var es0=document.querySelectorAll('.fk-bn,.pt5.don');
+(function(){var es0=document.querySelectorAll('.fk-bn,.pt5.don,.lmn .eto-rib');
  if(!('IntersectionObserver' in window)){[].forEach.call(es0,function(b){b.classList.add('on')});return}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.4)e.target.classList.add('on');else if(!e.isIntersecting)e.target.classList.remove('on')})},{threshold:[0,.4]});
  [].forEach.call(es0,function(b){io.observe(b)})})();
+</script>
+<script>
+/* PC：左右の欄が画面に入りきらないときは縮めて全部見せる */
+(function(){var ins=document.querySelectorAll('.side .side-in');
+ function fit(){[].forEach.call(ins,function(n){var s=n.parentNode;n.style.zoom='';if(getComputedStyle(s).display=='none')return;
+  var cs=getComputedStyle(s),avail=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),need=n.offsetHeight;
+  if(need>avail)n.style.zoom=Math.max(.5,avail/need).toFixed(3)})}
+ fit();addEventListener('load',fit);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)})})();
 </script>
 </body>
 </html>

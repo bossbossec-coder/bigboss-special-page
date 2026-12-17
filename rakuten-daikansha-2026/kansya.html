@@ -2445,6 +2445,10 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
 .eto .eto-say.lmn-memo{display:block}
 /* PC：左右の欄を画面の高さに合わせる（JSで縮める。上が切れないように） */
 @media(min-width:1340px){.side{align-items:safe center}}
+/* 2026-12-17 レモン：5倍は1回動いたら止まる（また見えたら1回）／リボンを上に */
+.lmn .pt5.don.on{animation:ptDon 3s cubic-bezier(.3,1.6,.5,1) 1 both}
+.lmn .eto-rib{top:-40px}
+.lmn{margin-top:80px}
 </style>
 </head>
 <body class="vA tC h1 cal2">

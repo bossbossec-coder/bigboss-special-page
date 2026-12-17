@@ -2449,6 +2449,11 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
 .lmn .pt5.don.on{animation:ptDon 3s cubic-bezier(.3,1.6,.5,1) 1 both}
 .lmn .eto-rib{top:-40px}
 .lmn{margin-top:80px}
+/* 2026-12-17 チューハイ・ハイボール福袋（ビール福袋の下に2枚並べる。動きなし） */
+.fk-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,560px);margin:14px auto 0;padding:0 8px}
+.fk-sub{display:block;line-height:0}
+.fk-sub img{width:100%;height:auto;display:block;border-radius:4px}
+@container (min-width:560px){.fk-2{gap:14px;padding:0}}
 </style>
 </head>
 <body class="vA tC h1 cal2">
@@ -2791,6 +2796,10 @@ body.cal2 .rkfv .cd-tm .sep{font-size:40px;margin-top:48px}
     <img src="img/beer-fukubukuro-bn.jpg" alt="ビール福袋 送料無料 9,164円 ポイント5倍" loading="lazy">
     <span class="fk-pt" aria-hidden="true"><span class="s">ポイント</span><b>5<small>倍</small></b></span>
   </a>
+  <div class="fk-2">
+    <a class="fk-sub" href="https://item.rakuten.co.jp/bigbossshibazaki/2114900000515/" target="_blank" rel="noopener"><img src="img/chuhai-fukubukuro-bn.jpg" alt="チューハイ福袋 送料無料 6,998円 ポイント5倍" width="900" height="1600" loading="lazy"></a>
+    <a class="fk-sub" href="https://item.rakuten.co.jp/bigbossshibazaki/2180070000044/" target="_blank" rel="noopener"><img src="img/highball-fukubukuro-bn.jpg" alt="ハイボール福袋 送料無料 6,899円 ポイント5倍" width="900" height="1600" loading="lazy"></a>
+  </div>
 </section>
 <section class="sec ol" id="outlet">
   <div class="wrap">

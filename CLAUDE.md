@@ -288,3 +288,4 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
 - 2026-12-17 修正23：干支の価格は「5％OFFクーポン対象」と「感謝デー価格」の札を右に並べ、その下に価格 `.ep1`（A案）。ポイント5倍の見出しの「5倍」は黄色＋紺の太いふち・紺の影（A案）
 - 2026-12-17 修正24：ポイント5倍に追加。ビール4（一番搾り・本麒麟・極ZERO・北海道生搾り）、チューハイ4（重ね檸檬・シンレモンサワー・氷彩1984・超濃いめグレフル）、新しい分類ハイボール `#highball`（sec=p5-hb：角・角濃いめ・トリス・トリス濃いめ）。画像はauの単品画像を流用。極ZERO・北海道生搾り・超濃いめグレフル・トリス濃いめの画像は後からいただいた gokuzero・namashibori・koime-gf・torys-hb-koime.png
 - 2026-12-18 修正25：1万ポイントのバナーの上に楽天「大感謝祭」（img/rakuten-daikanshasai.jpg、https://event.rakuten.co.jp/campaign/thanks/）と「お酒の割引クーポン」（img/rakuten-liquor-coupon.jpg）`.rk-bnev`。data-from=2026-12-19T16:00（12/18 ご依頼で16時に） 〜 data-to=2026-12-24T02:00 のあいだだけ JS で出す
+- 修正26：限界の2列カード画像をスマホでも中央に（絶対配置＋margin:auto＋max-width/max-heightで収める）。商品一覧下の注記「※価格は税込です…」を黒字に。

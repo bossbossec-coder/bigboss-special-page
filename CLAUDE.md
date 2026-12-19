@@ -290,3 +290,4 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
 - 2026-12-18 修正25：1万ポイントのバナーの上に楽天「大感謝祭」（img/rakuten-daikanshasai.jpg、https://event.rakuten.co.jp/campaign/thanks/）と「お酒の割引クーポン」（img/rakuten-liquor-coupon.jpg）`.rk-bnev`。data-from=2026-12-19T16:00（12/18 ご依頼で16時に） 〜 data-to=2026-12-24T02:00 のあいだだけ JS で出す
 - 修正26：限界の2列カード画像をスマホでも中央に（絶対配置＋margin:auto＋max-width/max-heightで収める）。商品一覧下の注記「※価格は税込です…」を黒字に。
 - 修正27：限界2列カード画像、スマホ(600px以下)は絶対配置・aspect-ratioをやめ、高さ165pxの枠にflex中央寄せ（画像最大153px）。楽天アプリでずれたため。
+- 修正28：金麦・金麦 糖質75%オフ（p5-beer）を7,948円に変更。

@@ -1203,6 +1203,39 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .S6 .hitfx.go{animation:hit .5s 1.05s both}
 @keyframes hit{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.S1 .ttlimg,.S1 .ttl .shine,.S1 .ttl .spk,.S4 .bm,.S6 .yk.roll,.S6 .bub.pop{animation:none!important}.S6 .bub.wait{transform:rotate(-8deg)}}
+
+/* ===== 2026-12-26 修正3 ===== */
+@keyframes bBeat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.32) rotate(-4deg)}20%{transform:scale(.94) rotate(2deg)}30%{transform:scale(1.14)}}
+.S4 .bm{z-index:2;position:relative}
+.S6 .yk.roll{animation:yRollHop 3.6s both!important}
+@keyframes yRollHop{
+ 0%{transform:translateX(calc(-50% + 80cqw)) rotate(320deg);animation-timing-function:cubic-bezier(.3,0,.6,1)}
+ 29%{transform:translateX(calc(-50% - 17cqw)) rotate(-6deg);animation-timing-function:ease-out}
+ 33%{transform:translateX(calc(-50% - 16cqw)) rotate(0) scale(.88,1.08)}
+ 38%{transform:translateX(calc(-50% - 12cqw)) rotate(8deg) scale(1.03,.98);animation-timing-function:ease-in-out}
+ 55%{transform:translateX(calc(-50% + 4cqw)) rotate(22deg)}
+ 65%{transform:translateX(calc(-50% - 1.5cqw)) rotate(-6deg)}
+ 72%{transform:translateX(-50%) rotate(0) scale(1)}
+ 76%{transform:translateX(-50%) scale(1.08,.88)}
+ 85%{transform:translateX(-50%) translateY(-13cqw) scale(.95,1.06);animation-timing-function:ease-in}
+ 92%{transform:translateX(-50%) scale(1.07,.9)}
+ 96%{transform:translateX(-50%) translateY(-3.5cqw)}
+ 100%{transform:translateX(-50%)}}
+.S7 .pww{position:relative;display:table}
+.S7 .pw{display:block;width:100%;height:6cqw;margin-top:1cqw;overflow:visible}
+.S7 .pw path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.S7 .pw .l1{stroke:#e60012;stroke-width:5;opacity:.9}.S7 .pw .l2{stroke:#ff5a64;stroke-width:3;opacity:.7}.S7 .pw .l3{stroke:#a3000b;stroke-width:2;opacity:.6}
+.S7 .pcl{position:absolute;left:0;top:0;width:5cqw;height:20cqw;transform-origin:50% 93.3%;margin-left:-2.5cqw;margin-top:-18.66cqw;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.3))}
+.S7 .v3 .back{margin-top:1cqw}
+.S3 .card.tw{transform-origin:50% 50%}
+.S3 .card.tw.wait{transform:scale(0) rotate(-1080deg);opacity:0}
+.S3 .card.tw.go{animation:tornado 1.6s cubic-bezier(.25,.6,.3,1) both}
+@keyframes tornado{0%{transform:scale(0) rotate(-1440deg);opacity:0;filter:blur(6px)}20%{opacity:1}70%{transform:scale(.9) rotate(-40deg);filter:blur(0)}82%{transform:scale(1.14) rotate(6deg)}92%{transform:scale(.97) rotate(-2deg)}100%{transform:scale(1) rotate(0)}}
+.S7 .v3 .tg{grid-template-columns:52% 1fr!important}
+.S7 .v3 .tg .bd{text-align:right;align-items:flex-end}
+.S7 .v3 .tg .bdg{align-items:flex-end!important}
+.S7 .v3 .tg img{object-fit:cover}
+@media (prefers-reduced-motion:reduce){.S3 .card.tw.wait{transform:none;opacity:1}.S3 .card.tw.go,.S6 .yk.roll{animation:none!important}}
 /* 2026-12-26 修正2 */
 .S6 .tags{margin-top:3.4cqw!important}
 .S6 .tag .cond{top:-4.4cqw!important}
@@ -1316,7 +1349,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 </div><!-- ========== 1万ポイント ========== -->
 <div class="S3" id="max10000">
 <div class="bnb"><div class="mz"></div><p class="tl"><small>JANUARY</small>1月の店内キャンペーン</p>
- <a class="card" href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point-jan-red.jpg" alt="1月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 1月1日（金）〜1月31日（日） エントリー不要 5,000円以上のお買い物から参加可能"></a>
+ <a class="card tw" href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point-jan-red.jpg" alt="1月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 1月1日（金）〜1月31日（日） エントリー不要 5,000円以上のお買い物から参加可能"></a>
  <p class="tx">5,000円以上のお買い物で、<b>抽選で最大10,000ポイント</b>プレゼント！</p></div>
 </div><!-- ========== 初売り超特価 ========== -->
 <div class="S4" id="hatsuuri">
@@ -1370,7 +1403,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 <section class="ag v3"><div class="in">
   <p class="en">PRESENT CAMPAIGN</p>
   <p class="big"><b>10</b><span>名様</span></p>
-  <h2 class="h"><small>対象の黒ラベル買うと抽選で</small><em>あげちゃう</em><br>キャンペーン</h2>
+  <span class="pww"><h2 class="h"><small>対象の黒ラベル買うと抽選で</small><em>あげちゃう</em><br>キャンペーン</h2><svg class="pw" aria-hidden="true"><defs><filter id="pencil2" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs><g filter="url(#pencil2)"><path class="l1"/><path class="l2"/><path class="l3"/></g></svg><svg class="pcl" viewBox="0 0 30 120" aria-hidden="true"><defs><linearGradient id="pb2" x1="0" x2="1"><stop offset="0" stop-color="#b3000c"/><stop offset=".45" stop-color="#ff3b47"/><stop offset="1" stop-color="#c4000f"/></linearGradient></defs><rect x="4" y="0" width="22" height="14" rx="2" fill="#f3d579"/><rect x="4" y="10" width="22" height="4" fill="#c9952a"/><rect x="4" y="14" width="22" height="70" fill="url(#pb2)"/><path d="M4 84 L26 84 L15 112 Z" fill="#f1cf9a"/><path d="M4 84 L9 84 L15 112 Z" fill="#dcb27a"/><path d="M11.4 102.5 L18.6 102.5 L15 112 Z" fill="#e60012"/></svg></span>
   <p class="back">大好評につき、復活しました。</p>
   <div class="card"><img src="img/present-set.png" alt=""><div><p class="t"><small>PRESENT</small>サッポロビール満喫！<br>飲み比べセット</p><p class="s">当選品は、お買い上げの商品と一緒にお届けします。</p></div></div>
   <div class="tg"><p class="lb">TARGET ITEM</p><img src="img/kurolabel-feature.jpg" alt=""><div class="bd"><p class="nm"><small>サッポロ</small>黒ラベル</p><p class="sp">350ml×2ケース（48本）</p><p class="bdg"><span class="r">ポイント5倍</span><a class="cpl" href="https://maker-showroom.rakuten.co.jp/sapporo/?l-id=adsol_2429_shop_bigbossshibazaki" target="_blank" rel="noopener">300円OFFクーポン対象 ›</a></p><p class="pr"><b>9,000</b><small>円（税込）</small></p><a class="buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880905958-sbl-2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div>
@@ -1484,7 +1517,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 </script>
 <script>
 /* ポイント5倍：色鉛筆が波線を描く（見えたら描く・見えなくなったら消す） */
-(function(){var w=document.querySelector('.S9 .pww');if(!w)return;var sv=w.querySelector('.pw'),pc=w.querySelector('.pcl'),ps=sv.querySelectorAll('path'),p1=ps[0],L=0,st=0,run=0;
+[].forEach.call(document.querySelectorAll('.pww'),function(w){(function(){var sv=w.querySelector('.pw'),pc=w.querySelector('.pcl'),ps=sv.querySelectorAll('path'),p1=ps[0],L=0,st=0,run=0;
  function build(){var r=sv.getBoundingClientRect(),W=r.width,H=r.height;sv.setAttribute('viewBox','0 0 '+W+' '+H);var off=[0,1.2,-1];
   [].forEach.call(ps,function(p,i){var d='M2 '+(H/2+off[i]),n=Math.max(6,Math.round(W/14)),a=H*.32;for(var k=1;k<=n;k++){var x=2+(W-4)*k/n,y=H/2+off[i]+(k%2?-a:a)*(0.85+0.3*Math.sin(k*1.7+i));d+=' Q'+(x-(W-4)/n/2)+' '+y+' '+x+' '+(H/2+off[i])}p.setAttribute('d',d)})}
  function reset(){run++;[].forEach.call(ps,function(p){var l=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=l;p.style.strokeDashoffset=l});pc.style.opacity=0}
@@ -1496,7 +1529,10 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
    if(t<1)requestAnimationFrame(step);else setTimeout(function(){if(my===run)pc.style.opacity=0},500)})(st)}
  build();reset();
  if(!('IntersectionObserver' in window)){play();return}
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.6)play();else if(!e.isIntersecting)reset()})},{threshold:[0,.6]}).observe(w)})();
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.6)play();else if(!e.isIntersecting)reset()})},{threshold:[0,.6]}).observe(w)})();});
+/* 1万ポイント：見えたら竜巻のように回って出る */
+(function(){var c=document.querySelector('.S3 .card.tw');if(!c||!('IntersectionObserver' in window))return;c.classList.add('wait');
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.35){c.classList.remove('wait');c.classList.add('go')}else if(!e.isIntersecting){c.classList.remove('go');c.classList.add('wait')}})},{threshold:[0,.35]}).observe(c.parentNode)})();
 /* お年玉クーポン：見えたら右から転がって左にぶつかり、真ん中に戻ってぴょんと跳ねる */
 (function(){var y=document.querySelector('.S6 .yk'),b=document.querySelector('.S6 .bub'),f=document.querySelector('.S6 .hitfx'),box=document.querySelector('.S6 .ttl');if(!y||!box)return;
  function reset(){y.classList.remove('roll');b.classList.remove('pop');b.classList.add('wait');f.classList.remove('go')}

@@ -1213,7 +1213,17 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .S8 .nsa.go img.sheep{animation:sheepW 1s ease-in-out 5}
 @keyframes sheepW{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
 @media (prefers-reduced-motion:reduce){.S8 .nsa.go img.sheep,.S4 .duo.go .bm{animation:none!important}}
+
+/* 福袋：画像1枚（2026-12-26） */
+.S5 .fkimg{display:block;line-height:0}.S5 .fkimg img{display:block;width:100%;height:auto}
+/* 新春ポイントアップ祭バナー（動きなし） */
+.Spu .pu{position:relative;background:#fffaf0;padding:6cqw 5cqw 6cqw}
+.Spu .pu:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,transparent 0 30%,rgba(214,168,56,.16) 31% 34%,transparent 35% 46%,rgba(214,168,56,.16) 47% 50%,transparent 51% 62%,rgba(214,168,56,.16) 63% 66%,transparent 67%) 0 0/44px 22px}
+.Spu .pu:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.2cqw;background:linear-gradient(90deg,#b8862b,#f3d579,#b8862b)}
+.Spu .pu a{position:relative;display:block;line-height:0;border-radius:1cqw;overflow:hidden;box-shadow:0 0 0 2px #e6c25e,0 1.2cqw 2cqw rgba(0,0,0,.15)}
+.Spu .pu img{display:block;width:100%;height:auto}
 /* ===== 2026-12-26 修正3 ===== */
+.S6 .bub{z-index:8!important}
 @container (min-width:560px){.S7 .v3 .tg.tg{grid-template-columns:60% 1fr!important}.S7 .v3 .tg.tg img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:40% 50%}.S7 .v3 .tg .bd{padding-left:3cqw}}
 @keyframes bBeat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.32) rotate(-4deg)}20%{transform:scale(.94) rotate(2deg)}30%{transform:scale(1.14)}}
 .S4 .bm{z-index:2;position:relative}
@@ -1362,6 +1372,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
  <p class="sg">2027年もどうぞよろしくお願いいたします！</p>
 </section>
 </div><!-- ========== 1万ポイント ========== -->
+<div class="Spu" id="pointup"><div class="pu"><a href="https://event.rakuten.co.jp/newyear/campaign/pointup/" target="_blank" rel="noopener"><img src="img/rakuten-newyear-pointup.jpg" alt="新春ポイントアップ祭 全ショップ対象 エントリーでポイント最大43.5倍 2027年1月1日（金）00:00〜1月3日（日）23:59"></a></div></div>
 <div class="S3" id="max10000">
 <div class="bnb"><div class="mz"></div><p class="tl"><small>JANUARY</small>1月の店内キャンペーン</p>
  <a class="card tw" href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point-jan-red.jpg" alt="1月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 1月1日（金）〜1月31日（日） エントリー不要 5,000円以上のお買い物から参加可能"></a>
@@ -1383,14 +1394,9 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 </section>
 </div><!-- ========== ビール祭り福袋 ========== -->
 <div class="S5" id="fukubukuro">
-<section class="fk r s1"><span class="chk t"></span><span class="chk b"></span><div class="in">
-  <img class="ttl" src="img/fk-title.png" alt="全部で30種 ビール祭り福袋"><p class="kv">これ全部届く！</p><p class="kv5">ポイント<b>5</b>倍</p>
-  <div class="fkrow"><div class="fkl">
-  <div class="stage"><div class="cans"><img src="img/beer30.png" alt=""></div><div class="floor"></div></div></div><div class="fkr"><img class="kore" src="img/kore.png" alt="これ全部届く！">
-  <p class="fsp">ビール祭り30種飲み比べ<br>350ml×30本詰合わせセット</p><div class="np"><span class="p5">ポイント<b>5</b>倍</span><p class="y"><b>9,164</b><small>円（税込）</small></p></div>
-  <a class="buy" href="https://www.rakuten.co.jp/bigbossshibazaki/" data-todo="福袋の商品ページ" target="_blank" rel="noopener">購入はコチラ ›</a></div></div>
-</div></section>
-</div><!-- ========== お年玉クーポン ========== -->
+<a class="fkimg" href="https://www.rakuten.co.jp/bigbossshibazaki/" data-todo="福袋の商品ページ" target="_blank" rel="noopener"><img src="img/beer-fukubukuro-new.jpg" alt="全部で30種 ビール祭り福袋 これ全部届く！ ポイント5倍 ビール祭り30種飲み比べ 350ml×30本詰合わせセット 9,164円（税込） 購入はコチラ"></a>
+</div>
+<!-- ========== お年玉クーポン ========== -->
 <div class="S6" id="coupon">
 <section class="cp">
   <div class="ttl">

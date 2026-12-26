@@ -339,3 +339,6 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
 - 2026-12-26：あげちゃうの TARGET ITEM の写真をユーザー支給の横長 `img/kurolabel-target.jpg` に差し替え。PC は写真を60%に広げて右の余白をなくした（`.S7 .v3 .tg.tg`）
 - 2026-12-26：有馬記念の価格のギザギザは **見えたら3回ドクンで止まる**（`.S4 .duo.go`、JS）。お年賀のし（お年賀）の羊（未）だけを切り抜いて
   `img/noshi-a-sheep.png`、羊を消した台紙 `img/noshi-a-nosheep.png` に分け、見えたら羊が左右に5回ゆれる（`.S8 .nsa.go img.sheep`＝`sheepW`、2026-12-26 に3回→5回）。元の `noshi-a.png` はページでは使っていない
+- 2026-12-26：お年玉の吹き出し「最大500円OFF！」を雪輪より前に（`.S6 .bub` z-index:8）。1万ポイントのバナー画像の「総額30万ポイント」を金→黄色に塗り替えた（`img/max10000point-jan-red.jpg` を直接加工）。
+  **ビール祭り福袋はユーザー支給のバナー画像1枚 `img/beer-fukubukuro-new.jpg` に置き換え**（全体がリンク、`data-todo="福袋の商品ページ"`。前の見出し画像・缶・縦書きの文字は使わない）。
+  1万ポイントの上に **楽天「新春ポイントアップ祭」バナー** `.Spu #pointup`（`img/rakuten-newyear-pointup.jpg`、リンク https://event.rakuten.co.jp/newyear/campaign/pointup/、動きなし、あいさつ文と同じ地＋下に金の線）

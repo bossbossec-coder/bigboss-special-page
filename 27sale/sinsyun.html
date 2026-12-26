@@ -1229,7 +1229,12 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .S7 .v3 .back{margin-top:1cqw}
 .S3 .card.tw{transform-origin:50% 50%}
 .S3 .card.tw.wait{transform:scale(0) rotate(-1080deg);opacity:0}
-.S3 .card.tw.go{animation:tornado 1.6s cubic-bezier(.25,.6,.3,1) both}
+.S3 .card.tw.go{animation:twC 2s cubic-bezier(.4,.1,.3,1) both}
+@keyframes twC{0%{transform:translate(90cqw,-60cqw) scale(.15) rotate(-720deg);opacity:0}10%{opacity:1}25%{transform:translate(55cqw,25cqw) scale(.3) rotate(-560deg)}40%{transform:translate(-45cqw,30cqw) scale(.45) rotate(-400deg)}55%{transform:translate(-40cqw,-25cqw) scale(.6) rotate(-240deg)}68%{transform:translate(20cqw,-15cqw) scale(.75) rotate(-110deg)}78%{transform:translate(0,0) scale(.9) rotate(-15deg)}87%{transform:scale(1.16) rotate(4deg)}94%{transform:scale(.97)}100%{transform:none}}
+.S3 .bnb{overflow:hidden}
+.S3 .cf{position:absolute;left:50%;top:55%;width:2.4cqw;height:3.6cqw;z-index:4;opacity:0;pointer-events:none}
+.S3 .bnb.go .cf{animation:cf 1.4s 1.5s ease-out both}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(540deg)}}
 @keyframes tornado{0%{transform:scale(0) rotate(-1440deg);opacity:0;filter:blur(6px)}20%{opacity:1}70%{transform:scale(.9) rotate(-40deg);filter:blur(0)}82%{transform:scale(1.14) rotate(6deg)}92%{transform:scale(.97) rotate(-2deg)}100%{transform:scale(1) rotate(0)}}
 .S7 .v3 .tg{grid-template-columns:52% 1fr!important}
 .S7 .v3 .tg .bd{text-align:right;align-items:flex-end}
@@ -1531,8 +1536,8 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
  if(!('IntersectionObserver' in window)){play();return}
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.6)play();else if(!e.isIntersecting)reset()})},{threshold:[0,.6]}).observe(w)})();});
 /* 1万ポイント：見えたら竜巻のように回って出る */
-(function(){var c=document.querySelector('.S3 .card.tw');if(!c||!('IntersectionObserver' in window))return;c.classList.add('wait');
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.35){c.classList.remove('wait');c.classList.add('go')}else if(!e.isIntersecting){c.classList.remove('go');c.classList.add('wait')}})},{threshold:[0,.35]}).observe(c.parentNode)})();
+(function(){var c=document.querySelector('.S3 .card.tw');if(!c||!('IntersectionObserver' in window))return;var cols=['#e60012','#ffe100','#d9a838','#fff','#13306b'],h='';for(var i=0;i<26;i++){var a=i/26*6.28+Math.random()*.3,r=30+Math.random()*45;h+='<i class="cf" style="background:'+cols[i%5]+';--x:'+(Math.cos(a)*r).toFixed(1)+'cqw;--y:'+(Math.sin(a)*r-10).toFixed(1)+'cqw"></i>'}c.parentNode.insertAdjacentHTML('beforeend',h);c.classList.add('wait');
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.35){c.classList.remove('wait');c.classList.add('go');c.parentNode.classList.add('go')}else if(!e.isIntersecting){c.classList.remove('go');c.parentNode.classList.remove('go');c.classList.add('wait')}})},{threshold:[0,.35]}).observe(c.parentNode)})();
 /* お年玉クーポン：見えたら右から転がって左にぶつかり、真ん中に戻ってぴょんと跳ねる */
 (function(){var y=document.querySelector('.S6 .yk'),b=document.querySelector('.S6 .bub'),f=document.querySelector('.S6 .hitfx'),box=document.querySelector('.S6 .ttl');if(!y||!box)return;
  function reset(){y.classList.remove('roll');b.classList.remove('pop');b.classList.add('wait');f.classList.remove('go')}

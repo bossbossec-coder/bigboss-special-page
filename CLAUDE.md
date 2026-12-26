@@ -344,3 +344,5 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
   1万ポイントの上に **楽天「新春ポイントアップ祭」バナー** `.Spu #pointup`（`img/rakuten-newyear-pointup.jpg`、リンク https://event.rakuten.co.jp/newyear/campaign/pointup/、動きなし、あいさつ文と同じ地＋下に金の線）
 - 2026-12-26：ポイントアップ祭のバナーの下（同じ `.Spu .pu` の中）に **楽天ワンダフルデー（1/1限定）** のバナー `a.wdb`（ユーザー支給 `img/rakuten-wonderfulday.jpg`、リンク https://event.rakuten.co.jp/campaign/point-up/wonderfulday/）。
   すぐ表示し、`data-to="2027-01-02T00:00:00+09:00"`（1/1 23:59 の次）を過ぎたら JS で消す。（最初に作った CSS の札は差し替えで不要になった）
+- 2026-12-26：あいさつ文の「いつも当店を…」の左にボスのイラスト `img/boss-ojigi.png`（ユーザー支給、背景を透明に）。首で顔と体に分けて重ね（`.S2 .ai .boss .hd` `.bd`、clip-path）、
+  **見えたら顔だけゆっくり3回おじぎ**（`ojigi` 2.8秒×3）

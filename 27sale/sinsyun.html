@@ -1234,6 +1234,16 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .Spu .wd .t small{display:block;font-family:sans-serif;font-weight:900;letter-spacing:.04em;font-size:.44em;color:#fff;margin-bottom:1cqw;text-shadow:none}
 .Spu .wd .g{flex:none;white-space:nowrap;background:#ffe100;color:#c5101a;border-radius:1.4cqw;padding:2cqw 2cqw;font-size:3cqw;line-height:1.2;text-align:center}
 @container (min-width:560px){.Spu .wd .t{font-size:5.8cqw}.Spu .wd .d b{font-size:6cqw}.Spu .wd .g{font-size:2.6cqw}}
+
+/* あいさつ文：ボス（顔だけ見えたらゆっくり3回お辞儀） */
+.S2 .ai .boss{position:absolute;left:0;top:34cqw;width:27cqw;aspect-ratio:400/581;z-index:2}
+.S2 .ai .boss img{position:absolute;inset:0;width:100%;height:100%}
+.S2 .ai .boss .bd{clip-path:polygon(0.0% 59.4%,32.5% 58.2%,52.5% 63.0%,71.2% 64.0%,100.0% 56.8%,100% 100%,0 100%)}
+.S2 .ai .boss .hd{clip-path:polygon(0 0,100% 0,100.0% 57.8%,71.2% 65.1%,52.5% 64.0%,32.5% 59.2%,0.0% 60.4%);transform-origin:50% 62%;transform:rotate(-8deg)}
+.S2 .ai.go .boss .hd{animation:ojigi 2.8s ease-in-out 3 both}
+@keyframes ojigi{0%,100%{transform:rotate(-8deg)}35%,62%{transform:rotate(7deg)}}
+@container (min-width:560px){.S2 .ai .boss{width:22cqw;left:4cqw;top:24cqw}}
+@media (prefers-reduced-motion:reduce){.S2 .ai.go .boss .hd{animation:none}}
 /* ===== 2026-12-26 修正3 ===== */
 .S6 .bub{z-index:8!important}
 @container (min-width:560px){.S7 .v3 .tg.tg{grid-template-columns:60% 1fr!important}.S7 .v3 .tg.tg img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:40% 50%}.S7 .v3 .tg .bd{padding-left:3cqw}}
@@ -1373,7 +1383,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 </section>
 </div><!-- ========== あいさつ ========== -->
 <div class="S2" id="aisatsu">
-<section class="ai"><span class="ln t"></span><span class="ln b"></span>
+<section class="ai"><span class="ln t"></span><span class="ln b"></span><span class="boss" aria-hidden="true"><img class="bd" src="img/boss-ojigi.png" alt=""><img class="hd" src="img/boss-ojigi.png" alt=""></span>
  <img class="ume" src="img/ume.png" alt="" style="right:2cqw;top:3cqw"><img class="ume" src="img/ume.png" alt="" style="left:-2cqw;bottom:-4cqw;transform:scaleX(-1) rotate(160deg)">
  <h2>新年あけまして<br>おめでとうございます！</h2>
  <span class="rule"></span>
@@ -1567,9 +1577,9 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 (function(){var c=document.querySelector('.S3 .card.tw');if(!c||!('IntersectionObserver' in window))return;var cols=['#e60012','#ffe100','#d9a838','#fff','#13306b'],h='';for(var i=0;i<26;i++){var a=i/26*6.28+Math.random()*.3,r=30+Math.random()*45;h+='<i class="cf" style="background:'+cols[i%5]+';--x:'+(Math.cos(a)*r).toFixed(1)+'cqw;--y:'+(Math.sin(a)*r-10).toFixed(1)+'cqw"></i>'}c.parentNode.insertAdjacentHTML('beforeend',h);c.classList.add('wait');
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.35){c.classList.remove('wait');c.classList.add('go');c.parentNode.classList.add('go')}else if(!e.isIntersecting){c.classList.remove('go');c.parentNode.classList.remove('go');c.classList.add('wait')}})},{threshold:[0,.35]}).observe(c.parentNode)})();
 /* 有馬記念のギザギザ（3回）・お年賀の羊（3回）：見えたら動く */
-(function(){if(!('IntersectionObserver' in window)){[].forEach.call(document.querySelectorAll('.S4 .duo,.S8 .nsa'),function(e){e.classList.add('go')});return}
+(function(){if(!('IntersectionObserver' in window)){[].forEach.call(document.querySelectorAll('.S4 .duo,.S8 .nsa,.S2 .ai'),function(e){e.classList.add('go')});return}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5)e.target.classList.add('go');else if(!e.isIntersecting)e.target.classList.remove('go')})},{threshold:[0,.5]});
- [].forEach.call(document.querySelectorAll('.S4 .duo,.S8 .nsa'),function(e){io.observe(e)})})();
+ [].forEach.call(document.querySelectorAll('.S4 .duo,.S8 .nsa,.S2 .ai'),function(e){io.observe(e)})})();
 /* ワンダフルデー：1/1 23:59 を過ぎたら消す */
 (function(){var now=new Date();[].forEach.call(document.querySelectorAll('.Spu [data-to]'),function(e){if(now>=new Date(e.getAttribute('data-to')))e.parentNode.removeChild(e)})})();
 /* お年玉クーポン：見えたら右から転がって左にぶつかり、真ん中に戻ってぴょんと跳ねる */

@@ -1159,6 +1159,20 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .S-lmn .ep1+.eto-pr{margin-top:6px}
 
 
+
+/* 1万ポイント B のし紙の台紙（2026-12-26 決定） */
+.S3 .bnb{position:relative;padding:9cqw 5cqw 7cqw;background:#fffaf0;text-align:center;overflow:hidden}
+.S3 .bnb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,transparent 0 30%,rgba(214,168,56,.16) 31% 34%,transparent 35% 46%,rgba(214,168,56,.16) 47% 50%,transparent 51% 62%,rgba(214,168,56,.16) 63% 66%,transparent 67%) 0 0/44px 22px}
+.S3 .bnb>*{position:relative}
+.S3 .mz{height:5cqw;margin:0 -5cqw}
+.S3 .mz:before{content:"";position:absolute;left:0;right:50%;top:0;bottom:0;background:repeating-linear-gradient(#e60012 0 2px,transparent 2px 5px)}
+.S3 .mz:after{content:"";position:absolute;left:50%;right:0;top:0;bottom:0;background:repeating-linear-gradient(#d9b45a 0 2px,transparent 2px 5px)}
+.S3 .tl{display:inline-block;margin-top:-6.4cqw;background:#fffaf0;padding:0 4cqw;font-family:Min,serif;font-weight:900;font-size:6.6cqw;line-height:1.1;color:#a50d16;letter-spacing:-.04em}
+.S3 .tl small{display:block;font-size:.5em;color:#c9952a;font-family:Jost,sans-serif;font-weight:800;letter-spacing:.2em;margin-bottom:1cqw}
+.S3 .card{display:block;margin-top:4cqw;background:#fff;padding:2.4cqw;border-radius:1.4cqw;box-shadow:0 0 0 2px #e6c25e,0 1.4cqw 2.4cqw rgba(0,0,0,.15)}
+.S3 .card img{display:block;width:100%;border-radius:.8cqw}
+.S3 .tx{margin-top:3cqw;font-weight:900;font-size:3.3cqw;color:#2a1a10;line-height:1.5;white-space:nowrap}.S3 .tx b{color:#e60012}
+@container (min-width:560px){.S3 .tl{font-size:5cqw}.S3 .tx{font-size:2.6cqw}}
 /* 2026-12-26 修正2 */
 .S6 .tags{margin-top:3.4cqw!important}
 .S6 .tag .cond{top:-4.4cqw!important}
@@ -1271,7 +1285,9 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 </section>
 </div><!-- ========== 1万ポイント ========== -->
 <div class="S3" id="max10000">
-<div class="rk-bns"><a href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point-jan.jpg" alt="1月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 1月1日（金）〜1月31日（日） エントリー不要 5,000円以上のお買い物から参加可能"></a></div>
+<div class="bnb"><div class="mz"></div><p class="tl"><small>JANUARY</small>1月の店内キャンペーン</p>
+ <a class="card" href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point-jan-red.jpg" alt="1月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 1月1日（金）〜1月31日（日） エントリー不要 5,000円以上のお買い物から参加可能"></a>
+ <p class="tx">5,000円以上のお買い物で、<b>抽選で最大10,000ポイント</b>プレゼント！</p></div>
 </div><!-- ========== 初売り超特価 ========== -->
 <div class="S4" id="hatsuuri">
 <section class="tk k3">

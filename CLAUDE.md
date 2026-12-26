@@ -338,4 +338,4 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
   紙吹雪が動く前に真ん中に赤い点で見えていたのを直した（`forwards`）。速さはゆっくりめ（渦 3秒、紙吹雪は2.3秒後から1.8秒）
 - 2026-12-26：あげちゃうの TARGET ITEM の写真をユーザー支給の横長 `img/kurolabel-target.jpg` に差し替え。PC は写真を60%に広げて右の余白をなくした（`.S7 .v3 .tg.tg`）
 - 2026-12-26：有馬記念の価格のギザギザは **見えたら3回ドクンで止まる**（`.S4 .duo.go`、JS）。お年賀のし（お年賀）の羊（未）だけを切り抜いて
-  `img/noshi-a-sheep.png`、羊を消した台紙 `img/noshi-a-nosheep.png` に分け、見えたら羊が左右に3回ゆれる（`.S8 .nsa.go img.sheep`＝`sheepW`）。元の `noshi-a.png` はページでは使っていない
+  `img/noshi-a-sheep.png`、羊を消した台紙 `img/noshi-a-nosheep.png` に分け、見えたら羊が左右に5回ゆれる（`.S8 .nsa.go img.sheep`＝`sheepW`、2026-12-26 に3回→5回）。元の `noshi-a.png` はページでは使っていない

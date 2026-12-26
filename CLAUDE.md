@@ -304,7 +304,7 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
 
 ## 楽天 新春初売ポイントアップ祭 2027（酒のビッグボス楽天市場店）
 
-- 場所：`27sale/sinsyun.html`＋`27sale/img/`（44枚）、ブランチ `claude/rakuten-shinshun-2027`。感謝デー（`rakuten-daikansha-2026/`）は触らない
+- 場所：`27sale/sinsyun.html`＋`27sale/img/`（46枚）、ブランチ `claude/rakuten-shinshun-2027`。感謝デー（`rakuten-daikansha-2026/`）は触らない
 - 期間：2027/1/1(金)0:00〜1/3(日)23:59。店内全品ポイント3倍（エントリー不要）、人気商品ポイント5倍、最大500円OFFお年玉クーポン
 - 載せ方は感謝デーと同じ（Dreamweaver で楽天の上部へ。画像は `img/` の相対パス。script は動く）
 - 並び（上から）：TOP `#top`（カウントダウン・タイトル画像 `fv-title.png`・3倍5倍・扇子と紅白幕のクーポン帯）→ あいさつ文 `#aisatsu`（オープン20周年）
@@ -337,3 +337,5 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
 - 2026-12-26：1万ポイントの渦の動きがカクカクしていた（途中の点を直線でつないでいたため）→ `rotate(回る角度) translateX(半径) rotate(向き) scale(大きさ)` の形でなめらかなうずまきに。
   紙吹雪が動く前に真ん中に赤い点で見えていたのを直した（`forwards`）。速さはゆっくりめ（渦 3秒、紙吹雪は2.3秒後から1.8秒）
 - 2026-12-26：あげちゃうの TARGET ITEM の写真をユーザー支給の横長 `img/kurolabel-target.jpg` に差し替え。PC は写真を60%に広げて右の余白をなくした（`.S7 .v3 .tg.tg`）
+- 2026-12-26：有馬記念の価格のギザギザは **見えたら3回ドクンで止まる**（`.S4 .duo.go`、JS）。お年賀のし（お年賀）の羊（未）だけを切り抜いて
+  `img/noshi-a-sheep.png`、羊を消した台紙 `img/noshi-a-nosheep.png` に分け、見えたら羊が左右に3回ゆれる（`.S8 .nsa.go img.sheep`＝`sheepW`）。元の `noshi-a.png` はページでは使っていない

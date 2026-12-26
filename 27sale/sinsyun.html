@@ -1183,8 +1183,8 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 @keyframes tFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
 @keyframes tShine{0%{background-position:-150% 0}40%,100%{background-position:150% 0}}
 @keyframes spk{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
-.S4 .it:nth-child(1) .bm{animation:bBeat 2.4s infinite}
-.S4 .it:nth-child(2) .bm{animation:bBeat 2.4s 1.2s infinite}
+.S4 .duo.go .it:nth-child(1) .bm{animation:bBeat 2.4s 3}
+.S4 .duo.go .it:nth-child(2) .bm{animation:bBeat 2.4s 1.2s 3}
 @keyframes bBeat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.14)}20%{transform:scale(.97)}30%{transform:scale(1.06)}}
 .S9 .pww{position:relative;display:table;margin:0 auto}
 .S9 .pw{display:block;width:100%;height:7cqw;margin-top:.6cqw;overflow:visible}
@@ -1204,6 +1204,15 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 @keyframes hit{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.S1 .ttlimg,.S1 .ttl .shine,.S1 .ttl .spk,.S4 .bm,.S6 .yk.roll,.S6 .bub.pop{animation:none!important}.S6 .bub.wait{transform:rotate(-8deg)}}
 
+
+/* お年賀のし：羊が左右に3回ゆれる（見えたら） */
+.S8 .nsa{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid #eee}
+.S8 .nsa .nsi{position:absolute;top:0;bottom:0;left:50%;aspect-ratio:589/414;transform:translateX(-50%)}
+.S8 .nsa img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;object-fit:fill}
+.S8 .nsa img.sheep{inset:auto;left:59.93%;top:70.05%;width:23.94%;height:26.33%;transform-origin:50% 92%}
+.S8 .nsa.go img.sheep{animation:sheepW 1s ease-in-out 3}
+@keyframes sheepW{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.S8 .nsa.go img.sheep,.S4 .duo.go .bm{animation:none!important}}
 /* ===== 2026-12-26 修正3 ===== */
 @container (min-width:560px){.S7 .v3 .tg.tg{grid-template-columns:60% 1fr!important}.S7 .v3 .tg.tg img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:40% 50%}.S7 .v3 .tg .bd{padding-left:3cqw}}
 @keyframes bBeat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.32) rotate(-4deg)}20%{transform:scale(.94) rotate(2deg)}30%{transform:scale(1.14)}}
@@ -1417,7 +1426,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 </div></section>
 </div><!-- ========== お年賀ギフト ========== -->
 <div class="S8" id="gift">
-<section class="og t1"><span class="cor asa-r c1"></span><span class="cor asa-g c2"></span><span class="cor asa-r c3"></span><span class="cor asa-g c4"></span><img class="il" src="img/ume.png" style="right:3%;top:3%;width:20%"><img class="il" src="img/ume.png" style="left:2%;top:20%;width:13%;transform:scaleX(-1)"><div class="in"><div class="hd"><span class="sv">のし・名入れ無料サービス</span><h2>お年賀<em>ギフト</em></h2></div><div class="ns"><figure><img src="img/noshi-a.png"><figcaption>のし（お年賀）</figcaption></figure><figure><img src="img/noshi-b.png"><figcaption>のし（御年賀）</figcaption></figure></div><p class="ns-note">のし・お名前入れは無料です。ご注文時にお申し付けください。</p>
+<section class="og t1"><span class="cor asa-r c1"></span><span class="cor asa-g c2"></span><span class="cor asa-r c3"></span><span class="cor asa-g c4"></span><img class="il" src="img/ume.png" style="right:3%;top:3%;width:20%"><img class="il" src="img/ume.png" style="left:2%;top:20%;width:13%;transform:scaleX(-1)"><div class="in"><div class="hd"><span class="sv">のし・名入れ無料サービス</span><h2>お年賀<em>ギフト</em></h2></div><div class="ns"><figure><div class="nsa"><div class="nsi"><img src="img/noshi-a-nosheep.png" alt="のし（お年賀）"><img class="sheep" src="img/noshi-a-sheep.png" alt=""></div></div><figcaption>のし（お年賀）</figcaption></figure><figure><img src="img/noshi-b.png"><figcaption>のし（御年賀）</figcaption></figure></div><p class="ns-note">のし・お名前入れは無料です。ご注文時にお申し付けください。</p>
   <div class="grid">
     <div class="cd"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880884147-nsi/" target="_blank" rel="noopener"><img src="img/yef3d.png"><span class="p5"><span><b>5<small>倍</small></b>ポイント</span></span></a><div class="bd"><p class="nm">サッポロ エビス 飲み比べセット YEF3D</p><p class="tg">ギフトセット</p><a class="cp" href="https://maker-showroom.rakuten.co.jp/sapporo/campaign/oseibo/?l-id=adsol_2509_shop_bigbossshibazaki" target="_blank" rel="noopener">5%OFFクーポン対象 ›</a><p class="pr"><b>2,966</b><small>円</small></p><a class="buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880884147-nsi/" target="_blank" rel="noopener">購入はコチラ ›</a></div></div>
     <div class="cd"><a class="ph" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880884123-asu/" target="_blank" rel="noopener"><img src="img/yef5dt.png"><span class="p5"><span><b>5<small>倍</small></b>ポイント</span></span></a><div class="bd"><p class="nm">サッポロ エビス 飲み比べセット YEF5DT</p><p class="tg">ギフトセット</p><a class="cp" href="https://maker-showroom.rakuten.co.jp/sapporo/campaign/oseibo/?l-id=adsol_2509_shop_bigbossshibazaki" target="_blank" rel="noopener">5%OFFクーポン対象 ›</a><p class="pr"><b>4,459</b><small>円</small></p><a class="buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880884123-asu/" target="_blank" rel="noopener">購入はコチラ ›</a></div></div>
@@ -1539,6 +1548,10 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 /* 1万ポイント：見えたら竜巻のように回って出る */
 (function(){var c=document.querySelector('.S3 .card.tw');if(!c||!('IntersectionObserver' in window))return;var cols=['#e60012','#ffe100','#d9a838','#fff','#13306b'],h='';for(var i=0;i<26;i++){var a=i/26*6.28+Math.random()*.3,r=30+Math.random()*45;h+='<i class="cf" style="background:'+cols[i%5]+';--x:'+(Math.cos(a)*r).toFixed(1)+'cqw;--y:'+(Math.sin(a)*r-10).toFixed(1)+'cqw"></i>'}c.parentNode.insertAdjacentHTML('beforeend',h);c.classList.add('wait');
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.35){c.classList.remove('wait');c.classList.add('go');c.parentNode.classList.add('go')}else if(!e.isIntersecting){c.classList.remove('go');c.parentNode.classList.remove('go');c.classList.add('wait')}})},{threshold:[0,.35]}).observe(c.parentNode)})();
+/* 有馬記念のギザギザ（3回）・お年賀の羊（3回）：見えたら動く */
+(function(){if(!('IntersectionObserver' in window)){[].forEach.call(document.querySelectorAll('.S4 .duo,.S8 .nsa'),function(e){e.classList.add('go')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5)e.target.classList.add('go');else if(!e.isIntersecting)e.target.classList.remove('go')})},{threshold:[0,.5]});
+ [].forEach.call(document.querySelectorAll('.S4 .duo,.S8 .nsa'),function(e){io.observe(e)})})();
 /* お年玉クーポン：見えたら右から転がって左にぶつかり、真ん中に戻ってぴょんと跳ねる */
 (function(){var y=document.querySelector('.S6 .yk'),b=document.querySelector('.S6 .bub'),f=document.querySelector('.S6 .hitfx'),box=document.querySelector('.S6 .ttl');if(!y||!box)return;
  function reset(){y.classList.remove('roll');b.classList.remove('pop');b.classList.add('wait');f.classList.remove('go')}

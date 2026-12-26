@@ -1222,6 +1222,17 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .Spu .pu:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.2cqw;background:linear-gradient(90deg,#b8862b,#f3d579,#b8862b)}
 .Spu .pu a{position:relative;display:block;line-height:0;border-radius:1cqw;overflow:hidden;box-shadow:0 0 0 2px #e6c25e,0 1.2cqw 2cqw rgba(0,0,0,.15)}
 .Spu .pu img{display:block;width:100%;height:auto}
+
+/* ワンダフルデー（1/1 23:59まで、JSで消す） */
+.Spu .pu .wd{display:flex;align-items:center;gap:2.4cqw;margin-top:4cqw;padding:3cqw 3cqw;background:linear-gradient(135deg,#e60012,#b8000e);color:#fff;line-height:1;font-weight:900;box-shadow:0 0 0 2px #e6c25e,0 1.2cqw 2cqw rgba(0,0,0,.15)}
+.Spu .wd .d{flex:none;display:flex;flex-direction:column;align-items:center;background:#fff;color:#e60012;border-radius:1.4cqw;padding:1.6cqw 2.4cqw}
+.Spu .wd .d b{font-family:Jost,sans-serif;font-weight:800;font-size:8cqw;letter-spacing:-.03em}
+.Spu .wd .d i{font-style:normal;font-size:2.8cqw;margin-top:.4cqw}
+.Spu .wd .d small{white-space:nowrap;font-size:2.8cqw;background:#e60012;color:#fff;padding:.6cqw 1.4cqw;border-radius:99px;margin-top:1cqw}
+.Spu .wd .t{flex:1;min-width:0;white-space:nowrap;font-family:'Dela Gothic One',sans-serif;font-size:6cqw;letter-spacing:-.04em;color:#ffe100;text-shadow:0 .6cqw 0 #7a0a10}
+.Spu .wd .t small{display:block;font-family:sans-serif;font-weight:900;letter-spacing:.04em;font-size:.44em;color:#fff;margin-bottom:1cqw;text-shadow:none}
+.Spu .wd .g{flex:none;white-space:nowrap;background:#ffe100;color:#c5101a;border-radius:1.4cqw;padding:2cqw 2cqw;font-size:3cqw;line-height:1.2;text-align:center}
+@container (min-width:560px){.Spu .wd .t{font-size:5.8cqw}.Spu .wd .d b{font-size:6cqw}.Spu .wd .g{font-size:2.6cqw}}
 /* ===== 2026-12-26 修正3 ===== */
 .S6 .bub{z-index:8!important}
 @container (min-width:560px){.S7 .v3 .tg.tg{grid-template-columns:60% 1fr!important}.S7 .v3 .tg.tg img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:40% 50%}.S7 .v3 .tg .bd{padding-left:3cqw}}
@@ -1372,7 +1383,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
  <p class="sg">2027年もどうぞよろしくお願いいたします！</p>
 </section>
 </div><!-- ========== 1万ポイント ========== -->
-<div class="Spu" id="pointup"><div class="pu"><a href="https://event.rakuten.co.jp/newyear/campaign/pointup/" target="_blank" rel="noopener"><img src="img/rakuten-newyear-pointup.jpg" alt="新春ポイントアップ祭 全ショップ対象 エントリーでポイント最大43.5倍 2027年1月1日（金）00:00〜1月3日（日）23:59"></a></div></div>
+<div class="Spu" id="pointup"><div class="pu"><a href="https://event.rakuten.co.jp/newyear/campaign/pointup/" target="_blank" rel="noopener"><img src="img/rakuten-newyear-pointup.jpg" alt="新春ポイントアップ祭 全ショップ対象 エントリーでポイント最大43.5倍 2027年1月1日（金）00:00〜1月3日（日）23:59"></a><a class="wd" data-to="2027-01-02T00:00:00+09:00" href="https://event.rakuten.co.jp/campaign/point-up/wonderfulday/" target="_blank" rel="noopener"><span class="d"><b>1/1</b><i>金</i><small>1日限定</small></span><span class="t"><small>楽天市場</small>ワンダフルデー</span><span class="g">エントリーは<br>こちら ›</span></a></div></div>
 <div class="S3" id="max10000">
 <div class="bnb"><div class="mz"></div><p class="tl"><small>JANUARY</small>1月の店内キャンペーン</p>
  <a class="card tw" href="https://www.rakuten.co.jp/bigbossshibazaki/contents/202608_max10000point/" target="_blank" rel="noopener"><img src="img/max10000point-jan-red.jpg" alt="1月は抽選でもらえる 最大10,000ポイントプレゼント 総額30万ポイント 1月1日（金）〜1月31日（日） エントリー不要 5,000円以上のお買い物から参加可能"></a>
@@ -1558,6 +1569,8 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 (function(){if(!('IntersectionObserver' in window)){[].forEach.call(document.querySelectorAll('.S4 .duo,.S8 .nsa'),function(e){e.classList.add('go')});return}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5)e.target.classList.add('go');else if(!e.isIntersecting)e.target.classList.remove('go')})},{threshold:[0,.5]});
  [].forEach.call(document.querySelectorAll('.S4 .duo,.S8 .nsa'),function(e){io.observe(e)})})();
+/* ワンダフルデー：1/1 23:59 を過ぎたら消す */
+(function(){var now=new Date();[].forEach.call(document.querySelectorAll('.Spu [data-to]'),function(e){if(now>=new Date(e.getAttribute('data-to')))e.parentNode.removeChild(e)})})();
 /* お年玉クーポン：見えたら右から転がって左にぶつかり、真ん中に戻ってぴょんと跳ねる */
 (function(){var y=document.querySelector('.S6 .yk'),b=document.querySelector('.S6 .bub'),f=document.querySelector('.S6 .hitfx'),box=document.querySelector('.S6 .ttl');if(!y||!box)return;
  function reset(){y.classList.remove('roll');b.classList.remove('pop');b.classList.add('wait');f.classList.remove('go')}

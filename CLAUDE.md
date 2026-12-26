@@ -342,3 +342,5 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
 - 2026-12-26：お年玉の吹き出し「最大500円OFF！」を雪輪より前に（`.S6 .bub` z-index:8）。1万ポイントのバナー画像の「総額30万ポイント」を金→黄色に塗り替えた（`img/max10000point-jan-red.jpg` を直接加工）。
   **ビール祭り福袋はユーザー支給のバナー画像1枚 `img/beer-fukubukuro-new.jpg` に置き換え**（全体がリンク、`data-todo="福袋の商品ページ"`。前の見出し画像・缶・縦書きの文字は使わない）。
   1万ポイントの上に **楽天「新春ポイントアップ祭」バナー** `.Spu #pointup`（`img/rakuten-newyear-pointup.jpg`、リンク https://event.rakuten.co.jp/newyear/campaign/pointup/、動きなし、あいさつ文と同じ地＋下に金の線）
+- 2026-12-26：ポイントアップ祭のバナーの下（同じ `.Spu .pu` の中）に **楽天ワンダフルデー（1/1限定）** の札 `a.wd`（CSS で作った赤い札：1/1 金・1日限定／楽天市場 ワンダフルデー／エントリーはこちら、リンク https://event.rakuten.co.jp/campaign/point-up/wonderfulday/）。
+  すぐ表示し、`data-to="2027-01-02T00:00:00+09:00"`（1/1 23:59 の次）を過ぎたら JS で消す。公式のバナー画像はまだ受け取っていない

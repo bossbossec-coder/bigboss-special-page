@@ -1483,6 +1483,19 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .S4 .x .px-buy{background:#ffe100;color:#111;box-shadow:0 .8cqw 0 #c9a400}
 .S4 .px-ph img{transform:rotate(-7deg);filter:drop-shadow(1.2cqw 1.6cqw 0 rgba(0,0,0,.18))}
 .S4 .px.rev .px-ph img{transform:rotate(7deg)}
+
+/* 2026-12-28 初売り：スマホは缶を大きく（はみ出してよい）、PC は商品名の横に説明（細字） */
+.S4 .px{overflow:hidden}
+.S4 .px-ds{display:none}
+@container (max-width:559px){.S4 .px{padding:4cqw 4cqw 4cqw 3cqw}.S4 .px.rev{padding:4cqw 3cqw 4cqw 4cqw}
+.S4 .px-ph{position:relative;align-self:stretch;margin:-4cqw 0}
+.S4 .px{grid-template-columns:42% minmax(0,1fr)!important}.S4 .px.rev{grid-template-columns:minmax(0,1fr) 42%!important}
+.S4 .px-ph img{position:absolute;top:50%;left:-6cqw;width:calc(100% + 6cqw);height:auto;max-width:none;transform:translateY(-50%) rotate(-7deg)}
+.S4 .px.rev .px-ph img{left:auto;right:-6cqw;transform:translateY(-50%) rotate(7deg)}}
+@container (min-width:560px){.S4 .px-bd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.S4 .px-nm{grid-column:auto!important;align-self:center}
+.S4 .px-ds{display:block;align-self:center;text-align:left;font-weight:400;font-size:2.1cqw;line-height:1.6;color:#444;margin-top:1cqw}
+}
 </style>
 </head>
 <body>
@@ -1548,7 +1561,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 <div class="S4" id="hatsuuri">
 <section class="tk k3 smpE"><span class="dz ray"></span><span class="dz sun"></span><span class="dz fuji"></span><span class="dz kumo q1"></span><span class="dz kumo q2"></span>
   <div class="l1h"><span class="shk">新春衝撃プライス！</span><span class="big">初売り</span><div class="band"><span class="t" style="margin:0 2cqw 0 0;color:#ffe100">超特価！</span><span class="n">1/1</span><span class="w">金</span><span class="ar">▶</span><span class="n">3</span><span class="w">日</span><span class="t">3日間限定</span></div></div>
-<div class="pxw x"><div class="px"><div class="px-ph"><img src="img/arima.png" alt="サッポロ 黒ラベル 有馬記念缶"></div><div class="px-bd"><p class="px-mk">サッポロ</p><p class="px-nm">黒ラベル<small>有馬記念缶</small></p><div class="px-row"><p class="px-sp"><b>1ケース</b>（350ml×24本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>4,598</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880851385-ar1/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div><div class="px-row"><p class="px-sp"><b>2ケース</b>（350ml×48本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>8,798</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880851385-ar2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div></div><div class="px rev"><div class="px-ph"><img src="img/yebisu.png" alt="サッポロ エビス 350ml缶"></div><div class="px-bd"><p class="px-mk">サッポロ</p><p class="px-nm">エビス<small>350ml缶</small></p><div class="px-row"><p class="px-sp"><b>1ケース</b>（350ml×24本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>4,788</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880879884-sbl-1/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div><div class="px-row"><p class="px-sp"><b>2ケース</b>（350ml×48本）</p><p class="px-bdg"><span class="r">ポイント5倍</span></p><p class="px-pr"><b>9,280</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880879884-sbl-2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div></div></div>
+<div class="pxw x"><div class="px"><div class="px-ph"><img src="img/arima.png" alt="サッポロ 黒ラベル 有馬記念缶"></div><div class="px-bd"><p class="px-mk">サッポロ</p><p class="px-nm">黒ラベル<small>有馬記念缶</small></p><p class="px-ds">サッポロビールを代表する定番の生ビールで、麦のうまみと爽やかな後味、クリーミーな泡のバランスを重視した「大人の☆生」として親しまれています。</p><div class="px-row"><p class="px-sp"><b>1ケース</b>（350ml×24本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>4,598</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880851385-ar1/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div><div class="px-row"><p class="px-sp"><b>2ケース</b>（350ml×48本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>8,798</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880851385-ar2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div></div><div class="px rev"><div class="px-ph"><img src="img/yebisu.png" alt="サッポロ エビス 350ml缶"></div><div class="px-bd"><p class="px-mk">サッポロ</p><p class="px-nm">エビス<small>350ml缶</small></p><p class="px-ds">サッポロビールが製造・販売する麦芽100%のプレミアムビールブランドです。深いコクと豊かな味わい、きめ細かい泡が特徴です。</p><div class="px-row"><p class="px-sp"><b>1ケース</b>（350ml×24本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>4,788</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880879884-sbl-1/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div><div class="px-row"><p class="px-sp"><b>2ケース</b>（350ml×48本）</p><p class="px-bdg"><span class="r">ポイント5倍</span></p><p class="px-pr"><b>9,280</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880879884-sbl-2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div></div></div>
 </section>
 </div><!-- ========== ビール祭り福袋 ========== -->
 <div class="S5" id="fukubukuro">

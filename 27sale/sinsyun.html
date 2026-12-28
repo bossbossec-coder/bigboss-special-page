@@ -1418,8 +1418,18 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .S4 .ebs .ar-ph img{transform:rotate(4deg)}
 .S4 .duo.st .bm{animation:none!important}
 @container (min-width:560px){.S4 .arm.ebs{grid-template-columns:minmax(0,1fr) 34%!important;margin-top:6cqw;padding-top:5cqw}.S4 .ebs .ar-ph{order:2}}
-.S2 .ai .boss{width:31cqw;left:-1cqw;top:30cqw}
-@container (min-width:560px){.S2 .ai .boss{width:27cqw;left:2cqw;top:22cqw}}
+.S2 .ai .boss{width:22cqw;left:-1cqw;top:26cqw}
+@container (min-width:560px){.S2 .ai .boss{width:24cqw;left:2cqw;top:22cqw}}
+
+/* 2026-12-28 あげちゃう：右の余白に紅白と金の丸（A 採用） */
+.S7 .v3 .in>*{position:relative;z-index:1}
+.S7 .v3 .xa1,.S7 .v3 .xa2,.S7 .v3 .xa3,.S7 .v3 .xa4,.S7 .v3 .xa5{position:absolute;border-radius:50%;z-index:0}
+.S7 .v3 .xa1{right:7cqw;top:95cqw;width:17cqw;height:17cqw;border:1cqw solid #d9a838}
+.S7 .v3 .xa2{right:11.5cqw;top:99.5cqw;width:8cqw;height:8cqw;background:#c5101a}
+.S7 .v3 .xa3{right:-6cqw;top:108cqw;width:13cqw;height:13cqw;background:#c5101a}
+.S7 .v3 .xa4{right:27cqw;top:104cqw;width:3.4cqw;height:3.4cqw;background:#d9a838}
+.S7 .v3 .xa5{right:31cqw;top:93cqw;width:5cqw;height:5cqw;border:.8cqw solid #c5101a}
+@container (min-width:560px){.S7 .v3 .xa1{right:6cqw;top:40cqw;width:22cqw;height:22cqw;border-width:1.4cqw}.S7 .v3 .xa2{right:12.5cqw;top:46.5cqw;width:9cqw;height:9cqw}.S7 .v3 .xa3{right:-5cqw;top:60cqw;width:16cqw;height:16cqw}.S7 .v3 .xa4{right:22cqw;top:64cqw;width:3.6cqw;height:3.6cqw}.S7 .v3 .xa5{right:6cqw;top:80cqw;width:6cqw;height:6cqw;border-width:1cqw}}
 </style>
 </head>
 <body>
@@ -1536,7 +1546,7 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 </section>
 </div><!-- ========== あげちゃうキャンペーン ========== -->
 <div class="S7" id="present">
-<section class="ag v3"><div class="in">
+<section class="ag v3"><span class="xa1"></span><span class="xa2"></span><span class="xa3"></span><span class="xa4"></span><span class="xa5"></span><div class="in">
   <p class="en">PRESENT CAMPAIGN</p>
   <p class="big"><b>10</b><span>名様</span></p>
   <span class="pww"><h2 class="h"><small>対象の黒ラベル買うと抽選で</small><em>あげちゃう</em><br>キャンペーン</h2><svg class="pw" aria-hidden="true"><defs><filter id="pencil2" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs><g filter="url(#pencil2)"><path class="l1"/><path class="l2"/><path class="l3"/></g></svg><svg class="pcl" viewBox="0 0 30 120" aria-hidden="true"><defs><linearGradient id="pb2" x1="0" x2="1"><stop offset="0" stop-color="#b3000c"/><stop offset=".45" stop-color="#ff3b47"/><stop offset="1" stop-color="#c4000f"/></linearGradient></defs><rect x="4" y="0" width="22" height="14" rx="2" fill="#f3d579"/><rect x="4" y="10" width="22" height="4" fill="#c9952a"/><rect x="4" y="14" width="22" height="70" fill="url(#pb2)"/><path d="M4 84 L26 84 L15 112 Z" fill="#f1cf9a"/><path d="M4 84 L9 84 L15 112 Z" fill="#dcb27a"/><path d="M11.4 102.5 L18.6 102.5 L15 112 Z" fill="#e60012"/></svg></span>

@@ -369,3 +369,6 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
 - 2026-12-28：**ビール祭り福袋のブロック（S5）は削除**。福袋バナーの下の部分（缶・商品名・価格・購入ボタン）だけを切り出した `img/fukubukuro-item.jpg` を `a.fkit#fukubukuro` にした（最初は初売りの一番下、2026-12-28 に **ポイント5倍の「BEER ビール」の見出しの下** `#beer .ct` の直後へ移動）（赤い札「ポイント5倍」`.fk5t`、リンクは福袋の商品ページ待ち `data-todo`）。
   `beer-fukubukuro-new.jpg` はページでは使っていない。初売りの「サッポロ」は商品名の左上（`.px-nm .px-mk`）
 - 2026-12-28：福袋の商品部分は、ユーザーのサーバーに `fukubukuro-item.jpg` が無く表示されなかったため、上げ済みの `img/beer-fukubukuro-new.jpg` を CSS で下の部分だけ表示する形に変更（`.S9 .fkit{aspect-ratio:1000/516}` ＋ `object-position:50% 100%`）。`fukubukuro-item.jpg` は使っていない
+- 2026-12-28：**クーポン8枚の URL を設定済み**（`https://coupon.rakuten.co.jp/getCoupon?getkey=…&rt=`、1/1〜1/3 の500円・300円、はじめて350円、誕生日188円）。未受領は福袋の商品ページだけ。
+  お年賀ギフト4点の「5%OFFクーポン対象」の札は終了したので外し、すき間を詰めた（`.S8 .grid{align-items:start}`）。あげちゃうの「ご購入はこちら」は黄色、ポイント5倍の一覧の「購入はコチラ」は緑 #09a84a。
+  初売りの有馬記念は1ケース・2ケースともポイント5倍

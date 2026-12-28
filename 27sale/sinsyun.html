@@ -1496,6 +1496,14 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 .S4 .px-nm{grid-column:auto!important;align-self:center}
 .S4 .px-ds{display:block;align-self:center;text-align:left;font-weight:400;font-size:2.1cqw;line-height:1.6;color:#444;margin-top:1cqw}
 }
+
+/* 2026-12-28 福袋の欄はやめて、初売りの一番下に福袋の商品部分だけ。サッポロは商品名の左上 */
+.S4 .px-nm{display:inline-block;text-align:right}
+.S4 .px-nm .px-mk{display:block;text-align:left;margin-bottom:1cqw}
+.S4 .fkit{position:relative;display:block;margin-top:5cqw;line-height:0;border-radius:1.4cqw;overflow:hidden;box-shadow:0 1.4cqw 0 rgba(0,0,0,.25)}
+.S4 .fkit img{display:block;width:100%;height:auto}
+.S4 .fkit .fk5t{position:absolute;left:64%;top:7%;background:#c5101a;color:#fff;font-weight:900;font-size:3.2cqw;line-height:1;padding:1cqw 2cqw;white-space:nowrap}
+@container (min-width:560px){.S4 .fkit .fk5t{font-size:2.6cqw}.S4 .px-nm{justify-self:end}}
 </style>
 </head>
 <body>
@@ -1561,14 +1569,9 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 <div class="S4" id="hatsuuri">
 <section class="tk k3 smpE"><span class="dz ray"></span><span class="dz sun"></span><span class="dz fuji"></span><span class="dz kumo q1"></span><span class="dz kumo q2"></span>
   <div class="l1h"><span class="shk">新春衝撃プライス！</span><span class="big">初売り</span><div class="band"><span class="t" style="margin:0 2cqw 0 0;color:#ffe100">超特価！</span><span class="n">1/1</span><span class="w">金</span><span class="ar">▶</span><span class="n">3</span><span class="w">日</span><span class="t">3日間限定</span></div></div>
-<div class="pxw x"><div class="px"><div class="px-ph"><img src="img/arima.png" alt="サッポロ 黒ラベル 有馬記念缶"></div><div class="px-bd"><p class="px-mk">サッポロ</p><p class="px-nm">黒ラベル<small>有馬記念缶</small></p><p class="px-ds">サッポロビールを代表する定番の生ビールで、麦のうまみと爽やかな後味、クリーミーな泡のバランスを重視した「大人の☆生」として親しまれています。</p><div class="px-row"><p class="px-sp"><b>1ケース</b>（350ml×24本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>4,598</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880851385-ar1/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div><div class="px-row"><p class="px-sp"><b>2ケース</b>（350ml×48本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>8,798</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880851385-ar2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div></div><div class="px rev"><div class="px-ph"><img src="img/yebisu.png" alt="サッポロ エビス 350ml缶"></div><div class="px-bd"><p class="px-mk">サッポロ</p><p class="px-nm">エビス<small>350ml缶</small></p><p class="px-ds">サッポロビールが製造・販売する麦芽100%のプレミアムビールブランドです。深いコクと豊かな味わい、きめ細かい泡が特徴です。</p><div class="px-row"><p class="px-sp"><b>1ケース</b>（350ml×24本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>4,788</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880879884-sbl-1/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div><div class="px-row"><p class="px-sp"><b>2ケース</b>（350ml×48本）</p><p class="px-bdg"><span class="r">ポイント5倍</span></p><p class="px-pr"><b>9,280</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880879884-sbl-2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div></div></div>
+<div class="pxw x"><div class="px"><div class="px-ph"><img src="img/arima.png" alt="サッポロ 黒ラベル 有馬記念缶"></div><div class="px-bd"><p class="px-nm"><span class="px-mk">サッポロ</span>黒ラベル<small>有馬記念缶</small></p><p class="px-ds">サッポロビールを代表する定番の生ビールで、麦のうまみと爽やかな後味、クリーミーな泡のバランスを重視した「大人の☆生」として親しまれています。</p><div class="px-row"><p class="px-sp"><b>1ケース</b>（350ml×24本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>4,598</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880851385-ar1/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div><div class="px-row"><p class="px-sp"><b>2ケース</b>（350ml×48本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>8,798</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880851385-ar2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div></div><div class="px rev"><div class="px-ph"><img src="img/yebisu.png" alt="サッポロ エビス 350ml缶"></div><div class="px-bd"><p class="px-nm"><span class="px-mk">サッポロ</span>エビス<small>350ml缶</small></p><p class="px-ds">サッポロビールが製造・販売する麦芽100%のプレミアムビールブランドです。深いコクと豊かな味わい、きめ細かい泡が特徴です。</p><div class="px-row"><p class="px-sp"><b>1ケース</b>（350ml×24本）</p><p class="px-bdg"><span class="r">ポイント3倍</span></p><p class="px-pr"><b>4,788</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880879884-sbl-1/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div><div class="px-row"><p class="px-sp"><b>2ケース</b>（350ml×48本）</p><p class="px-bdg"><span class="r">ポイント5倍</span></p><p class="px-pr"><b>9,280</b><small>円（税込）</small></p><a class="px-buy" href="https://item.rakuten.co.jp/bigbossshibazaki/4901880879884-sbl-2/" target="_blank" rel="noopener"><span>ご購入はこちら</span><span>→</span></a></div></div></div></div><a class="fkit" id="fukubukuro" href="https://www.rakuten.co.jp/bigbossshibazaki/" data-todo="福袋の商品ページ" target="_blank" rel="noopener"><img src="img/fukubukuro-item.jpg" alt="ビール祭り30種飲み比べ 350ml×30本詰合わせセット 9,164円（税込） ポイント5倍"><span class="fk5t">ポイント5倍</span></a>
 </section>
-</div><!-- ========== ビール祭り福袋 ========== -->
-<div class="S5" id="fukubukuro">
-<span class="sgb" aria-hidden="true"></span>
-<a class="fkimg" href="https://www.rakuten.co.jp/bigbossshibazaki/" data-todo="福袋の商品ページ" target="_blank" rel="noopener"><img src="img/beer-fukubukuro-new.jpg" alt="これ全部届く！ ビール祭福袋 ポイント5倍 ビール祭り30種飲み比べ 350ml×30本詰合わせセット 9,164円（税込） 購入はコチラ"><span class="fk5t">ポイント5倍</span></a>
-</div>
-<!-- ========== お年玉クーポン ========== -->
+</div><!-- ========== お年玉クーポン ========== -->
 <div class="S6" id="coupon">
 <section class="cp">
   <div class="ttl">

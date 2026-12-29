@@ -383,3 +383,6 @@ auメルマガ・rakuten_yoru・予約テキスト削除・売上Excelアップ�
 - 2026-12-29：**Firefox で初売りがスマホの形になり、ボスが最初だけ小さい**（ユーザー報告）→ 楽天の表（table）の中など幅が中身で決まる場所では、
   `container-type` の欄の幅が Firefox で決まらず、コンテナ問い合わせが SP 扱いになっていた。`.col{width:min(736px,100vw)!important;max-width:100%}` `.col>div{width:100%}` で幅を固定して直した
   （Firefox 162・115ESR と Chromium で、table・inline-block の中に入れて確認）。確認用の Firefox は scratchpad/ffx（環境に download.mozilla.org を許可済み）
+- 2026-12-29：それでもユーザーの Firefox（楽天上）で初売りが SP の形のまま・ボスが最初だけ小さい（リロードで直る）ため、
+  **PC/SP の切り替えをコンテナ問い合わせから画面幅のメディアクエリに変更**（`@container (min-width:560px)`→`@media (min-width:600px)`、`(max-width:559px)`→`(max-width:599px)`、計38か所）。
+  cqw の単位はそのまま。430・800・1440px で変更前と画素まで同じ表示を確認

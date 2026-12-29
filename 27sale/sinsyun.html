@@ -1526,6 +1526,10 @@ radial-gradient(circle at 0 50%,var(--b) 5%,var(--a) 5% 15%,var(--b) 15% 20%,var
 /* 2026-12-28 初売り：超 濃いめのレモンサワーは名前が長いので小さめ */
 .S4 .px-nm.sm{font-size:6.8cqw;white-space:nowrap}
 @container (min-width:560px){.S4 .px-nm.sm{font-size:4.4cqw}}
+
+/* 2026-12-29 Firefox 対策：楽天の表（table）の中など、幅が中身で決まる場所でも真ん中の欄の幅が決まるように（コンテナ問い合わせが SP 扱いになるのを防ぐ） */
+.col{width:min(736px,100vw)!important;max-width:100%}
+.col>div{width:100%}
 </style>
 </head>
 <body>

@@ -22,6 +22,19 @@ PREFERRED_SHEET_NAMES = ["売上入力", "売上"]
 EXTERNAL_SALES_STORE = "外販"
 
 
+# 「取り組みメモ」（今年・昨年にどんな施策をしたかの記録）用のExcel。
+# ファイル名にこの文字列を含むxlsxは売上データとしては読まず、別枠で読み込む。
+ACTIVITY_MEMO_KEYWORD = "取り組みメモ"
+ACTIVITY_SHEET_NAME = "取り組み入力"
+ACTIVITY_COLUMNS = ["開始日", "終了日", "店舗名", "内容"]
+# 取り組みメモで、特定の店舗ではなくグループ全体の取り組みを表す店舗名
+ALL_STORES_LABEL = "全店"
+
+
+def is_activity_memo_file(path: Path) -> bool:
+    return ACTIVITY_MEMO_KEYWORD in Path(path).stem
+
+
 @dataclass
 class LoadResult:
     records: pd.DataFrame  # columns: date, store, sales, customers, source_file
@@ -94,7 +107,10 @@ def load_all_records(folder: Path) -> LoadResult:
     日付・店舗ごとに集計したデータフレームを返す。
     """
     folder = Path(folder)
-    files = sorted(p for p in folder.rglob("*.xlsx") if not p.name.startswith("~$"))
+    files = sorted(
+        p for p in folder.rglob("*.xlsx")
+        if not p.name.startswith("~$") and not is_activity_memo_file(p)
+    )
 
     frames: list[pd.DataFrame] = []
     errors: list[str] = []
@@ -115,6 +131,114 @@ def load_all_records(folder: Path) -> LoadResult:
         .agg(sales=("sales", "sum"), customers=("customers", "sum"))
     )
     return LoadResult(records=grouped, errors=errors)
+
+
+@dataclass
+class ActivityMemoResult:
+    memos: pd.DataFrame  # columns: start, end, store, text
+    errors: list[str]  # 読み込めなかった行・ファイルとその理由
+
+
+def _read_activity_file(path: Path) -> tuple[list[dict], list[str]]:
+    xl = pd.ExcelFile(path, engine="openpyxl")
+    sheet = ACTIVITY_SHEET_NAME if ACTIVITY_SHEET_NAME in xl.sheet_names else None
+    if sheet is None:
+        for name in xl.sheet_names:
+            cols = [str(c).strip() for c in xl.parse(name, nrows=0).columns]
+            if "開始日" in cols and "内容" in cols:
+                sheet = name
+                break
+    if sheet is None:
+        return [], [f"{path.name}: 「{ACTIVITY_SHEET_NAME}」シートが見つかりません"]
+
+    df = xl.parse(sheet)
+    df.columns = [str(c).strip() for c in df.columns]
+    missing = [c for c in ("開始日", "内容") if c not in df.columns]
+    if missing:
+        return [], [f"{path.name}: 必須列が見つかりません: {', '.join(missing)}"]
+
+    rows: list[dict] = []
+    errors: list[str] = []
+    for idx, row in df.iterrows():
+        excel_row = idx + 2  # 1行目は見出し
+        start_raw = row.get("開始日")
+        end_raw = row.get("終了日")
+        store_raw = row.get("店舗名")
+        text_raw = row.get("内容")
+        values = [start_raw, end_raw, store_raw, text_raw]
+        if all(pd.isna(v) or str(v).strip() == "" for v in values):
+            continue  # 空行は無視する
+        text = "" if pd.isna(text_raw) else str(text_raw).strip()
+        start = pd.to_datetime(start_raw, format="mixed", errors="coerce") if not pd.isna(start_raw) else pd.NaT
+        end = pd.to_datetime(end_raw, format="mixed", errors="coerce") if not pd.isna(end_raw) else start
+        if pd.isna(start):
+            errors.append(f"{path.name} {excel_row}行目: 開始日が日付として読めません（{start_raw}）")
+            continue
+        if pd.isna(end):
+            errors.append(f"{path.name} {excel_row}行目: 終了日が日付として読めません（{end_raw}）")
+            continue
+        if not text:
+            errors.append(f"{path.name} {excel_row}行目: 内容が空欄です")
+            continue
+        start, end = start.normalize(), end.normalize()
+        if end < start:
+            start, end = end, start
+        store = ALL_STORES_LABEL if pd.isna(store_raw) or str(store_raw).strip() == "" else str(store_raw).strip()
+        rows.append({"start": start, "end": end, "store": store, "text": text})
+    return rows, errors
+
+
+def load_activity_memos(folder: Path) -> ActivityMemoResult:
+    """folder以下の「取り組みメモ」Excelを読み込む。1行の不備で全体を止めず、
+    読めなかった行だけをerrorsに入れて残りは表示できるようにする。"""
+    folder = Path(folder)
+    files = sorted(
+        p for p in folder.rglob("*.xlsx")
+        if not p.name.startswith("~$") and is_activity_memo_file(p)
+    )
+    rows: list[dict] = []
+    errors: list[str] = []
+    for path in files:
+        try:
+            file_rows, file_errors = _read_activity_file(path)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"{path.name}: {exc}")
+            continue
+        rows.extend(file_rows)
+        errors.extend(file_errors)
+    memos = pd.DataFrame(rows, columns=["start", "end", "store", "text"])
+    return ActivityMemoResult(memos=memos, errors=errors)
+
+
+def memos_in_month(memos: pd.DataFrame, year: int, month: int) -> pd.DataFrame:
+    """期間が指定月に1日でもかかる取り組みを、開始日順に返す。"""
+    if memos.empty:
+        return memos
+    first = pd.Timestamp(year, month, 1)
+    last = pd.Timestamp(year, month, days_in_month(year, month))
+    hit = memos[(memos["start"] <= last) & (memos["end"] >= first)]
+    return hit.sort_values(["start", "end", "store"]).reset_index(drop=True)
+
+
+def _one_year_before(ts: pd.Timestamp) -> pd.Timestamp:
+    try:
+        return ts.replace(year=ts.year - 1)
+    except ValueError:  # 2/29 → 前年は2/28
+        return ts.replace(year=ts.year - 1, day=28)
+
+
+def period_sales_yoy(
+    df: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp, store: str | None
+) -> dict:
+    """指定期間の売上（storeがNoneなら全行の合計）と、その1年前の同じ期間の売上・前年比。"""
+    target = df if store is None else df[df["store"] == store]
+    this_total = float(target[(target["date"] >= start) & (target["date"] <= end)]["sales"].sum())
+    prev_start, prev_end = _one_year_before(start), _one_year_before(end)
+    prev_total = float(
+        target[(target["date"] >= prev_start) & (target["date"] <= prev_end)]["sales"].sum()
+    )
+    yoy = this_total / prev_total * 100 if prev_total > 0 else None
+    return {"sales": this_total, "last_year_sales": prev_total, "yoy_pct": yoy}
 
 
 def days_in_month(year: int, month: int) -> int:

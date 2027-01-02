@@ -13,6 +13,8 @@ dashboard/
 ├── scripts/generate_sample_data.py  # 動作確認用サンプルデータ生成
 ├── scripts/generate_template.py     # 記入用テンプレートの生成スクリプト
 ├── templates/日次売上_入力テンプレート.xlsx  # ← 各店舗に配布する記入用Excel
+├── scripts/generate_activity_template.py   # 取り組みメモ用テンプレートの生成スクリプト
+├── templates/取り組みメモ_入力テンプレート.xlsx  # ← 今年・昨年の取り組みを記録するExcel
 ├── data/incoming/              # ← 各店舗が実績を入れたExcelを置く場所
 └── requirements.txt
 ```
@@ -42,6 +44,22 @@ dashboard/
 ```bash
 python3 scripts/generate_template.py
 ```
+
+## 取り組みメモ（今年・昨年の取り組みの表示）
+
+「店舗別・月別売上」グラフの上に、選択中の月の「今年の取り組み」と
+「昨年やったこと」を左右2枠で表示します。元データは
+`templates/取り組みメモ_入力テンプレート.xlsx` をコピーして
+`取り組みメモ.xlsx` という名前で `data/incoming/` に置いたファイルです。
+
+- 「取り組み入力」シートに 開始日・終了日・店舗名・内容 を1行1件で入力
+  （終了日が空欄なら開始日と同じ日、店舗名が空欄なら「全店」扱い）
+- ファイル名に「取り組みメモ」を含むxlsxは、売上データとしては読み込まない
+- 昨年の行には、その期間・その店舗の売上と、さらに1年前の同じ期間との
+  前年比を自動で表示する（「全店」は店舗合計。外販は含まない）
+- 日付が読めない行・内容が空欄の行はスキップし、画面に件数と行番号を表示する
+
+テンプレートの作り直し: `python3 scripts/generate_activity_template.py`
 
 ## Excelファイルのフォーマット仕様
 

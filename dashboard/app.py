@@ -764,6 +764,101 @@ def render_group_daily_heading(view: str, table_html: str | None) -> None:
                         show_group_daily_table_dialog(table_html)
 
 
+def _memo_period_label(start: pd.Timestamp, end: pd.Timestamp) -> str:
+    fmt = lambda t: f"{t.month}/{t.day}"
+    return fmt(start) if start == end else f"{fmt(start)}〜{fmt(end)}"
+
+
+def build_activity_memo_html(
+    memos: pd.DataFrame,
+    sales_df: pd.DataFrame,
+    all_sales_df: pd.DataFrame,
+    year: int,
+    month: int,
+    visible_stores: list[str] | None,
+    colors: dict[str, str],
+) -> str:
+    """「店舗別・月別売上」グラフ上に出す、今年の取り組み／昨年やったことの2枠。
+
+    sales_df は店舗のみ（外販を除く）の売上、all_sales_df は外販も含む売上で、
+    「全店」の取り組みは店舗合計、店舗名の取り組みはその店舗（外販含む）の売上で結果を出す。
+    visible_stores を指定すると、その店舗と「全店」の取り組みだけを表示する。"""
+    import html as html_lib
+
+    def pick(y: int) -> pd.DataFrame:
+        rows = dl.memos_in_month(memos, y, month)
+        if visible_stores and not rows.empty:
+            rows = rows[rows["store"].isin(list(visible_stores) + [dl.ALL_STORES_LABEL])]
+        return rows
+
+    def badge(store: str) -> str:
+        color = ACCENT_COLOR if store == dl.ALL_STORES_LABEL else colors.get(store, "#888888")
+        return f'<span class="am-badge" style="background:{color}">{html_lib.escape(store)}</span>'
+
+    def items(rows: pd.DataFrame, with_result: bool) -> str:
+        if rows.empty:
+            return '<li class="am-empty">まだ登録がありません</li>'
+        out = []
+        for r in rows.itertuples(index=False):
+            result = ""
+            if with_result:
+                target = sales_df if r.store == dl.ALL_STORES_LABEL else all_sales_df
+                res = dl.period_sales_yoy(
+                    target, r.start, r.end, None if r.store == dl.ALL_STORES_LABEL else r.store
+                )
+                if res["sales"] > 0 or res["last_year_sales"] > 0:
+                    pct = res["yoy_pct"]
+                    pct_html = ""
+                    if pct is not None:
+                        cls = "up" if pct >= 100 else "down"
+                        pct_html = f'<b class="{cls}">前年比 {pct:.0f}%</b>'
+                    result = (
+                        f'<span class="am-res">{html_lib.escape(r.store)} '
+                        f'{format_yen_compact(res["sales"])}{pct_html}</span>'
+                    )
+            out.append(
+                f'<li><span class="am-dt">{_memo_period_label(r.start, r.end)}</span>'
+                f'{badge(r.store)}<span class="am-tx">{html_lib.escape(r.text)}</span>{result}</li>'
+            )
+        return "".join(out)
+
+    this_rows, last_rows = pick(year), pick(year - 1)
+    return f"""
+    <style>
+      .am-wrap {{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:4px 0 10px; }}
+      .am-box {{ border-radius:12px; padding:10px 16px; border:1px solid #e6e6e6; }}
+      .am-box.now {{ border-top:5px solid {ACCENT_COLOR}; background:#fffaf3; }}
+      .am-box.last {{ border-top:5px solid {KPI_BLUE}; background:#f5f9ff; }}
+      .am-head {{ display:flex; align-items:baseline; gap:10px; font-weight:700; font-size:1.02rem; margin-bottom:4px; }}
+      .am-head small {{ color:#888; font-weight:400; font-size:.85rem; }}
+      .am-box ul {{ list-style:none; margin:0; padding:0; }}
+      .am-box li {{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 0; padding:6px 0;
+                    border-bottom:1px dashed #e3e3e3; font-size:.9rem; margin:0; }}
+      .am-box li:last-child {{ border-bottom:none; }}
+      .am-box li.am-empty {{ color:#aaa; font-size:.85rem; }}
+      .am-dt {{ width:82px; color:#666; font-size:.82rem; }}
+      .am-badge {{ color:#fff; font-size:.7rem; padding:2px 8px; border-radius:10px; margin-right:8px; white-space:nowrap; }}
+      .am-tx {{ flex:1; min-width:8em; }}
+      .am-res {{ font-size:.78rem; color:#666; white-space:nowrap; margin-left:8px; }}
+      .am-res b {{ margin-left:6px; }}
+      .am-res .up {{ color:#1a8a3a; }} .am-res .down {{ color:#d62728; }}
+      .am-note {{ color:#999; font-size:.75rem; margin:-4px 0 6px; }}
+      @media (max-width: 640px) {{
+        .am-wrap {{ grid-template-columns:1fr; gap:10px; }}
+        .am-dt {{ width:70px; }}
+        .am-res {{ width:100%; margin-left:70px; }}
+      }}
+    </style>
+    <div class="am-wrap">
+      <div class="am-box now"><div class="am-head"><span>📝 今年の取り組み</span><small>{year}年{month}月</small></div>
+        <ul>{items(this_rows, with_result=False)}</ul></div>
+      <div class="am-box last"><div class="am-head"><span>📖 昨年やったこと</span><small>{year - 1}年{month}月</small></div>
+        <ul>{items(last_rows, with_result=True)}</ul></div>
+    </div>
+    <div class="am-note">※「取り組みメモ.xlsx」に入力した内容を表示しています。昨年の行の売上・前年比は、その期間の売上と、さらに1年前の同じ期間との比較です。</div>
+    """
+
+
 def store_display_label(selected: list[str], all_stores: list[str]) -> str:
     """サイドバーの店舗選択状況を、バッジ表示用の短い文字列にする。"""
     if not selected or len(selected) == len(all_stores):
@@ -1981,6 +2076,22 @@ def _load(folder_str: str) -> dl.LoadResult:
     return dl.load_all_records(folder)
 
 
+def _activity_memo_mtime(folder: Path) -> float:
+    """取り組みメモExcelの最終更新時刻（キャッシュの作り直し判定に使う）。"""
+    times = [
+        p.stat().st_mtime for p in folder.rglob("*.xlsx")
+        if dl.is_activity_memo_file(p) and not p.name.startswith("~$")
+    ]
+    return max(times, default=0.0)
+
+
+@st.cache_data(show_spinner=False)
+def _load_activity_memos(folder_str: str, mtime: float) -> dl.ActivityMemoResult:
+    # mtime は引数としてキャッシュキーに含め、ファイルが更新されたら読み直す
+    # （先頭に _ を付けるとキャッシュキーから外れてしまうので付けない）
+    return dl.load_activity_memos(Path(folder_str))
+
+
 if not data_dir.exists():
     st.error(f"フォルダが見つかりません: {data_dir}")
     st.stop()
@@ -2325,6 +2436,18 @@ render_section_break()
 
 with st.container(key="ranking_heading"):
     st.markdown("#### 店舗別・月別売上")
+memo_result = _load_activity_memos(str(data_dir), _activity_memo_mtime(data_dir))
+st.markdown(
+    build_activity_memo_html(
+        memo_result.memos, filtered, pd.concat([filtered, external_records], ignore_index=True),
+        target_year, target_month, selected_stores, colors,
+    ),
+    unsafe_allow_html=True,
+)
+if memo_result.errors:
+    with st.expander(f"⚠️ 取り組みメモで読み込めなかった行が {len(memo_result.errors)} 件あります", expanded=False):
+        for err in memo_result.errors:
+            st.write(f"- {err}")
 ranking = reorder_by_store(dl.store_ranking(filtered, target_year, target_month, as_of), all_stores)
 
 fig_ranking = go.Figure()

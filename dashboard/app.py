@@ -175,7 +175,7 @@ st.markdown(
         .st-key-scroll_top_btn_container { display: none !important; }
 
         /* PCの表見出しは中央揃え */
-        .st-key-daily_store_heading h4, .st-key-ranking_heading h4 { text-align: center !important; }
+        .st-key-daily_store_heading h4, .st-key-ranking_heading h4, .st-key-diary_heading h4 { text-align: center !important; }
     }
     @media (max-width: 640px) {
         /* 最上部に戻るボタン（スマホのみ表示）。中身はcomponents.htmlのiframeなので、
@@ -778,7 +778,7 @@ def build_activity_memo_html(
     visible_stores: list[str] | None,
     colors: dict[str, str],
 ) -> str:
-    """「店舗別・月別売上」グラフ上に出す、今年の取り組み／昨年やったことの2枠。
+    """「BBダイアリー」: 今年（{year} Activity Log）／昨年（{year-1} Activity Log）の取り組みの2枠。
 
     sales_df は店舗のみ（外販を除く）の売上、all_sales_df は外販も含む売上で、
     「全店」の取り組みは店舗合計、店舗名の取り組みはその店舗（外販含む）の売上で結果を出す。
@@ -850,12 +850,12 @@ def build_activity_memo_html(
       }}
     </style>
     <div class="am-wrap">
-      <div class="am-box now"><div class="am-head"><span>📝 今年の取り組み</span><small>{year}年{month}月</small></div>
+      <div class="am-box now"><div class="am-head"><span>📝 {year} Activity Log</span><small>{month}月</small></div>
         <ul>{items(this_rows, with_result=False)}</ul></div>
-      <div class="am-box last"><div class="am-head"><span>📖 昨年やったこと</span><small>{year - 1}年{month}月</small></div>
+      <div class="am-box last"><div class="am-head"><span>📖 {year - 1} Activity Log</span><small>{month}月</small></div>
         <ul>{items(last_rows, with_result=True)}</ul></div>
     </div>
-    <div class="am-note">※「取り組みメモ.xlsx」に入力した内容を表示しています。昨年の行の売上・前年比は、その期間の売上と、さらに1年前の同じ期間との比較です。</div>
+    <div class="am-note">※「取り組みメモ.xlsx」に入力した内容を表示しています。{year - 1} Activity Log の売上・前年比は、その期間の売上と、さらに1年前の同じ期間との比較です。</div>
     """
 
 
@@ -2434,8 +2434,8 @@ with st.container(key="daily_store_table_mobile"):
 
 render_section_break()
 
-with st.container(key="ranking_heading"):
-    st.markdown("#### 店舗別・月別売上")
+with st.container(key="diary_heading"):
+    st.markdown("#### BBダイアリー")
 memo_result = _load_activity_memos(str(data_dir), _activity_memo_mtime(data_dir))
 st.markdown(
     build_activity_memo_html(
@@ -2448,6 +2448,8 @@ if memo_result.errors:
     with st.expander(f"⚠️ 取り組みメモで読み込めなかった行が {len(memo_result.errors)} 件あります", expanded=False):
         for err in memo_result.errors:
             st.write(f"- {err}")
+with st.container(key="ranking_heading"):
+    st.markdown("#### 店舗別・月別売上")
 ranking = reorder_by_store(dl.store_ranking(filtered, target_year, target_month, as_of), all_stores)
 
 fig_ranking = go.Figure()
